@@ -1,0 +1,200 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CasinoCard from '../components/CasinoCard.astro';
+import CompareTable from '../components/CompareTable.astro';
+import TopCasino from '../components/TopCasino.astro';
+import PayoutTracker from '../components/PayoutTracker.astro';
+import AgeNotice from '../components/AgeNotice.astro';
+import Faq from '../components/Faq.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import { MAX_CASINOS, AUTHOR } from '../consts';
+import { rangliste, DATEN_ENTWURF, DATEN_STAND } from '../lib/score';
+import { verarbeite } from '../lib/content-html';
+import { datum, monatJahr } from '../lib/format';
+import { url } from '../lib/url';
+import { graph, organization, website, webPage, faqPage, person } from '../lib/schema';
+import { ogPfad } from '../lib/pages';
+
+const einleitung = await getEntry('startseite', 'einleitung');
+const ratgeber = await getEntry('startseite', 'ratgeber');
+if (!einleitung || !ratgeber) throw new Error('Startseiten-Texte fehlen');
+
+const jahr = new Date().getFullYear();
+const ersetzeJahr = (s: string) => s.replaceAll('{jahr}', String(jahr)).replaceAll('{monat}', monatJahr(new Date()));
+const title = ersetzeJahr(einleitung.data.title!);
+const description = ersetzeJahr(einleitung.data.description!);
+const h1 = ersetzeJahr(einleitung.data.h1!);
+
+const aktualisiert = [einleitung.data.aktualisiert!, ratgeber.data.aktualisiert!, DATEN_STAND].sort((a, b) => b.getTime() - a.getTime())[0];
+const casinos = rangliste(MAX_CASINOS);
+const top3 = casinos.slice(0, 3);
+const faq = ratgeber.data.faq ?? [];
+
+const introHtml = verarbeite(einleitung.rendered!.html, '/');
+const ratgeberHtml = verarbeite(ratgeber.rendered!.html, '/');
+
+const schema = graph([
+  organization(),
+  website(),
+  person(),
+  webPage('/', title, description),
+  faqPage('/', faq),
+]);
+---
+<Base title={title} description={description} path="/" ogImage={ogPfad('startseite')} schema={schema}>
+  <div class="container home">
+    <section class="hero" aria-labelledby="titel">
+      <div class="hero__text">
+        <h1 id="titel">{h1}</h1>
+        <div class="prose hero__intro" set:html={introHtml} />
+        <p class="byline">
+          Aktualisiert am <time datetime={aktualisiert.toISOString().slice(0, 10)}>{datum(aktualisiert)}</time> von
+          <a href={url('/ueber-uns/') + '#' + AUTHOR.id}>{AUTHOR.name}</a>
+        </p>
+      </div>
+      <div class="hero__aside">
+        <PayoutTracker />
+      </div>
+    </section>
+
+    <section class="block" id="rangliste" aria-labelledby="rangliste-titel">
+      <div class="block__head">
+        <h2 id="rangliste-titel">Rangliste nach Auszahlungs-Score</h2>
+        <span class="ad-label">Werbung</span>
+      </div>
+      <p class="block__lead">
+        Sortiert nach unserer offenen Formel: Bearbeitungszeit 40 %, Auszahlungslimit 20 %, Umsatzbedingung 20 %, Lizenz 20 %.
+        Alle Werte stammen vom jeweiligen Anbieter (Stand: {datum(DATEN_STAND)}). Wie wir rechnen, steht unter
+        <a href={url('/ueber-uns/') + '#methodik'}>Methodik</a>. Die Buttons führen zu einer externen Vergleichsseite mit den Angeboten.
+        Bonusangaben über 100 % gelten meist für ein Paket über mehrere Einzahlungen; die Aufteilung steht in den Bonusbedingungen.
+      </p>
+      {DATEN_ENTWURF && (
+        <p class="draft-note">
+          <strong>Entwurf:</strong> Die Casino-Daten werden gerade geprüft. Fehlende Werte sind mit „Angaben folgen“ oder „k. A.“ markiert
+          und fließen bis dahin mit 0 Punkten in den Score ein.
+        </p>
+      )}
+      <ol class="casino-list">
+        {casinos.map((c, i) => (
+          <li><CasinoCard casino={c} rank={i + 1} /></li>
+        ))}
+      </ol>
+      <AgeNotice />
+    </section>
+
+    <section class="block" id="vergleich" aria-labelledby="vergleich-titel">
+      <div class="block__head">
+        <h2 id="vergleich-titel">Alle Casinos im Vergleich</h2>
+        <span class="ad-label">Werbung</span>
+      </div>
+      <p class="block__lead">Die wichtigsten Auszahlungsbedingungen auf einen Blick. Auf dem Smartphone siehst du jedes Casino als eigene Karte.</p>
+      <CompareTable casinos={casinos} />
+    </section>
+
+    <section class="block" id="top-3" aria-labelledby="top-titel">
+      <h2 id="top-titel">Die ersten drei Plätze im Detail</h2>
+      <div class="top-list">
+        {top3.map((c, i) => <TopCasino casino={c} rank={i + 1} />)}
+      </div>
+    </section>
+
+    <div class="prose home__guide" set:html={ratgeberHtml} />
+
+    <div class="block home__end">
+      <Faq items={faq} />
+      <AgeNotice />
+      <AuthorBox updated={aktualisiert} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+
+  .home > * {
+    min-width: 0;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+    padding-top: var(--s-6);
+  }
+
+  .hero__text {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+
+  .hero__intro {
+    font-size: 1.0625rem;
+  }
+
+  .hero__aside {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--s-7);
+      padding-top: var(--s-7);
+    }
+
+    .hero__aside {
+      display: block;
+    }
+
+    .hero__intro {
+      font-size: 1.1875rem;
+    }
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .block > * {
+    min-width: 0;
+  }
+
+  .block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+  }
+
+  .block__lead {
+    color: var(--c-muted);
+    max-width: var(--w-text);
+  }
+
+  .casino-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  .top-list {
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .home__end {
+    gap: var(--s-6);
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import { ogPfad } from '../lib/pages';
+---
+<Base
+  title="Seite nicht gefunden | Auszahlungs-Check"
+  description="Diese Seite gibt es nicht oder nicht mehr. Über die Startseite und den Ratgeber findest du alle Themen rund um Casino-Auszahlungen."
+  path="/404/"
+  ogImage={ogPfad('startseite')}
+  noindex={true}
+>
+  <div class="container">
+    <div class="page-head" style="padding-top: var(--s-7);">
+      <h1>Diese Seite gibt es nicht</h1>
+      <p>Vielleicht wurde sie verschoben, oder in der Adresse steckt ein Tippfehler. Von hier aus kommst du weiter:</p>
+      <p style="display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3);">
+        <a class="btn" href={url('/ratgeber/')}>Alle Ratgeber ansehen</a>
+        <a class="btn btn--ghost" href={url('/')}>Zur Startseite</a>
+      </p>
+    </div>
+  </div>
+</Base>

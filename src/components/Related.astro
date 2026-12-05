@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  slugs: string[];
+}
+const entries = (await Promise.all(Astro.props.slugs.map((s) => getEntry('seiten', s)))).filter((e) => e != null);
+if (entries.length !== Astro.props.slugs.length) {
+  console.warn(`[related] Verwandte Seite fehlt: ${Astro.props.slugs.join(', ')}`);
+}
+---
+<section class="related" aria-labelledby="weiterlesen">
+  <h2 id="weiterlesen">Weiterlesen</h2>
+  <ul>
+    {entries.map((e) => (
+      <li>
+        <a href={url('/' + e!.data.slug + '/')}>
+          <strong>{e!.data.navTitel}</strong>
+          <span>{e!.data.teaser ?? e!.data.description}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

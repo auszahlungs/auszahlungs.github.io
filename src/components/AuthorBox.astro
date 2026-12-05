@@ -1,0 +1,19 @@
+---
+import { AUTHOR } from '../consts';
+import { url } from '../lib/url';
+import { datum } from '../lib/format';
+
+interface Props {
+  updated?: Date;
+}
+const { updated } = Astro.props;
+const initials = AUTHOR.name.split(' ').map((p) => p[0]).join('');
+---
+<aside class="author-box" aria-label="Über den Autor">
+  <div class="author-box__avatar" aria-hidden="true">{initials}</div>
+  <div>
+    <p class="author-box__name">{AUTHOR.name}</p>
+    <p>{AUTHOR.short} <a href={url('/ueber-uns/') + '#' + AUTHOR.id}>Mehr über den Autor</a></p>
+    {updated && <p>Zuletzt aktualisiert am {datum(updated)}.</p>}
+  </div>
+</aside>

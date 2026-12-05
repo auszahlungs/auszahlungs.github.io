@@ -1,0 +1,17 @@
+{
+  "hinweis": "Geplante Textlinks auf die Hauptseite. Im Markdown stehen sie als [Text](geld:). aktiv=false: der Text erscheint ohne Link. Laut Konzept erst 2–4 Wochen nach dem Start aktivieren, 2–3 pro Woche.",
+  "ziel": "https://schneller-auszahlung-casino.com/",
+  "links": [
+    { "seite": "/", "text": "Online Casino mit schneller Auszahlung", "typ": "Anker", "aktiv": false },
+    { "seite": "/auszahlungsdauer/", "text": "schneller-auszahlung-casino.com", "typ": "URL", "aktiv": false },
+    { "seite": "/auszahlung-dauert-lange/", "text": "Casinos mit schneller Auszahlung im Vergleich", "typ": "Anker", "aktiv": false },
+    { "seite": "/verifizierung/", "text": "https://schneller-auszahlung-casino.com/", "typ": "URL", "aktiv": false },
+    { "seite": "/pending-zeit/", "text": "Schneller Auszahlung Casino", "typ": "Marke", "aktiv": false },
+    { "seite": "/auszahlungslimits/", "text": "schneller-auszahlung-casino.com", "typ": "URL", "aktiv": false },
+    { "seite": "/bonus-und-auszahlung/", "text": "Casino Sofortauszahlung", "typ": "Anker", "aktiv": false },
+    { "seite": "/zahlungsmethoden/", "text": "Schneller Auszahlung Casino", "typ": "Marke", "aktiv": false },
+    { "seite": "/zahlungsmethoden/krypto/", "text": "Krypto Casino mit schneller Auszahlung", "typ": "Anker", "aktiv": false },
+    { "seite": "/zahlungsmethoden/ueberweisung/", "text": "https://schneller-auszahlung-casino.com/", "typ": "URL", "aktiv": false },
+    { "seite": "/ratgeber/", "text": "schneller-auszahlung-casino.com", "typ": "URL", "aktiv": false }
+  ]
+}

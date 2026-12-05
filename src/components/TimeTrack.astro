@@ -1,0 +1,106 @@
+---
+import { zeitPosition } from '../lib/score';
+
+interface Props {
+  stunden: number | null;
+  text: string | null;
+}
+const { stunden, text } = Astro.props;
+const pos = zeitPosition(stunden);
+---
+<div class="track">
+  <p class="track__value">
+    <span class="track__label">Bearbeitung laut Anbieter</span>
+    <strong>{text ?? 'Angaben folgen'}</strong>
+  </p>
+  <div class="track__bar" aria-hidden="true">
+    {pos != null && <span class="track__fill" style={`--pos: ${pos.toFixed(1)}%`}></span>}
+  </div>
+  <div class="track__scale" aria-hidden="true">
+    <span style="--at: 0%">sofort</span>
+    <span style="--at: 25%">1 Std.</span>
+    <span style="--at: 60%">24 Std.</span>
+    <span style="--at: 100%">5 Tage</span>
+  </div>
+</div>
+
+<style>
+  .track {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .track__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    font-size: var(--fs-sm);
+  }
+
+  .track__label {
+    color: var(--c-muted);
+  }
+
+  .track__value strong {
+    font-family: var(--f-head);
+    font-stretch: 92%;
+    font-size: 1rem;
+  }
+
+  .track__bar {
+    position: relative;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background:
+      linear-gradient(90deg, transparent calc(25% - 1px), var(--c-bg) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px)),
+      linear-gradient(90deg, transparent calc(60% - 1px), var(--c-bg) calc(60% - 1px) calc(60% + 1px), transparent calc(60% + 1px)),
+      var(--c-surface-2);
+  }
+
+  .track__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--pos);
+    border-radius: inherit;
+    background: var(--c-accent);
+  }
+
+  .track__fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    box-shadow: 0 0 0 3px var(--c-surface);
+  }
+
+  .track__scale {
+    position: relative;
+    height: 1.1rem;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+  }
+
+  .track__scale span {
+    position: absolute;
+    left: var(--at);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .track__scale span:first-child {
+    transform: none;
+  }
+
+  .track__scale span:last-child {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+</style>

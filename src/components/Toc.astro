@@ -1,0 +1,27 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  variant: 'inline' | 'aside';
+}
+const { headings, variant } = Astro.props;
+const list = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{variant === 'inline' ? (
+  <details class="toc toc--inline">
+    <summary>Inhalt dieses Artikels</summary>
+    <ol>
+      {list.map((h) => (
+        <li class={h.depth === 3 ? 'toc__sub' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>
+      ))}
+    </ol>
+  </details>
+) : (
+  <nav class="toc" aria-label="Inhalt">
+    <p class="toc__title">Inhalt</p>
+    <ol>
+      {list.filter((h) => h.depth === 2).map((h) => (
+        <li><a href={`#${h.slug}`}>{h.text}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}

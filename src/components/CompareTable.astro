@@ -1,0 +1,121 @@
+---
+import { limitText, umsatzText, type BewerteterCasino } from '../lib/score';
+import { zahl } from '../lib/format';
+
+interface Props {
+  casinos: BewerteterCasino[];
+}
+const { casinos } = Astro.props;
+const ka = 'k. A.';
+---
+<div class="table-scroll compare" role="region" tabindex="0" aria-label="Vergleichstabelle der Casinos">
+  <table class="compare__table" role="table">
+    <caption class="sr-only">Vergleich: Bearbeitungszeit, Limit, Umsatz, Lizenz und Bonus laut Anbieter</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Casino</th>
+        <th scope="col" role="columnheader">Score</th>
+        <th scope="col" role="columnheader">Bearbeitung</th>
+        <th scope="col" role="columnheader">Auszahlungslimit</th>
+        <th scope="col" role="columnheader">Umsatz</th>
+        <th scope="col" role="columnheader">Lizenz</th>
+        <th scope="col" role="columnheader">Willkommensbonus</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {casinos.map((c, i) => (
+        <tr role="row">
+          <th scope="row" role="rowheader"><span class="compare__rank">{i + 1}.</span> {c.name}</th>
+          <td role="cell" data-label="Score">{zahl(c.bewertung.gesamt)}</td>
+          <td role="cell" data-label="Bearbeitung">{c.bearbeitung ?? ka}</td>
+          <td role="cell" data-label="Auszahlungslimit">{limitText(c) ?? ka}</td>
+          <td role="cell" data-label="Umsatz">{umsatzText(c) ?? ka}</td>
+          <td role="cell" data-label="Lizenz">{c.lizenz ?? ka}</td>
+          <td role="cell" data-label="Willkommensbonus">{c.bonus ?? ka}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .compare__table {
+    min-width: 52rem;
+  }
+
+  .compare__rank {
+    color: var(--c-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .compare__table td:nth-child(2) {
+    font-family: var(--f-head);
+    font-weight: 760;
+    color: var(--c-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 719px) {
+    .compare {
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+
+    .compare__table {
+      min-width: 0;
+    }
+
+    .compare__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .compare__table,
+    .compare__table tbody,
+    .compare__table tr,
+    .compare__table th,
+    .compare__table td {
+      display: block;
+    }
+
+    .compare__table tr {
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-lg);
+      background: var(--c-surface);
+      padding: var(--s-3) var(--s-4);
+    }
+
+    .compare__table tr + tr {
+      margin-top: var(--s-3);
+    }
+
+    .compare__table tbody th {
+      font-family: var(--f-head);
+      font-size: 1.125rem;
+      padding: 0 0 var(--s-2);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .compare__table td {
+      display: grid;
+      grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+      gap: var(--s-3);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .compare__table tr > :last-child {
+      border-bottom: 0;
+    }
+
+    .compare__table td::before {
+      content: attr(data-label);
+      color: var(--c-muted);
+      font-size: var(--fs-sm);
+    }
+  }
+</style>

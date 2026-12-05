@@ -1,0 +1,54 @@
+---
+import Logo from './Logo.astro';
+import { SITE_NAME, SITE_TAGLINE } from '../consts';
+import { url } from '../lib/url';
+
+const themen = [
+  { href: '/auszahlungsdauer/', label: 'Auszahlungsdauer' },
+  { href: '/auszahlung-dauert-lange/', label: 'Auszahlung dauert lange' },
+  { href: '/casino-zahlt-nicht-aus/', label: 'Casino zahlt nicht aus' },
+  { href: '/verifizierung/', label: 'Verifizierung (KYC)' },
+  { href: '/pending-zeit/', label: 'Pending-Zeit' },
+  { href: '/bonus-und-auszahlung/', label: 'Bonus und Auszahlung' },
+];
+const seite = [
+  { href: '/ratgeber/', label: 'Alle Ratgeber' },
+  { href: '/zahlungsmethoden/', label: 'Zahlungsmethoden' },
+  { href: '/glossar/', label: 'Glossar' },
+  { href: '/ueber-uns/', label: 'Über uns und Methodik' },
+  { href: '/spielerschutz/', label: 'Spielerschutz' },
+  { href: '/datenschutz/', label: 'Datenschutz' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href={url('/')}>
+          <Logo />
+          <span>{SITE_NAME}</span>
+        </a>
+        <p style="margin-top: var(--s-3); max-width: 28rem;">
+          {SITE_TAGLINE}. Wir erklären, wie Auszahlungen ablaufen, woran sie hängen bleiben und was du selbst tun kannst.
+        </p>
+      </div>
+      <nav aria-label="Themen">
+        <h2>Themen</h2>
+        <ul>{themen.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Seite">
+        <h2>Seite</h2>
+        <ul>{seite.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <p>
+        <strong style="color: var(--c-text);">18+</strong> Glücksspiel kann süchtig machen. Kostenlose und anonyme Beratung:
+        <a href="https://www.check-dein-spiel.de/" rel="noopener">check-dein-spiel.de</a> oder Telefon 0800 1 37 27 00.
+        Mehr dazu unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.
+      </p>
+      <p>© {year} {SITE_NAME}. Alle Angaben zu Casinos laut Anbieter und ohne Gewähr.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,159 @@
+{
+  "stand": "2026-12-04",
+  "quelle": "Angaben von der Startseite schneller-auszahlung-casino.com (Quellcode, vom Betreiber übermittelt am 04.12.2026): Bonus, Umsatz, Bearbeitungszeit, Lizenz. Limits liegen nicht vor.",
+  "casinos": [
+    {
+      "id": "twindor", "name": "Twindor",
+      "bonus": "bis 3.500 € + 500 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 25, "umsatzFreispiele": 25,
+      "bearbeitung": "Sofort", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": ["Krypto"], "merkmale": ["Krypto oft unter 60 Min.", "Umsatz 25-fach"],
+      "beschreibung": "<p>Twindor kombiniert eine sofortige Bearbeitung laut Anbieter mit einer vergleichsweise niedrigen Umsatzbedingung: 25-fach für das Bonusgeld und ebenfalls 25-fach für Gewinne aus Freispielen. In unserer Formel bringt das beim Umsatz die volle Punktzahl. Der Willkommensbonus umfasst bis zu 3.500 € und 500 Freispiele, die meisten Freispiele unter den ersten drei Plätzen.</p><p>Für Krypto-Auszahlungen nennt der Anbieter Zeiten von häufig unter 60 Minuten. Wer Wert auf Tempo legt, zahlt also schon per Kryptowährung ein, denn Auszahlungen laufen in der Regel über die Einzahlungsmethode. Bei einem Bonus dieser Größe lohnt der Blick in die Bedingungen: Wie viele Einzahlungen umfasst das Angebot, gibt es einen Maximaleinsatz pro Runde, und wie lange läuft die Frist? Die Lizenz stammt aus Curaçao, in Deutschland ist Twindor damit nicht erlaubt. Angaben zu Auszahlungslimits liegen uns nicht vor, dieses Kriterium zählt deshalb mit null Punkten.</p>",
+      "plus": ["Bearbeitung laut Anbieter sofort, Krypto häufig unter 60 Minuten", "Umsatz 25-fach für Bonus und Freispiele", "500 Freispiele im Willkommensangebot"],
+      "minus": ["Lizenz aus Curaçao, in Deutschland nicht erlaubt", "Maximaleinsatz und Frist vorher in den Bonusbedingungen prüfen", "Keine Angaben zu Auszahlungslimits"],
+      "geprueft": true
+    },
+    {
+      "id": "brionis", "name": "Brionis",
+      "bonus": "345 % bis 2.000 € + 225 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 30, "umsatzFreispiele": 30,
+      "bearbeitung": "Sofort", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Tobique",
+      "methoden": ["Krypto"], "merkmale": ["Krypto-Auszahlung", "Umsatz 30-fach"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "yep-casino", "name": "YEP! Casino",
+      "bonus": "345 % bis 3.000 € + 300 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 40, "umsatzFreispiele": 30,
+      "bearbeitung": "Sofort (Krypto)", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": ["Krypto"], "merkmale": ["Krypto-Auszahlung", "300 Freispiele"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "fieryplay", "name": "FieryPlay",
+      "bonus": "625 % bis 2.500 € + 350 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 40, "umsatzFreispiele": 40,
+      "bearbeitung": "Sofort (Krypto)", "bearbeitungStunden": 0,
+      "mindestauszahlung": 10, "limit": null, "lizenz": "Curaçao",
+      "methoden": ["Krypto"], "merkmale": ["Auszahlung ab 10 €", "Krypto-Auszahlung"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "slotoro", "name": "Slotoro",
+      "bonus": "375 % bis 2.500 € + 250 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 40, "umsatzFreispiele": 40,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": 10, "limit": null, "lizenz": "Curaçao",
+      "methoden": ["Bitcoin", "Litecoin", "USDT", "E-Wallets"], "merkmale": ["Auszahlung ab 10 €", "BTC, LTC, USDT"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "mino", "name": "Mino",
+      "bonus": "250 % bis 2.300 € + 400 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 45, "umsatzFreispiele": 45,
+      "bearbeitung": "unter 30 Min.", "bearbeitungStunden": 0.5,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Anjouan",
+      "methoden": [], "merkmale": ["Bearbeitung unter 30 Min.", "400 Freispiele"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "nv", "name": "NV",
+      "bonus": "bis 2.000 € + 225 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 40, "umsatzFreispiele": 40,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Einzahlung ab 10 €", "225 Freispiele"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "xon", "name": "XON",
+      "bonus": "550 % bis 2.750 € + 550 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 45, "umsatzFreispiele": 45,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["550 Freispiele"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "rivo-casino", "name": "Rivo Casino",
+      "bonus": "1.000 % bis 10.000 €", "bonusPaket": false,
+      "umsatzBonus": 10, "umsatzFreispiele": null,
+      "bearbeitung": "Sofort", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Umsatz 10-fach", "Bonus bis 10.000 €"],
+      "beschreibung": "<p>Rivo Casino wirbt mit dem höchsten Bonusrahmen unserer Liste: 1.000 % bis 10.000 €. Für die Rangliste zählt aber vor allem die Umsatzbedingung von 10-fach. Sie gehört zu den niedrigsten im Vergleich und bringt in der Formel die volle Punktzahl. Zum Vergleich: Bei 100 € Bonus und 10-fachem Umsatz setzt du insgesamt 1.000 € ein, bei 40-fachem Umsatz wären es 4.000 €. Die Bearbeitung von Auszahlungen gibt der Anbieter mit „sofort“ an.</p><p>Ein Bonus von 1.000 % verteilt sich in aller Regel auf mehrere Einzahlungen. Wie die Stufen aussehen und ob es einen Maximaleinsatz oder eine Gewinnobergrenze gibt, steht in den Bonusbedingungen, und genau dort solltest du vor der ersten Einzahlung nachsehen. Freispiele gehören laut den vorliegenden Angaben nicht zum Willkommensangebot. Die Lizenz kommt aus Curaçao, damit ist auch dieses Angebot in Deutschland nicht erlaubt. Zu Auszahlungslimits liegen uns keine Angaben vor.</p>",
+      "plus": ["Umsatzbedingung laut Anbieter nur 10-fach", "Bearbeitung von Auszahlungen laut Anbieter sofort", "Großer Bonusrahmen bis 10.000 €"],
+      "minus": ["Lizenz aus Curaçao, in Deutschland nicht erlaubt", "Keine Freispiele im Willkommensangebot", "Keine Angaben zu Auszahlungslimits"],
+      "geprueft": true
+    },
+    {
+      "id": "levelup", "name": "LevelUp",
+      "bonus": "350 % bis 8.000 € + 350 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 35, "umsatzFreispiele": 35,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Bonus bis 8.000 €", "Umsatz 35-fach"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "smash-casino", "name": "Smash Casino",
+      "bonus": "600 % bis 10.000 €", "bonusPaket": false,
+      "umsatzBonus": 10, "umsatzFreispiele": null,
+      "bearbeitung": "Sofort", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Philippinen",
+      "methoden": [], "merkmale": ["Umsatz 10-fach"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "coldbet", "name": "Coldbet",
+      "bonus": "200 % bis 1.500 € + 150 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 35, "umsatzFreispiele": 0,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Estland",
+      "methoden": [], "merkmale": ["Freispiele ohne Umsatz"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "foxslots-casino", "name": "FoxSlots Casino",
+      "bonus": "275 % bis 1.500 € + 200 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 35, "umsatzFreispiele": 20,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Freispiele 20-fach"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "hercules-casino", "name": "Hercules Casino",
+      "bonus": "300 % bis 1.000 € + 150 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 0, "umsatzFreispiele": 0,
+      "bearbeitung": "Sofort", "bearbeitungStunden": 0,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Bonus ohne Umsatz", "Freispiele ohne Umsatz"],
+      "beschreibung": "<p>Hercules Casino fällt in unserer Formel durch zwei Werte auf. Die Bearbeitung von Auszahlungen gibt der Anbieter mit „sofort“ an, und für den Willkommensbonus von 300 % bis 1.000 € plus 150 Freispiele nennt er weder für das Bonusgeld noch für die Freispiele eine Umsatzbedingung. Damit fällt die häufigste Bremse vor einer Auszahlung weg: Du musst keinen Umsatz abarbeiten, bevor Gewinne aus dem Bonus frei werden.</p><p>Prüfe vor der Einzahlung trotzdem die Bonusbedingungen. Auch Angebote ohne Umsatz haben oft andere Regeln, etwa eine Gewinnobergrenze, Mindestbeträge pro Einzahlung oder eine Frist. Bei 300 % ist außerdem üblich, dass sich der Bonus auf mehrere Einzahlungen verteilt. Die Lizenz stammt aus Curaçao, in Deutschland ist das Angebot damit nicht erlaubt. Angaben zu Auszahlungslimits liegen uns nicht vor, deshalb zählt dieses Kriterium in der Formel mit null Punkten.</p>",
+      "plus": ["Bearbeitung von Auszahlungen laut Anbieter sofort", "Bonus und Freispiele laut Anbieter ohne Umsatzbedingung", "150 Freispiele zusätzlich zum Einzahlungsbonus"],
+      "minus": ["Lizenz aus Curaçao, in Deutschland nicht erlaubt", "Gewinnobergrenze und Frist vorher in den Bonusbedingungen prüfen", "Keine Angaben zu Auszahlungslimits"],
+      "geprueft": true
+    },
+    {
+      "id": "vegazone-casino", "name": "VegaZone Casino",
+      "bonus": "260 % bis 2.800 € + 260 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 45, "umsatzFreispiele": 45,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["260 Freispiele"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    },
+    {
+      "id": "spinsamurai", "name": "SpinSamurai",
+      "bonus": "305 % bis 800 € + 75 Freispiele", "bonusPaket": false,
+      "umsatzBonus": 45, "umsatzFreispiele": 45,
+      "bearbeitung": "unter 24 Std.", "bearbeitungStunden": 24,
+      "mindestauszahlung": null, "limit": null, "lizenz": "Curaçao",
+      "methoden": [], "merkmale": ["Einzahlung ab 10 €"],
+      "beschreibung": null, "plus": [], "minus": [], "geprueft": true
+    }
+  ]
+}

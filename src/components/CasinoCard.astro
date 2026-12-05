@@ -1,0 +1,219 @@
+---
+import TimeTrack from './TimeTrack.astro';
+import { CASINO_BUTTONS_ENABLED, MAIN_SITE_URL } from '../consts';
+import { umsatzText, type BewerteterCasino } from '../lib/score';
+import { euro, zahl } from '../lib/format';
+
+interface Props {
+  casino: BewerteterCasino;
+  rank: number;
+}
+const { casino: c, rank } = Astro.props;
+const folgt = 'Angaben folgen';
+const bonus = c.bonus ? (c.bonusPaket ? `${c.bonus} (Paket über mehrere Einzahlungen)` : c.bonus) : null;
+const tags = [...c.merkmale].slice(0, 3);
+---
+<article class="casino" id={`casino-${c.id}`} aria-labelledby={`name-${c.id}`}>
+  <p class="casino__rank" aria-label={`Platz ${rank}`}>{rank}</p>
+  <div class="casino__main">
+    <h3 class="casino__name" id={`name-${c.id}`}>{c.name}</h3>
+    <p class="casino__bonus"><span>Willkommensbonus:</span> {bonus ?? folgt}</p>
+    {tags.length > 0 && (
+      <ul class="casino__tags">{tags.map((t) => <li>{t}</li>)}</ul>
+    )}
+  </div>
+  <dl class="casino__facts">
+    <div><dt>Umsatz</dt><dd>{umsatzText(c) ?? 'k. A.'}</dd></div>
+    <div><dt>Mindestauszahlung</dt><dd>{c.mindestauszahlung != null ? euro(c.mindestauszahlung) : 'k. A.'}</dd></div>
+    <div><dt>Lizenz</dt><dd>{c.lizenz ?? 'k. A.'}</dd></div>
+    <div><dt>Auszahlung per</dt><dd>{c.methoden.length ? c.methoden.join(', ') : 'k. A.'}</dd></div>
+  </dl>
+  <div class="casino__time">
+    <TimeTrack stunden={c.bearbeitungStunden} text={c.bearbeitung} />
+  </div>
+  <div class="casino__side">
+    <p class="score">
+      <span class="score__num"><span class="score__value">{zahl(c.bewertung.gesamt)}</span><span class="score__max">/10</span></span>
+      <span class="score__label">Auszahlungs-Score{!c.geprueft && ' (vorläufig)'}</span>
+    </p>
+    {CASINO_BUTTONS_ENABLED ? (
+      <a class="btn casino__btn" href={MAIN_SITE_URL}>Zum Angebot<span class="sr-only"> von {c.name}</span></a>
+    ) : (
+      <span class="btn btn--ghost casino__btn" aria-disabled="true">Angebot folgt</span>
+    )}
+  </div>
+</article>
+
+<style>
+  .casino {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-4) var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    background: var(--c-surface);
+  }
+
+  .casino__rank {
+    font-family: var(--f-head);
+    font-stretch: 80%;
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--c-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 1.6ch;
+  }
+
+  .casino__main {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+
+  .casino__name {
+    font-size: 1.375rem;
+  }
+
+  .casino__bonus {
+    font-size: 0.97rem;
+  }
+
+  .casino__bonus span {
+    color: var(--c-muted);
+  }
+
+  .casino__tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .casino__tags li {
+    font-size: var(--fs-xs);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--c-line-strong);
+  }
+
+  .casino__facts,
+  .casino__time,
+  .casino__side {
+    grid-column: 1 / -1;
+  }
+
+  .casino__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3) var(--s-4);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .casino__facts dt {
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  .casino__facts dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.97rem;
+    line-height: 1.35;
+  }
+
+  .casino__side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+
+  .score {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+    line-height: 1.1;
+  }
+
+  .score__num {
+    display: flex;
+    align-items: baseline;
+    gap: 0.1rem;
+  }
+
+  .score__value {
+    font-family: var(--f-head);
+    font-weight: 800;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score__max {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .score__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .casino__btn {
+    flex: 1;
+    max-width: 14rem;
+  }
+
+  @media (min-width: 900px) {
+    .casino {
+      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.05fr) 11rem;
+      grid-template-areas:
+        'rank main facts side'
+        'rank main time side';
+      gap: var(--s-4) var(--s-5);
+      padding: var(--s-5) var(--s-5);
+      align-items: start;
+    }
+
+    .casino__rank {
+      grid-area: rank;
+      font-size: 2.5rem;
+    }
+
+    .casino__main {
+      grid-area: main;
+    }
+
+    .casino__facts {
+      grid-area: facts;
+      grid-column: auto;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .casino__time {
+      grid-area: time;
+      grid-column: auto;
+    }
+
+    .casino__side {
+      grid-area: side;
+      grid-column: auto;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: start;
+      gap: var(--s-3);
+    }
+
+    .casino__btn {
+      max-width: none;
+    }
+  }
+</style>

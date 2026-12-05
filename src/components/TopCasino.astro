@@ -1,0 +1,82 @@
+---
+import { limitText, umsatzText, type BewerteterCasino } from '../lib/score';
+import { euro, zahl } from '../lib/format';
+
+interface Props {
+  casino: BewerteterCasino;
+  rank: number;
+}
+const { casino: c, rank } = Astro.props;
+
+// Solange kein redaktioneller Text in casinos.json steht, fassen wir nur die vorhandenen Anbieterangaben zusammen.
+const fakten: string[] = [];
+if (c.bearbeitung) fakten.push(`Die Bearbeitungszeit für Auszahlungen gibt ${c.name} mit „${c.bearbeitung}“ an.`);
+if (c.lizenz) fakten.push(`Die Lizenz stammt laut Anbieter aus ${c.lizenz}.`);
+if (limitText(c)) fakten.push(`Das Auszahlungslimit liegt bei ${limitText(c)}.`);
+if (umsatzText(c)) fakten.push(`Für den Willkommensbonus gilt ein Umsatz von ${umsatzText(c)}.`);
+if (c.mindestauszahlung != null) fakten.push(`Auszahlungen sind ab ${euro(c.mindestauszahlung)} möglich.`);
+const fehlt = c.bewertung.fehlend;
+---
+<section class="top" aria-labelledby={`top-${c.id}`}>
+  <h3 id={`top-${c.id}`}>{rank}. {c.name} <span class="top__score">Score {zahl(c.bewertung.gesamt)} von 10</span></h3>
+  {c.beschreibung ? (
+    <div class="top__text" set:html={c.beschreibung} />
+  ) : (
+    <div class="top__text">
+      <p>{fakten.join(' ')} {fakten.length > 0 && 'Alle Angaben stammen vom Anbieter.'}</p>
+      {fehlt.length > 0 && (
+        <p class="top__missing">Noch nicht geprüft: {fehlt.join(', ')}. Der Score steigt oder fällt, sobald diese Werte feststehen.</p>
+      )}
+    </div>
+  )}
+  {(c.plus.length > 0 || c.minus.length > 0) && (
+    <div class="proscons">
+      <div class="pros">
+        <h4>Das spricht dafür</h4>
+        <ul>{c.plus.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="cons">
+        <h4>Darauf solltest du achten</h4>
+        <ul>{c.minus.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .top {
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: var(--s-5);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+  }
+
+  .top h3 {
+    font-size: var(--fs-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+  }
+
+  .top__score {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--c-accent);
+  }
+
+  .top__text {
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+    max-width: var(--w-text);
+  }
+
+  .top__missing {
+    font-size: var(--fs-sm);
+    color: var(--c-muted);
+  }
+</style>

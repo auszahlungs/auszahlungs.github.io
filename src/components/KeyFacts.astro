@@ -1,0 +1,20 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+<section class="keyfacts" aria-labelledby="kurz">
+  <h2 id="kurz">Das Wichtigste in Kürze</h2>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</section>

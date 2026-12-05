@@ -1,0 +1,22 @@
+# Prüfungen für Pull Requests (ohne Veröffentlichung).
+name: Check
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:types
+      - run: npm run build
+      - name: Mobil-Check bei 360 px
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run check:mobile

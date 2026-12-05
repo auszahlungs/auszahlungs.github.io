@@ -1,0 +1,178 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import Toc from '../components/Toc.astro';
+import Faq from '../components/Faq.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import Related from '../components/Related.astro';
+import AgeNotice from '../components/AgeNotice.astro';
+import { AUTHOR } from '../consts';
+import { verarbeite } from '../lib/content-html';
+import { datum } from '../lib/format';
+import { url, absUrl } from '../lib/url';
+import { pfad, ogPfad, brotkrumen, type Seite } from '../lib/pages';
+import { graph, article, breadcrumbs, faqPage, webPage, person } from '../lib/schema';
+
+export async function getStaticPaths() {
+  const alle = await getCollection('seiten');
+  return alle.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, alle } }));
+}
+
+interface Props {
+  entry: Seite;
+  alle: Seite[];
+}
+const { entry, alle } = Astro.props;
+const d = entry.data;
+const path = pfad(entry);
+const crumbs = brotkrumen(entry, alle);
+const html = verarbeite(entry.rendered!.html, path);
+const headings = (entry.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
+const istArtikel = d.typ === 'artikel';
+const og = ogPfad(d.slug);
+
+const nodes: Record<string, unknown>[] = [];
+if (istArtikel) {
+  nodes.push(
+    webPage(path, d.title, d.description),
+    article({ path, headline: d.h1, description: d.description, image: absUrl(og), published: d.veroeffentlicht, modified: d.aktualisiert }),
+    person(),
+  );
+} else {
+  nodes.push(webPage(path, d.title, d.description, d.typ === 'hub' ? 'CollectionPage' : d.slug === 'ueber-uns' ? 'AboutPage' : 'WebPage'));
+  if (d.slug === 'ueber-uns') nodes.push(person());
+}
+nodes.push(breadcrumbs(crumbs));
+if (d.faq?.length) nodes.push(faqPage(path, d.faq));
+const schema = graph(nodes);
+
+// Hub: alle Artikel nach Themen gruppiert
+const artikel = alle.filter((e) => e.data.typ === 'artikel');
+const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen'))];
+---
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogImage={og}
+  ogType={istArtikel ? 'article' : 'website'}
+  noindex={d.noindex}
+  schema={schema}
+  published={d.veroeffentlicht}
+  modified={d.aktualisiert}
+>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <header class="page-head">
+      <h1>{d.h1}</h1>
+      {(istArtikel || d.typ === 'hub') && (
+        <p class="byline">
+          Aktualisiert am <time datetime={d.aktualisiert.toISOString().slice(0, 10)}>{datum(d.aktualisiert)}</time> von
+          <a href={url('/ueber-uns/') + '#' + AUTHOR.id}>{AUTHOR.name}</a>
+        </p>
+      )}
+    </header>
+
+    {istArtikel ? (
+      <div class="article-grid">
+        <div class="article-main">
+          {d.kurz && <KeyFacts items={d.kurz} />}
+          <Toc headings={headings} variant="inline" />
+          <article class="prose" set:html={html} />
+          {d.faq && <Faq items={d.faq} />}
+          <AgeNotice />
+          <AuthorBox updated={d.aktualisiert} />
+          {d.verwandt && <Related slugs={d.verwandt} />}
+        </div>
+        <aside class="article-aside">
+          <Toc headings={headings} variant="aside" />
+        </aside>
+      </div>
+    ) : (
+      <div class="section-stack">
+        <div class="prose" set:html={html} />
+        {d.typ === 'hub' && (
+          <div class="hub">
+            {cluster.map((name) => (
+              <section class="hub__group" aria-label={name}>
+                <h2>{name}</h2>
+                <ul>
+                  {artikel.filter((e) => (e.data.cluster ?? 'Weitere Themen') === name).map((e) => (
+                    <li>
+                      <a href={url(pfad(e))}>
+                        <strong>{e.data.navTitel}</strong>
+                        <span>{e.data.teaser ?? e.data.description}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+        {d.faq && <Faq items={d.faq} />}
+        {d.slug !== 'datenschutz' && <AgeNotice />}
+      </div>
+    )}
+  </div>
+</Base>
+
+<style>
+  .hub {
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+
+  .hub__group {
+    display: grid;
+  grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  .hub__group ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 720px) {
+    .hub__group ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hub__group a {
+    display: block;
+    height: 100%;
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .hub__group a:hover {
+    border-color: var(--c-accent);
+  }
+
+  .hub__group strong {
+    display: block;
+    font-family: var(--f-head);
+    font-stretch: 92%;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .hub__group span {
+    display: block;
+    margin-top: var(--s-2);
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+</style>

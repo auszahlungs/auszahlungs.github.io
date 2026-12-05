@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import { SITE_NAME } from '../consts';
+import { url } from '../lib/url';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+
+const items = [
+  { href: '/ratgeber/', label: 'Ratgeber' },
+  { href: '/auszahlungsdauer/', label: 'Auszahlungsdauer' },
+  { href: '/zahlungsmethoden/', label: 'Zahlungsmethoden' },
+  { href: '/glossar/', label: 'Glossar' },
+  { href: '/ueber-uns/', label: 'Über uns' },
+];
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href) && href !== '/ratgeber/');
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={url('/')}>
+      <Logo />
+      <span>{SITE_NAME}</span>
+    </a>
+    <nav class="nav-main" aria-label="Hauptnavigation">
+      <ul>
+        {items.map((item) => (
+          <li><a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="badge-18" href={url('/spielerschutz/')} aria-label="18+ Spielerschutz">18+</a>
+    <details class="nav-mobile">
+      <summary>Menü</summary>
+      <nav aria-label="Navigation">
+        <ul>
+          {items.map((item) => (
+            <li><a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+          <li><a href={url('/spielerschutz/')}>Spielerschutz</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
