@@ -19,6 +19,16 @@
   --c-on-accent: #17132b;
   --c-line: rgb(238 240 246 / 0.12);
   --c-line-strong: rgb(238 240 246 / 0.24);
+  --c-field-line: rgb(238 240 246 / 0.45);     /* Rahmen von Eingabefeldern, mind. 3:1 */
+  --c-accent-tint: rgb(168 152 255 / 0.13);    /* Icon-Felder, Zonen in Grafiken */
+
+  /* Datenfarben für die vier Score-Kriterien (Kategorien, feste Reihenfolge).
+     Geprüft mit dem Palette-Validator gegen --c-surface und --c-bg: Helligkeitsband, Farbsehschwäche
+     (ΔE ≥ 10), Unterscheidbarkeit (ΔE ≥ 21) und Kontrast ≥ 3:1. Beschriftungen bleiben in Textfarben. */
+  --c-teil-1: #9887ef;      /* Bearbeitungszeit */
+  --c-teil-2: #00a888;      /* Auszahlungslimit */
+  --c-teil-3: #d28e05;      /* Umsatzbedingung */
+  --c-teil-4: #338ced;      /* Lizenz */
 
   /* Schrift */
   --f-head: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
@@ -49,6 +59,9 @@
   --r-lg: 16px;
   --r-xl: 24px;
   --r-pill: 999px;
+
+  /* Tiefe: Licht von oben, feine Kante oben, kleiner Schatten unten */
+  --elev-1: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3);
 
   --w-page: 1160px;
   --w-text: 44rem;
@@ -423,7 +436,7 @@ strong {
   gap: var(--s-3);
 }
 
-/* ---------- Hinweise: 18+, Werbung, Entwurf ---------- */
+/* ---------- Hinweise: 18+, Entwurf ---------- */
 
 .age-notice {
   display: flex;
@@ -443,17 +456,6 @@ strong {
 
 .age-notice .badge-18 {
   flex: none;
-}
-
-.ad-label {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border-radius: var(--r-pill);
-  background: var(--c-surface-2);
-  color: var(--c-muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  vertical-align: middle;
 }
 
 .draft-note {
@@ -495,6 +497,111 @@ strong {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
   max-width: var(--w-text);
+  align-content: start;
+}
+
+/* Artikelkopf: Themen-Chip über der H1, rechts eine Kachel mit Themen-Icon auf Guilloche */
+.kopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.lesezeit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.lesezeit__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.thema {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--c-accent-tint);
+  color: var(--c-accent-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.thema:hover {
+  color: var(--c-text);
+  background: rgb(168 152 255 / 0.22);
+}
+
+.thema__icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--c-accent);
+}
+
+.kopfbild {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .page-head--bild {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--s-7);
+  }
+
+  .page-head--bild > :not(.kopfbild) {
+    grid-column: 1;
+    max-width: var(--w-text);
+  }
+
+  .kopfbild {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    min-height: 10rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    box-shadow: var(--elev-1);
+  }
+
+  .kopfbild::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 22rem;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    background: var(--c-accent);
+    opacity: 0.2;
+    -webkit-mask: var(--rosette) center / contain no-repeat;
+    mask: var(--rosette) center / contain no-repeat;
+  }
+
+  .kopfbild__icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 1rem;
+    border-radius: 50%;
+    background: var(--c-surface);
+    box-shadow: 0 0 0 1px var(--c-line-strong), 0 0 0 0.6rem var(--c-surface);
+    color: var(--c-accent);
+  }
 }
 
 .byline {
@@ -659,6 +766,7 @@ strong {
 /* ---------- Kästen ---------- */
 
 .keyfacts {
+  box-shadow: var(--elev-1);
   background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--r-xl);
@@ -754,6 +862,7 @@ strong {
 }
 
 .faq details {
+  box-shadow: var(--elev-1);
   border: 1px solid var(--c-line);
   border-radius: var(--r-lg);
   background: var(--c-surface);
@@ -857,6 +966,7 @@ strong {
 }
 
 .related a {
+  box-shadow: var(--elev-1);
   display: block;
   height: 100%;
   padding: var(--s-4) var(--s-5);
@@ -879,12 +989,39 @@ strong {
   line-height: 1.3;
 }
 
-.related span {
+.related a > span:last-child {
   display: block;
   margin-top: var(--s-2);
   color: var(--c-muted);
   font-size: var(--fs-sm);
   line-height: 1.45;
+}
+
+.related__kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.related__icon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--r-md);
+  background: var(--c-accent-tint);
+  color: var(--c-accent);
+}
+
+.related__icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.related__thema {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
 }
 
 /* ---------- Artikel-Layout ---------- */
@@ -989,4 +1126,1490 @@ strong {
 .proscons .cons li::before {
   content: '–';
   color: var(--c-muted);
+}
+
+/* ---------- Hinweiskästen im Fließtext (> **Tipp:** …) ---------- */
+
+.prose blockquote.callout {
+  position: relative;
+  padding: var(--s-4) var(--s-5) var(--s-4) 3.6rem;
+  box-shadow: var(--elev-1);
+}
+
+.prose blockquote.callout::before {
+  position: absolute;
+  left: var(--s-4);
+  top: var(--s-4);
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  background: var(--c-accent-soft);
+  color: var(--c-accent-ink);
+}
+
+.prose blockquote.callout--tipp::before {
+  content: '✓';
+}
+
+.prose blockquote.callout--wichtig::before {
+  content: '!';
+}
+
+.prose blockquote.callout--beispiel::before {
+  content: '€';
+}
+
+/* Definition (Startseite): Akzentfläche, im Kreis die 24-Stunden-Schwelle */
+.prose blockquote.callout--definition {
+  background: var(--c-accent-tint);
+  border-color: rgb(168 152 255 / 0.35);
+}
+
+.prose blockquote.callout--definition::before {
+  content: '24';
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.prose blockquote.callout strong:first-child {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+}
+
+/* ---------- Ablauf einer Auszahlung (Startseite und Artikel) ---------- */
+
+.tracker {
+  padding: var(--s-5);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  box-shadow: var(--elev-1);
+}
+
+.tracker__title {
+  font-family: var(--f-head);
+  font-stretch: 90%;
+  font-weight: 760;
+  font-size: 1.125rem;
+  margin-bottom: var(--s-4);
+}
+
+.tracker__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.prose .tracker__list {
+  padding: 0;
+}
+
+.prose .tracker__list > li {
+  padding-left: 0;
+  min-height: 0;
+}
+
+.prose .tracker__list > li::before {
+  content: none;
+}
+
+.prose .tracker__list > li + li {
+  margin-top: 0;
+}
+
+.tracker__list::before,
+.tracker__list::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--c-surface-2);
+}
+
+.tracker__list::after {
+  background: var(--c-accent);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tracker__list::after {
+    animation: tracker-fill 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s both;
+  }
+}
+
+@keyframes tracker-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.tracker__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+.tracker__dot {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 4px var(--c-surface);
+}
+
+.tracker__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  align-items: baseline;
+  line-height: 1.35;
+}
+
+.tracker__head strong {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+}
+
+.tracker__head span {
+  font-size: var(--fs-sm);
+  color: var(--c-accent);
+}
+
+.tracker__text {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+  margin-top: 0.15rem;
+}
+
+.prose .tracker__text {
+  margin-top: 0.15rem;
+}
+
+/* ---------- Sprungnavigation auf der Startseite ---------- */
+
+.jump {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-bottom: var(--s-1);
+  scrollbar-width: thin;
+}
+
+.jump a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.jump a:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+/* ---------- Umsatzrechner (Bonus-Ratgeber) ---------- */
+
+.rechner {
+  color-scheme: dark;
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--elev-1);
+}
+
+.prose .rechner__titel {
+  margin-top: 0;
+}
+
+.rechner__intro {
+  margin-top: var(--s-2);
+  color: var(--c-muted);
+}
+
+.rechner__felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.feld {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.feld__eingabe {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.feld input,
+.feld select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  font: inherit;
+  font-size: var(--fs-base);
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-field-line);
+  border-radius: var(--r-sm);
+}
+
+.feld input:hover,
+.feld select:hover {
+  border-color: var(--c-accent);
+}
+
+.feld__einheit {
+  min-width: 1.25em;
+  color: var(--c-muted);
+}
+
+.rechner__ergebnis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s-3);
+  margin: var(--s-6) 0 0;
+}
+
+.rechner__ergebnis > div {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+}
+
+.rechner__ergebnis dt {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.rechner__ergebnis dd {
+  margin: var(--s-1) 0 0;
+  font-family: var(--f-head);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text);
+}
+
+.prose .rechner__hinweis {
+  margin-top: var(--s-5);
+  font-weight: 600;
+}
+
+.prose .rechner__fussnote {
+  margin-top: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.feld--check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  grid-column: 1 / -1;
+  font-size: var(--fs-base);
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.feld--check input {
+  flex: none;
+  width: 1.25rem;
+  min-height: 0;
+  height: 1.25rem;
+  padding: 0;
+  accent-color: var(--c-accent);
+}
+
+/* Auszahlungsrechner: weniger, dafür breitere Felder (lange Methodennamen) */
+#ankunftsrechner .rechner__felder {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.prose .rechner__warnung {
+  margin-top: var(--s-5);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-accent-soft);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+
+.prose .rechner__warnung + .rechner__hinweis {
+  margin-top: var(--s-3);
+}
+
+
+/* ==========================================================================
+   Grafiken, Listen und Abschnitte (Version 2 der Gestaltung)
+   ========================================================================== */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.teil--1 {
+  --teil: var(--c-teil-1);
+}
+
+.teil--2 {
+  --teil: var(--c-teil-2);
+}
+
+.teil--3 {
+  --teil: var(--c-teil-3);
+}
+
+.teil--4 {
+  --teil: var(--c-teil-4);
+}
+
+/* ---------- Listen mit fettem Stichwort ---------- */
+
+.merk__zeit {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: var(--r-pill);
+  background: var(--c-accent-tint);
+  color: var(--c-accent-soft);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+/* Merkliste im Fließtext: Raute statt Punkt, etwas mehr Luft */
+.prose ul.merkliste:not(.raster) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose ul.merkliste:not(.raster) > li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.prose ul.merkliste:not(.raster) > li + li {
+  margin-top: 0.7em;
+}
+
+.prose ul.merkliste:not(.raster) > li::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transform: rotate(45deg);
+}
+
+/* Schritte im Fließtext: Nummern mit Verbindungslinie (wie eine Sendungsverfolgung) */
+.prose ol.schritte > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.925rem - 1px);
+  top: 2.2rem;
+  bottom: calc(-0.8em + 0.3rem);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--c-line-strong);
+}
+
+/* ---------- Gemeinsame Zeitachse ---------- */
+
+.zeitskala {
+  position: relative;
+  height: 1.3rem;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.zeitskala span {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.zeitskala span:first-child {
+  translate: 0 0;
+}
+
+.zeitskala span:last-child {
+  translate: -100% 0;
+}
+
+/* ---------- Grafik: Bearbeitungszeiten der Rangliste ---------- */
+
+.tempo {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  box-shadow: var(--elev-1);
+}
+
+.prose .tempo > * + * {
+  margin-top: 0;
+}
+
+.tempo__titel {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.tempo__plot {
+  position: relative;
+  height: 10.5rem;
+  margin-top: var(--s-2);
+  border-bottom: 2px solid var(--c-line-strong);
+}
+
+.tempo__plot,
+.tempo .zeitskala {
+  margin-inline: 0.5rem;
+}
+
+.tempo__zone {
+  position: absolute;
+  left: -0.5rem;
+  top: 0;
+  bottom: 0;
+  width: calc(60% + 0.5rem + 14px);
+  border-radius: var(--r-md) 0 0 0;
+  border-right: 2px dashed var(--c-accent);
+  background: var(--c-accent-tint);
+}
+
+.tempo__zone span {
+  position: absolute;
+  top: 0.45rem;
+  left: 52%;
+  translate: -50% 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-accent-soft);
+  white-space: nowrap;
+}
+
+.tempo__spalte {
+  position: absolute;
+  bottom: 0.45rem;
+  left: var(--x);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.tempo__zahl {
+  font-family: var(--f-head);
+  font-weight: 760;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo__punkt {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-surface);
+}
+
+.tempo__fazit {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Grafik: Auszahlungsmethoden nach Dauer ---------- */
+
+.methoden {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.prose .methoden > * + *,
+.prose .methoden li + li {
+  margin-top: 0;
+}
+
+.methoden__kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.methoden__kopf > span {
+  display: none;
+}
+
+.prose .methoden__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.methode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.prose .methode > * + * {
+  margin-top: 0;
+}
+
+.methode__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.methode__icon {
+  color: var(--c-accent);
+}
+
+.methode__balken {
+  position: relative;
+  height: 0.75rem;
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(90deg, transparent calc(25% - 1px), var(--c-bg) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px)),
+    linear-gradient(90deg, transparent calc(60% - 1px), var(--c-bg) calc(60% - 1px) calc(60% + 1px), transparent calc(60% + 1px)),
+    var(--c-surface-2);
+}
+
+.methode__spanne,
+.methode__weiter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--von);
+  width: max(0.75rem, calc(var(--bis) - var(--von)));
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+}
+
+.methode__weiter {
+  background: repeating-linear-gradient(90deg, var(--c-accent) 0 6px, transparent 6px 10px);
+  opacity: 0.7;
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
+}
+
+.methode__balken--ohne {
+  height: auto;
+  background: none;
+  border: 1px dashed var(--c-line-strong);
+  padding: 0.05rem 0.6rem;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  justify-self: start;
+}
+
+.methode__info {
+  display: grid;
+  gap: 0.15rem;
+  line-height: 1.45;
+}
+
+.methode__dauer {
+  font-size: 0.97rem;
+}
+
+.methode__kosten {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+@media (min-width: 900px) {
+  .methoden__kopf,
+  .methode {
+    grid-template-columns: 13rem minmax(0, 1fr) 19rem;
+    column-gap: var(--s-5);
+    align-items: center;
+  }
+
+  .methoden__kopf > span {
+    display: block;
+  }
+
+  .methoden__kopf .zeitskala {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Abschnitte (Startseite, Glossar, Spielerschutz) ---------- */
+
+.prose > .abschnitt {
+  margin-top: var(--s-7);
+}
+
+.prose > .abschnitt:first-child {
+  margin-top: 0;
+}
+
+.prose .abschnitt > * + *,
+.prose .abschnitt__rumpf > * + * {
+  margin-top: 1.1em;
+}
+
+.prose .abschnitt h2 {
+  margin-top: 0;
+}
+
+.prose .abschnitt h2 + * {
+  margin-top: 0.6em;
+}
+
+/* Raster aus Karten mit Icon (z. B. „Woran du erkennst“) */
+.prose ul.raster {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.prose ul.raster > li {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem var(--s-3);
+  align-content: start;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.raster__icon {
+  grid-row: 1 / span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.4rem;
+  border-radius: var(--r-md);
+  background: var(--c-accent-tint);
+  color: var(--c-accent);
+}
+
+.prose ul.raster .merk__titel,
+.home__guide ol.schritte .merk__titel {
+  hyphens: manual;
+}
+
+.prose ul.raster .merk__titel {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+  line-height: 1.3;
+  align-self: center;
+}
+
+.prose ul.raster .merk__text {
+  grid-column: 2;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+  line-height: 1.55;
+}
+
+.prose ul.raster .merk__text a {
+  color: var(--c-text);
+}
+
+/* Listen ohne Stichwort im Raster: Text steht neben dem Icon */
+.prose ul.raster > li:not(.merk) {
+  align-items: center;
+  font-size: 0.97rem;
+}
+
+.prose ul.raster > li:not(.merk) .raster__icon {
+  grid-row: auto;
+}
+
+@media (min-width: 720px) {
+  .prose ul.raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Zeilen: Problem links, Lösung rechts (z. B. „Typische Bremsen“) */
+.prose ul.raster--zeilen {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  overflow: hidden;
+}
+
+.prose ul.raster--zeilen > li {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: var(--s-4) var(--s-5);
+}
+
+.prose ul.raster--zeilen > li + li {
+  border-top: 1px solid var(--c-line);
+}
+
+/* ---------- Startseite: Ratgeber-Teil ---------- */
+
+.home__guide {
+  max-width: none;
+}
+
+.home__guide .abschnitt > :is(h2, p),
+.home__guide .abschnitt__rumpf {
+  max-width: var(--w-text);
+}
+
+.home__guide > .abschnitt {
+  margin-top: var(--s-8);
+}
+
+.home__guide > .abschnitt:first-child {
+  margin-top: 0;
+}
+
+/* Zahlungsmethoden und Schritte nutzen die volle Breite */
+.home__guide .methoden {
+  margin-block: var(--s-5);
+}
+
+/* Schritte als Karten */
+.home__guide ol.schritte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  margin-block: var(--s-5);
+}
+
+.home__guide ol.schritte > li {
+  margin: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-height: 0;
+  padding: var(--s-4) var(--s-5) var(--s-5) calc(var(--s-5) + 2.6rem);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.home__guide ol.schritte > li::before {
+  left: var(--s-4);
+  top: var(--s-4);
+}
+
+.prose.home__guide ol.schritte > li::after {
+  content: none;
+}
+
+.home__guide ol.schritte .merk__titel {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.home__guide ol.schritte .merk__zeit {
+  justify-self: start;
+  margin-left: 0;
+}
+
+.home__guide ol.schritte .merk__text {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+  line-height: 1.55;
+}
+
+.home__guide ol.schritte .merk__text a {
+  color: var(--c-text);
+}
+
+@media (min-width: 720px) {
+  .home__guide ol.schritte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .home__guide ol.schritte {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home__guide ul.raster--raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Abschnitt mit Grafik daneben */
+  .home__guide .abschnitt--tempo {
+    display: grid;
+    grid-template-columns: minmax(0, var(--w-text)) minmax(0, 1fr);
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+
+  .home__guide .abschnitt--tempo > * {
+    grid-column: 1;
+  }
+
+  .home__guide .abschnitt--tempo > .tempo {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin-top: 0.4rem;
+  }
+
+  /* Zeilen: Icon | Problem | Lösung */
+  .home__guide ul.raster--zeilen > li {
+    grid-template-columns: 2.25rem minmax(0, 17rem) minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+
+  .home__guide ul.raster--zeilen .raster__icon {
+    grid-row: auto;
+  }
+
+  .home__guide ul.raster--zeilen .merk__titel {
+    align-self: start;
+    padding-top: 0.25rem;
+  }
+
+  .home__guide ul.raster--zeilen .merk__text {
+    grid-column: 3;
+    padding-top: 0.2rem;
+    font-size: 0.97rem;
+    color: var(--c-text);
+  }
+}
+
+/* Band: Rechtslage */
+.abschnitt--band {
+  padding: var(--s-5);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  box-shadow: var(--elev-1);
+}
+
+.abschnitt__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.abschnitt__kopf .kennzahlen {
+  flex-basis: 100%;
+  margin-top: var(--s-2);
+}
+
+.abschnitt__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-accent-tint);
+  color: var(--c-accent);
+  flex: none;
+}
+
+@media (min-width: 960px) {
+  .abschnitt--band {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, var(--w-text));
+    column-gap: var(--s-7);
+    padding: var(--s-6) var(--s-6) var(--s-6) var(--s-6);
+  }
+
+  .prose .abschnitt--band > * + * {
+    margin-top: 0;
+  }
+
+  .abschnitt--band .abschnitt__kopf {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+
+  .abschnitt__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.75rem;
+  }
+}
+
+/* ---------- Spielerschutz: Hilfe-Kontakte ---------- */
+
+.kontakte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.kontakt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.prose .kontakt > * + * {
+  margin-top: 0;
+}
+
+.kontakt__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.45rem;
+  border-radius: var(--r-md);
+  background: var(--c-accent-tint);
+  color: var(--c-accent);
+}
+
+.prose .kontakt__land {
+  align-self: center;
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-size: 1.0625rem;
+}
+
+.prose .kontakt ul {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.97rem;
+}
+
+@media (min-width: 900px) {
+  .kontakte {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .kontakt:first-child {
+    grid-row: span 2;
+  }
+}
+
+/* ---------- Glossar: Begriffe als Karten ---------- */
+
+.begriffe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.begriff {
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  scroll-margin-top: var(--s-5);
+}
+
+.prose .begriff h3 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+
+.prose .begriff > * + * {
+  margin-top: 0.6em;
+}
+
+.prose .begriff p {
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .begriffe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Breite Seiten (Glossar, Spielerschutz): Kopf- und Fließtext bleiben schmal, Raster dürfen breit werden */
+.prose.prose--breit {
+  max-width: none;
+}
+
+.prose--breit > :not(.abschnitt),
+.prose--breit .abschnitt > :is(h2, p, ol, ul:not(.raster)) {
+  max-width: var(--w-text);
+}
+
+/* ---------- Formel des Auszahlungs-Scores (Startseite und Methodik) ---------- */
+.formel {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.formel__titel {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+  font-size: 1rem;
+}
+
+.formel__balken {
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.formel__teil {
+  width: var(--w);
+  background: var(--teil);
+}
+
+.formel__legende {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1) var(--s-4);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.formel__legende li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  hyphens: manual;
+}
+
+.formel__legende strong {
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .formel__legende {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.formel__legende li::before {
+  content: '';
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--teil);
+  translate: 0 0.05rem;
+}
+
+@media (min-width: 720px) {
+  .formel__legende {
+    display: flex;
+    gap: 2px;
+  }
+
+  .formel__legende li {
+    flex: none;
+    width: var(--w);
+    padding-right: var(--s-3);
+  }
+}
+
+
+.prose .formel > * + *,
+.prose .formel__legende li + li {
+  margin-top: 0;
+}
+
+.prose .formel {
+  margin-block: var(--s-4);
+}
+
+.prose ol.formel__legende > li {
+  padding-left: 0;
+  min-height: 0;
+}
+
+.prose ol.formel__legende > li::before {
+  content: '';
+  position: static;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--teil);
+}
+
+/* Methodik: Legende als Liste untereinander (lange Bezeichnungen) */
+.formel--liste .formel__legende {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.formel--liste .formel__legende li {
+  width: auto;
+  padding-right: 0;
+}
+
+.farbmarke {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.55rem;
+  border-radius: 3px;
+  background: var(--teil);
+  vertical-align: 0.05em;
+}
+
+.table-scroll td.punkte {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.punkte__balken {
+  display: inline-block;
+  width: 4.5rem;
+  height: 6px;
+  margin-right: 0.65rem;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--teil) var(--p), var(--c-surface-2) var(--p));
+  vertical-align: 0.15em;
+}
+
+
+/* ---------- Startseite: zwei Etappen einer Auszahlung ---------- */
+
+.etappen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.etappe {
+  position: relative;
+  padding: var(--s-4) var(--s-5) var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  overflow: hidden;
+}
+
+/* Farbleiste oben: Etappe 1 kräftig (Casino), Etappe 2 heller (Zahlungsdienst) */
+.etappe::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--c-accent);
+}
+
+.etappe + .etappe::before {
+  background: var(--c-accent-soft);
+}
+
+.prose .etappe p {
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.prose .etappe p strong:first-child {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 600px) {
+  .etappen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Startseite: Kennzahlen im Band zur Rechtslage ---------- */
+
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  width: 100%;
+}
+
+.prose .kennzahlen p {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--c-muted);
+}
+
+.prose .kennzahlen strong {
+  display: block;
+  font-family: var(--f-head);
+  font-stretch: 90%;
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--c-accent);
+}
+
+@media (min-width: 960px) {
+  .kennzahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Im Band steht der Kopf als Spalte: nicht umbrechen, Kennzahlen in normaler Höhe */
+  .abschnitt--band .abschnitt__kopf {
+    flex-wrap: nowrap;
+  }
+
+  .abschnitt--band .abschnitt__kopf .kennzahlen {
+    flex-basis: auto;
+    margin-top: var(--s-3);
+  }
+}
+
+/* ---------- Rechner: Grafiken ---------- */
+
+/* Auszahlungsrechner: Zeitstrahl Antrag → Freigabe → Geld da; die Balkenteile zeigen den Anteil von Bearbeitung und Transfer */
+.zeitstrahl {
+  --anteil: 50%;
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 1.6rem 0 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.zeitstrahl[hidden] {
+  display: none;
+}
+
+.zeitstrahl::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.45rem;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--c-accent) 0 var(--anteil), var(--c-accent-soft) var(--anteil) 100%);
+}
+
+/* Punkte auf dem Balken: Anfang, Freigabe (an der Stelle des Anteils), Ende */
+.zeitstrahl::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: calc(var(--anteil) - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--c-surface);
+  box-shadow: inset 0 0 0 3px var(--c-accent);
+}
+
+.zeitstrahl__punkt {
+  display: grid;
+  gap: 0.1rem;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+
+.zeitstrahl__punkt:nth-child(2) {
+  text-align: center;
+}
+
+.zeitstrahl__punkt:nth-child(3) {
+  text-align: right;
+}
+
+.zeitstrahl__titel {
+  color: var(--c-muted);
+}
+
+.zeitstrahl__datum {
+  font-family: var(--f-head);
+  font-stretch: 92%;
+  font-weight: 720;
+  font-size: 0.9375rem;
+  color: var(--c-text);
+}
+
+/* Umsatzrechner: Bonus und rechnerischer Verlust nebeneinander */
+.gegenueber {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+}
+
+.prose .gegenueber > * + * {
+  margin-top: 0;
+}
+
+.gegenueber__zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.gegenueber__balken {
+  height: 0.75rem;
+  border-radius: var(--r-pill);
+  background: var(--c-bg);
+  overflow: hidden;
+}
+
+.gegenueber__fuellung {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.gegenueber__fuellung--bonus {
+  background: var(--c-accent);
+}
+
+.gegenueber__fuellung--verlust {
+  background: var(--c-teil-3);
+}
+
+@media (min-width: 560px) {
+  .gegenueber__zeile {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gegenueber__fuellung {
+    transition: none;
+  }
+}
+
+/* Ergebnis „Bonus minus Verlust“: Farbe unterstützt das Vorzeichen, das im Wert selbst steht */
+.rechner__ergebnis .ist-negativ dd {
+  color: #f2b04a;
+}
+
+.rechner__ergebnis .ist-positiv dd {
+  color: var(--c-accent);
+}
+
+/* Der Zeitstrahl steht im Fließtext: Nummernkreise der Textlisten hier abschalten */
+.prose ol.zeitstrahl > li {
+  padding-left: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.prose ol.zeitstrahl > li::before,
+.prose ol.zeitstrahl > li::after {
+  content: none;
+}
+
+/* Kürzel je Casino (statt Logos): Größe über font-size, Farbe über --farbe */
+.monogramm {
+  --farbe: var(--c-accent);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 0.7em;
+  font-family: var(--f-head);
+  font-stretch: 85%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--farbe);
+  background: color-mix(in oklab, var(--farbe) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--farbe) 38%, transparent);
+}
+
+/* Artikel: kurze Akzentlinie über jeder H2 gliedert lange Texte */
+article.prose > h2::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-bottom: var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
 }

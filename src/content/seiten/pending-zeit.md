@@ -40,7 +40,7 @@ Sobald du im Kassenbereich auf „Auszahlen“ klickst, bucht das Casino den Bet
 
 In dieser Phase passiert aus deiner Sicht nichts. Das Casino wartet entweder eine feste Frist ab oder reiht den Antrag in die Warteschlange der Zahlungsabteilung ein. Erst danach folgen Prüfung, Freigabe und Versand. Die Pending-Zeit ist also der erste Baustein der gesamten [Auszahlungsdauer](/auszahlungsdauer/), und bei vielen Anbietern der längste.
 
-Anbieter, die mit kurzer Bearbeitung werben, listen Vergleichsseiten wie [Schneller Auszahlung Casino](geld:). Ob ein Casino eine Pending-Zeit hat und wie lang sie ist, steht in seinen AGB, meist im Abschnitt zu Auszahlungen.
+Welche Bearbeitungszeit die Casinos unserer [Rangliste](/#rangliste) angeben, steht in jeder Karte. Ob ein Casino eine Pending-Zeit hat und wie lang sie ist, steht in seinen AGB, meist im Abschnitt zu Auszahlungen.
 
 ## Auszahlungsstatus im Überblick
 
@@ -55,11 +55,13 @@ Die Bezeichnungen unterscheiden sich von Casino zu Casino, die Logik ist aber fa
 | Abgelehnt (declined, rejected) | Auszahlung verweigert, meist mit Grund | Grund lesen, Problem beheben, neu beantragen |
 | Storniert (cancelled, reversed) | Antrag abgebrochen, Guthaben zurück auf dem Spielerkonto | prüfen, wer storniert hat und warum |
 
+<span data-wenn="/auszahlung-nicht-angekommen/">Steht deine Auszahlung auf „gesendet“, ist das Geld aber nach der üblichen Laufzeit nicht da, hilft der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
+
 ## Wie lange dauert die Pending-Zeit?
 
 Eine einheitliche Regel gibt es nicht. In den AGB findest du häufig Zeiträume zwischen 24 und 72 Stunden, manchmal auch „bis zu fünf Werktage“ für die gesamte Bearbeitung. Casinos mit schneller Auszahlung geben dagegen „sofort“ oder wenige Stunden an. Dort wird ein Antrag bei verifizierten Konten oft automatisch freigegeben.
 
-Neben der festen Frist verlängern zwei Dinge die Phase: Wochenenden, wenn die Zahlungsabteilung nur werktags arbeitet, und die erste Auszahlung, wenn das Casino vorher die [Verifizierung](/verifizierung/) abschließen muss. Bei hohen Beträgen kann außerdem eine zusätzliche Prüfung anstehen.
+Neben der festen Frist verlängern zwei Dinge die Phase: Wochenenden, wenn die Zahlungsabteilung nur werktags arbeitet, und die erste Auszahlung, wenn das Casino vorher die [Verifizierung](/verifizierung/) abschließen muss. Bei hohen Beträgen kann außerdem eine zusätzliche Prüfung anstehen.<span data-wenn="/auszahlung-wochenende/"> Wie du Wochenenden und Feiertage einplanst, erklärt der Ratgeber zur [Auszahlung am Wochenende](/auszahlung-wochenende/).</span>
 
 ### Beispiel: eine Auszahlung mit 48 Stunden Pending-Zeit
 
@@ -81,7 +83,9 @@ Reverse Withdrawal heißt auf Deutsch so viel wie „umgekehrte Auszahlung“. G
 
 Technisch ist das bequem, zum Beispiel wenn du dich beim Betrag vertippt hast. Praktisch ist es aber ein bekanntes Risiko: Der Gewinn steht wieder zum Spielen bereit, und die Versuchung ist groß, „nur noch eine Runde“ zu drehen. Spielerschutzorganisationen sehen genau darin ein Problem, weil ein bereits erzielter Gewinn wieder ins Spiel zurückfließt. In einigen regulierten Märkten ist das Zurückholen von Auszahlungen deshalb eingeschränkt oder untersagt.
 
-Für dich heißt das: Betrachte eine beantragte Auszahlung als erledigt. Wenn du merkst, dass du in der Pending-Zeit immer wieder ans Stornieren denkst, ist das ein Warnsignal. Hilfe und Selbsttests findest du auf unserer Seite zum [Spielerschutz](/spielerschutz/) und bei [check-dein-spiel.de](https://www.check-dein-spiel.de/).
+Für dich heißt das: Betrachte eine beantragte Auszahlung als erledigt.
+
+> **Wichtig:** Eine zurückgeholte Auszahlung ist wieder ganz normales Spielguthaben. Stellst du danach einen neuen Antrag, beginnt die Pending-Zeit in der Regel von vorn. Wenn du merkst, dass du in der Pending-Zeit immer wieder ans Stornieren denkst, ist das ein Warnsignal. Hilfe und Selbsttests findest du auf unserer Seite zum [Spielerschutz](/spielerschutz/) und bei [check-dein-spiel.de](https://www.check-dein-spiel.de/).
 
 ## Auszahlung storniert: Was dahintersteckt
 
@@ -91,9 +95,8 @@ Wenn du eine Auszahlung nicht selbst zurückgeholt hast und sie trotzdem als „
 - Die gewählte Methode ist für Auszahlungen nicht zulässig, etwa weil du anders eingezahlt hast.
 - Ein Bonus war noch aktiv, oder der Umsatz war nicht erfüllt.
 - Die Daten des Zahlungskontos passen nicht zu deinem Casino-Konto.
-- Du hast während der Pending-Zeit weitergespielt und das Guthaben reichte nicht mehr.
 
-Das Guthaben steht danach wieder auf deinem Spielerkonto. Kläre den Grund mit dem Support, bevor du erneut beantragst, sonst wiederholt sich das Ganze. Hängt die Auszahlung aus anderen Gründen fest, hilft der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).
+Das Guthaben steht danach wieder auf deinem Spielerkonto. Kläre den Grund mit dem Support, bevor du erneut beantragst, sonst wiederholt sich das Ganze.<span data-wenn="/auszahlung-storniert/"> Alle üblichen Gründe und die nächsten Schritte erklärt der Ratgeber [Auszahlung storniert](/auszahlung-storniert/).</span> Hängt die Auszahlung aus anderen Gründen fest, hilft der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).
 
 ## So schützt du deinen Gewinn in der Pending-Phase
 
@@ -105,4 +108,4 @@ Das Guthaben steht danach wieder auf deinem Spielerkonto. Kläre den Grund mit d
 
 ## Pending-Zeit bei der Casinowahl berücksichtigen
 
-Die Länge der Pending-Zeit ist ein guter Hinweis darauf, wie spielerfreundlich ein Anbieter mit Auszahlungen umgeht. Achte in den AGB auf eine konkrete Angabe statt einer vagen Formulierung, auf die Möglichkeit, Auszahlungen festzuschreiben, und darauf, ob Anträge am Wochenende bearbeitet werden. Unsere Rangliste auf der [Startseite](/) gewichtet die angegebene Bearbeitungszeit mit 40 Prozent.
+Die Länge der Pending-Zeit ist ein guter Hinweis darauf, wie spielerfreundlich ein Anbieter mit Auszahlungen umgeht. Achte in den AGB auf eine konkrete Angabe statt einer vagen Formulierung, auf die Möglichkeit, Auszahlungen festzuschreiben, und darauf, ob Anträge am Wochenende bearbeitet werden. Unsere Rangliste auf der [Startseite](/) gewichtet die angegebene Bearbeitungszeit mit 40 Prozent. Wie Pending-Zeit, Bearbeitung und Methode zusammen die Wartezeit ergeben, zeigt der [Auszahlungsrechner](/auszahlungsrechner/).

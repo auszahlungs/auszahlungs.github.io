@@ -5,11 +5,13 @@ import { url } from '../lib/url';
 
 const themen = [
   { href: '/auszahlungsdauer/', label: 'Auszahlungsdauer' },
+  { href: '/auszahlungsrechner/', label: 'Auszahlungsrechner' },
   { href: '/auszahlung-dauert-lange/', label: 'Auszahlung dauert lange' },
   { href: '/casino-zahlt-nicht-aus/', label: 'Casino zahlt nicht aus' },
   { href: '/verifizierung/', label: 'Verifizierung (KYC)' },
   { href: '/pending-zeit/', label: 'Pending-Zeit' },
   { href: '/bonus-und-auszahlung/', label: 'Bonus und Auszahlung' },
+  { href: '/umsatzrechner/', label: 'Umsatzrechner' },
 ];
 const seite = [
   { href: '/ratgeber/', label: 'Alle Ratgeber' },
@@ -45,8 +47,7 @@ const year = new Date().getFullYear();
     <div class="footer-note">
       <p>
         <strong style="color: var(--c-text);">18+</strong> Glücksspiel kann süchtig machen. Kostenlose und anonyme Beratung:
-        <a href="https://www.check-dein-spiel.de/" rel="noopener">check-dein-spiel.de</a> oder Telefon 0800 1 37 27 00.
-        Mehr dazu unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.
+        Telefon <a href="tel:+498001372700">0800 1 37 27 00</a>. Selbsttest und weitere Hilfe unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.
       </p>
       <p>© {year} {SITE_NAME}. Alle Angaben zu Casinos laut Anbieter und ohne Gewähr.</p>
     </div>

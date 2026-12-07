@@ -12,11 +12,13 @@ aktualisiert: 2026-12-04
 
 Wer sich mit Casino-Auszahlungen beschäftigt, stößt schnell auf Abkürzungen und englische Fachbegriffe. Dieses Glossar erklärt die wichtigsten Begriffe kurz und verständlich, mit Verweisen auf die Ratgeber, in denen das Thema ausführlich behandelt wird.
 
+Direkt zu den Buchstaben: [A bis D](#a-bis-d), [E bis K](#e-bis-k), [L bis P](#l-bis-p) und [R bis Z](#r-bis-z).
+
 ## A bis D
 
 ### AGB
 
-Die Allgemeinen Geschäftsbedingungen regeln das Verhältnis zwischen dir und dem Casino, auch Bearbeitungszeiten, Limits, Gebühren und Bonusregeln für Auszahlungen. Bei Streitfällen beruft sich das Casino fast immer auf eine Klausel aus den AGB. Speichere sie deshalb mit Datum, wenn es um größere Beträge geht.
+Die Allgemeinen Geschäftsbedingungen regeln das Verhältnis zwischen dir und dem Casino, auch Bearbeitungszeiten, Limits, Gebühren und Bonusregeln für Auszahlungen. Bei Streitfällen beruft sich das Casino fast immer auf eine Klausel aus den AGB. Speichere sie deshalb mit Datum, wenn es um größere Beträge geht.<span data-wenn="/casino-agb/"> Welche Klauseln für Auszahlungen zählen, erklärt der Ratgeber [Casino-AGB lesen](/casino-agb/).</span>
 
 ### Anjouan
 
@@ -28,7 +30,7 @@ Der Höchstbetrag, den ein Casino pro Auszahlung, Tag, Woche oder Monat auszahlt
 
 ### Bankarbeitstag
 
-Ein Tag, an dem Banken Überweisungen ausführen: Montag bis Freitag, ausgenommen gesetzliche Feiertage. Normale Überweisungen laufen nur an Bankarbeitstagen, Echtzeitüberweisungen jeden Tag.
+Ein Tag, an dem Banken Überweisungen ausführen: Montag bis Freitag, ausgenommen gesetzliche Feiertage. Normale Überweisungen laufen nur an Bankarbeitstagen, Echtzeitüberweisungen jeden Tag. Wie sie sich auf deine Auszahlung auswirken, zeigt der [Auszahlungsrechner](/auszahlungsrechner/).
 
 ### Bearbeitungszeit
 
@@ -42,13 +44,17 @@ Eine Website, auf der sich Transaktionen einer Blockchain öffentlich nachverfol
 
 Der Teil deines Guthabens, der aus einem Bonus stammt. Er ist erst auszahlbar, wenn die Umsatzbedingungen erfüllt sind, und wird bei einem vorzeitigen Auszahlungsantrag oft gestrichen.
 
+### Cashback
+
+Die Erstattung eines Teils deiner Verluste aus einem bestimmten Zeitraum, etwa 10 Prozent pro Woche. Wird Cashback als Echtgeld gutgeschrieben, ist es sofort auszahlbar, sonst gelten Umsatzbedingungen wie bei einem Bonus.<span data-wenn="/bonus-ohne-umsatz/"> Mehr im Ratgeber [Bonus ohne Umsatzbedingungen](/bonus-ohne-umsatz/).</span><span data-wenn="/cashback-auszahlen/"> Wie Casinos Cashback berechnen, erklärt der Ratgeber [Casino-Cashback auszahlen](/cashback-auszahlen/).</span>
+
 ### Cashout
 
 Englisch für Auszahlung. In Bonusbedingungen bezeichnet „maximaler Cashout“ den höchsten Betrag, der aus einem Bonus ausgezahlt werden kann, also die Gewinnobergrenze.
 
 ### Chargeback
 
-Die Rückforderung einer Kartenzahlung über die Bank, etwa wenn eine bezahlte Leistung nicht erbracht wurde. Ob ein Chargeback bei Glücksspiel möglich ist, hängt vom Einzelfall ab. Mehr im Ratgeber [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).
+Die Rückforderung einer Kartenzahlung über die Bank, etwa wenn eine bezahlte Leistung nicht erbracht wurde. Ob ein Chargeback bei Glücksspiel möglich ist, hängt vom Einzelfall ab. Zurückgeholt wird dabei höchstens die Einzahlung, nicht ein Gewinn. Mehr im Ratgeber [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).
 
 ### Closed Loop
 
@@ -78,15 +84,15 @@ Ein digitales Konto bei einem Zahlungsanbieter wie Skrill, Neteller oder MiFinit
 
 ### Freispiele
 
-Kostenlose Runden an bestimmten Spielautomaten, oft als Teil eines Bonus. Gewinne daraus unterliegen häufig eigenen Umsatzbedingungen und einer Gewinnobergrenze.
-
-### GGL
-
-Die Gemeinsame Glücksspielbehörde der Länder mit Sitz in Halle (Saale). Sie erteilt bundesweite Erlaubnisse für Online-Glücksspiel und führt die Whitelist der erlaubten Anbieter.
+Kostenlose Runden an bestimmten Spielautomaten, oft als Teil eines Bonus. Gewinne daraus unterliegen häufig eigenen Umsatzbedingungen und einer Gewinnobergrenze.<span data-wenn="/freispiele-auszahlen/"> Mehr im Ratgeber [Freispiele: Gewinne auszahlen](/freispiele-auszahlen/).</span>
 
 ### Gewinnobergrenze
 
 Der maximale Betrag, den du aus einem Bonus oder aus Freispielen auszahlen kannst. Gewinne darüber verfallen. Nicht zu verwechseln mit dem Auszahlungslimit, das Auszahlungen nur zeitlich streckt.
+
+### GGL
+
+Die Gemeinsame Glücksspielbehörde der Länder mit Sitz in Halle (Saale). Sie erteilt bundesweite Erlaubnisse für Online-Glücksspiel und führt die Whitelist der erlaubten Anbieter.
 
 ### Glücksspielstaatsvertrag
 
@@ -102,13 +108,13 @@ Ein Mohawk-Territorium in Kanada, dessen Gaming Commission Lizenzen an Online-An
 
 ### KYC
 
-Kurz für „Know Your Customer“, die Identitätsprüfung durch das Casino. Meist sind Ausweis, Adressnachweis und ein Beleg für die Zahlungsmethode gefragt. Mehr im Ratgeber zur [Verifizierung](/verifizierung/).
+Kurz für „Know Your Customer“, die Identitätsprüfung durch das Casino. Meist sind Ausweis, Adressnachweis und ein Beleg für die Zahlungsmethode gefragt. Mehr im Ratgeber zur [Verifizierung](/verifizierung/).<span data-wenn="/auszahlung-ohne-verifizierung/"> Was Casinos mit „ohne KYC“ meinen, steht im Ratgeber [Auszahlung ohne Verifizierung](/auszahlung-ohne-verifizierung/).</span>
 
 ## L bis P
 
 ### Lizenz
 
-Die Erlaubnis einer Behörde, Glücksspiel anzubieten. Sie bestimmt, welche Regeln für das Casino gelten und wo du dich beschweren kannst. In Deutschland legal sind nur Anbieter mit Erlaubnis der GGL.
+Die Erlaubnis einer Behörde, Glücksspiel anzubieten. Sie bestimmt, welche Regeln für das Casino gelten und wo du dich beschweren kannst. In Deutschland legal sind nur Anbieter mit einer deutschen Erlaubnis. Für Online-Automatenspiele und Online-Poker erteilt sie die GGL.
 
 ### LUGAS
 
@@ -120,7 +126,7 @@ Die Glücksspielbehörde Maltas, kurz MGA. Sie gilt als einer der strengeren Liz
 
 ### Maximaleinsatz
 
-Der höchste erlaubte Einsatz pro Runde, solange ein Bonus aktiv ist. Wer ihn überschreitet, riskiert, dass das Casino Bonusgewinne bei der Auszahlung streicht.
+Der höchste erlaubte Einsatz pro Runde, solange ein Bonus aktiv ist. Wer ihn überschreitet, riskiert, dass das Casino Bonusgewinne bei der Auszahlung streicht.<span data-wenn="/bonusmissbrauch/"> Mehr im Ratgeber zum [Vorwurf Bonusmissbrauch](/bonusmissbrauch/).</span>
 
 ### Mindestauszahlung
 
@@ -132,7 +138,15 @@ Die Gebühr für eine Transaktion in einer Blockchain. Ihre Höhe hängt vom Net
 
 ### OASIS
 
-Das zentrale Spielersperrsystem in Deutschland. Eine Sperre gilt für alle Anbieter mit deutscher Erlaubnis sowie für Spielhallen und Spielbanken. Casinos ohne deutsche Erlaubnis sind nicht angeschlossen. Mehr auf unserer Seite zum [Spielerschutz](/spielerschutz/).
+Das zentrale Spielersperrsystem in Deutschland. Eine Sperre gilt bei den angeschlossenen Anbietern mit deutscher Erlaubnis, online wie in Spielhallen und Spielbanken. Casinos ohne deutsche Erlaubnis sind nicht angeschlossen. Mehr auf unserer Seite zum [Spielerschutz](/spielerschutz/).
+
+### Pay N Play
+
+Ein Verfahren des Zahlungsdienstes Trustly, bei dem Einzahlung, Registrierung und Identitätsprüfung in einem Schritt über die Bankdaten laufen. Es wird nur in einigen Ländern angeboten.<span data-wenn="/zahlungsmethoden/trustly/"> Mehr im Ratgeber zu [Trustly](/zahlungsmethoden/trustly/).</span>
+
+### Paysafecard
+
+Ein Prepaid-Code, den du an Kiosken oder Tankstellen kaufst und zum Einzahlen nutzt. Auf den Code selbst kann nicht ausgezahlt werden, Casinos weichen meist auf eine Überweisung aus.<span data-wenn="/zahlungsmethoden/paysafecard/"> Mehr im Ratgeber zu [Paysafecard](/zahlungsmethoden/paysafecard/).</span>
 
 ### Pending
 
@@ -142,15 +156,15 @@ Englisch für „ausstehend“: Der Auszahlungsantrag ist eingegangen, wird aber
 
 ### Reverse Withdrawal
 
-Das Zurückholen einer noch ausstehenden Auszahlung auf das Spielerkonto. Technisch bequem, aber ein bekanntes Risiko, weil Gewinne so oft wieder verspielt werden.
+Das Zurückholen einer noch ausstehenden Auszahlung auf das Spielerkonto. Technisch bequem, aber ein bekanntes Risiko, weil Gewinne so oft wieder verspielt werden.<span data-wenn="/auszahlung-storniert/"> Storniert das Casino selbst, steckt meist ein anderer Grund dahinter, mehr im Ratgeber [Auszahlung storniert](/auszahlung-storniert/).</span>
 
 ### RTP
 
-Kurz für „Return to Player“, die theoretische Auszahlungsquote eines Spiels über sehr viele Runden. Ein RTP von 96 Prozent heißt, dass ein Spiel rechnerisch 96 von 100 eingesetzten Euro wieder ausschüttet, verteilt auf alle Spieler. Über einzelne Sitzungen sagt der Wert wenig.
+Kurz für „Return to Player“, die theoretische Auszahlungsquote eines Spiels über sehr viele Runden. Ein RTP von 96 Prozent heißt, dass ein Spiel rechnerisch 96 von 100 eingesetzten Euro wieder ausschüttet, verteilt auf alle Spieler. Über einzelne Sitzungen sagt der Wert wenig.<span data-wenn="/auszahlungsquote/"> Mehr im Ratgeber [Auszahlungsquote](/auszahlungsquote/).</span>
 
 ### Selbstsperre
 
-Eine Sperre, die du selbst beantragst, um für eine bestimmte Zeit oder dauerhaft nicht mehr spielen zu können. In Deutschland gilt eine Sperre im System OASIS für alle Anbieter mit deutscher Erlaubnis.
+Eine Sperre, die du selbst beantragst, um für eine bestimmte Zeit oder dauerhaft nicht mehr spielen zu können. In Deutschland gilt eine Sperre im System OASIS für alle angeschlossenen Anbieter mit deutscher Erlaubnis.
 
 ### SEPA
 
@@ -158,7 +172,7 @@ Der einheitliche Euro-Zahlungsverkehrsraum. Überweisungen in Euro innerhalb des
 
 ### Source of Funds
 
-Englisch für „Herkunft der Mittel“. Bei hohen Beträgen fragen Casinos und Banken nach Nachweisen, woher das eingesetzte Geld stammt, etwa Gehaltsabrechnungen oder Kontoauszüge.
+Englisch für „Herkunft der Mittel“. Bei hohen Beträgen fragen Casinos und Banken nach Nachweisen, woher das eingesetzte Geld stammt, etwa Gehaltsabrechnungen oder Kontoauszüge.<span data-wenn="/mittelherkunft/"> Mehr im Ratgeber [Herkunft der Mittel nachweisen](/mittelherkunft/).</span>
 
 ### Spielerkonto
 
@@ -176,13 +190,21 @@ Ein Bonus, der an dein Guthaben gebunden bleibt: Der Bonusbetrag selbst wird bei
 
 Eine First Nation in Kanada, deren Gaming Commission Lizenzen an Online-Anbieter vergibt. Wie bei anderen kleineren Lizenzgebern sind die Beschwerdewege für Spieler begrenzt.
 
+### Token
+
+Bei Apple Pay und Google Pay die Gerätekartennummer, die statt der echten Kartennummer an das Casino übermittelt wird. Ihre letzten Ziffern weichen von denen auf der Karte ab.<span data-wenn="/zahlungsmethoden/apple-pay/"> Mehr im Ratgeber [Apple Pay und Google Pay](/zahlungsmethoden/apple-pay/).</span>
+
 ### Transaktions-ID
 
-Die eindeutige Kennung einer Zahlung, bei Kryptowährungen auch Hash genannt. Mit ihr lässt sich eine Auszahlung beim Zahlungsdienst oder im Block-Explorer nachverfolgen.
+Die eindeutige Kennung einer Zahlung, bei Kryptowährungen auch Hash genannt. Mit ihr lässt sich eine Auszahlung beim Zahlungsdienst oder im Block-Explorer nachverfolgen.<span data-wenn="/auszahlung-nicht-angekommen/"> Wie du sie nutzt, wenn eine Auszahlung fehlt, erklärt der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
+
+### Trustly
+
+Ein Zahlungsdienst, der das Casino über dein Online-Banking mit deinem Bankkonto verbindet. Ein- und Auszahlungen laufen ohne zusätzliches Konto, Auszahlungen oft innerhalb von Minuten nach der Freigabe.<span data-wenn="/zahlungsmethoden/trustly/"> Mehr im Ratgeber zu [Trustly](/zahlungsmethoden/trustly/).</span>
 
 ### Umsatzbedingung
 
-Die Vorgabe, wie oft ein Bonus oder Bonus plus Einzahlung eingesetzt werden muss, bevor eine Auszahlung möglich ist. Auch „Wager“ oder „Durchspielbedingung“ genannt. Mehr im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).
+Die Vorgabe, wie oft ein Bonus oder Bonus plus Einzahlung eingesetzt werden muss, bevor eine Auszahlung möglich ist. Auch „Wager“ oder „Durchspielbedingung“ genannt. Mehr im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).<span data-wenn="/bonus-ohne-umsatz/"> Angebote ganz ohne diese Vorgabe erklärt der Ratgeber [Bonus ohne Umsatzbedingungen](/bonus-ohne-umsatz/).</span> Was eine Bedingung konkret verlangt, zeigt der [Umsatzrechner](/umsatzrechner/).
 
 ### Verifizierung
 

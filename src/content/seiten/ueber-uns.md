@@ -6,7 +6,7 @@ h1: "Über uns: Wer hier schreibt und wie wir bewerten"
 navTitel: "Über uns"
 typ: seite
 veroeffentlicht: 2026-12-04
-aktualisiert: 2026-12-04
+aktualisiert: 2026-12-07
 ---
 
 Auszahlungs-Check ist ein Ratgeber für alle, die bei Online-Casinos schnell an ihr Geld kommen wollen oder deren Auszahlung gerade festhängt. Wir erklären, wie Auszahlungen ablaufen, woran sie scheitern und was du selbst tun kannst. Dazu kommt eine Rangliste, die Anbieter nach einer offenen Formel ordnet. Auf dieser Seite steht, wer die Texte schreibt, woher die Daten stammen und wie wir rechnen.
@@ -31,7 +31,9 @@ Konditionen ändern sich. Maßgeblich sind immer die aktuellen AGB des jeweilige
 
 ## Werbung und Unabhängigkeit
 
-Die Rangliste und die Vergleichstabelle auf der Startseite sind als Werbung gekennzeichnet. Die Buttons dort führen zu einer externen Vergleichsseite mit den Angeboten. Auf die Reihenfolge hat das keinen Einfluss: Sie ergibt sich allein aus der Formel im nächsten Abschnitt, die für alle Anbieter gleich gilt. Ein Anbieter kann sich keinen besseren Platz kaufen.
+Die Reihenfolge in der Rangliste ergibt sich allein aus der Formel im nächsten Abschnitt, die für alle Anbieter gleich gilt. Ein Anbieter kann sich keinen besseren Platz kaufen.
+
+An einzelnen Stellen verlinken wir auf eine externe Vergleichsseite mit aktuellen Angeboten. Auf die Rangliste und auf die Inhalte unserer Ratgeber hat das keinen Einfluss.
 
 Die Ratgeber selbst sind redaktionelle Inhalte. Sie sollen dir helfen, Auszahlungen zu verstehen und Probleme zu lösen, unabhängig davon, bei welchem Anbieter du spielst.
 
@@ -39,7 +41,7 @@ Die Ratgeber selbst sind redaktionelle Inhalte. Sie sollen dir helfen, Auszahlun
 
 ## Legalität und Spielerschutz
 
-In Deutschland ist Online-Glücksspiel nur bei Anbietern mit einer Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder erlaubt. Viele Casinos, über die Spieler sprechen und die auch in unserer Rangliste stehen, haben Lizenzen aus anderen Ländern. Wir nennen die Lizenz jedes Anbieters deshalb ausdrücklich und behaupten nie, ein Angebot sei in Deutschland legal, wenn es keine deutsche Erlaubnis hat.
+In Deutschland ist Online-Glücksspiel nur bei Anbietern mit deutscher Erlaubnis legal. Für Online-Automatenspiele und Online-Poker erteilt sie die Gemeinsame Glücksspielbehörde der Länder. Viele Casinos, über die Spieler sprechen, haben Lizenzen aus anderen Ländern, darunter derzeit alle Anbieter in unserer Rangliste. Wir nennen die Lizenz jedes Anbieters deshalb ausdrücklich und behaupten nie, ein Angebot sei in Deutschland legal, wenn es keine deutsche Erlaubnis hat.
 
 Glücksspiel ist erst ab 18 Jahren erlaubt und kann süchtig machen. Hinweise zu Limits, Selbstsperre und Beratung findest du auf unserer Seite zum [Spielerschutz](/spielerschutz/).
 

@@ -1,14 +1,14 @@
 ---
 import { getEntry } from 'astro:content';
 import { url } from '../lib/url';
+import { iconSvg, clusterIcon } from '../lib/icons';
 
 interface Props {
   slugs: string[];
+  alle: { id: string }[];
 }
-const entries = (await Promise.all(Astro.props.slugs.map((s) => getEntry('seiten', s)))).filter((e) => e != null);
-if (entries.length !== Astro.props.slugs.length) {
-  console.warn(`[related] Verwandte Seite fehlt: ${Astro.props.slugs.join(', ')}`);
-}
+const live = new Set(Astro.props.alle.map((e) => e.id));
+const entries = (await Promise.all(Astro.props.slugs.filter((s) => live.has(s)).map((s) => getEntry('seiten', s)))).filter((e) => e != null);
 ---
 <section class="related" aria-labelledby="weiterlesen">
   <h2 id="weiterlesen">Weiterlesen</h2>
@@ -16,6 +16,10 @@ if (entries.length !== Astro.props.slugs.length) {
     {entries.map((e) => (
       <li>
         <a href={url('/' + e!.data.slug + '/')}>
+          <span class="related__kopf">
+            <span class="related__icon" set:html={iconSvg(clusterIcon(e!.data.cluster))} />
+            <span class="related__thema">{e!.data.cluster}</span>
+          </span>
           <strong>{e!.data.navTitel}</strong>
           <span>{e!.data.teaser ?? e!.data.description}</span>
         </a>

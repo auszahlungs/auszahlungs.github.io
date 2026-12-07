@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { seitenLive } from '../lib/pages';
 import { SITE_NAME, SITE_DESCRIPTION } from '../consts';
 import { absUrl } from '../lib/url';
 
 // Kurzübersicht für KI-Assistenten (llms.txt): Titel, URL und Beschreibung jeder Seite.
 export const GET: APIRoute = async () => {
-  const seiten = (await getCollection('seiten')).filter((e) => !e.data.noindex);
+  const seiten = (await seitenLive()).filter((e) => !e.data.noindex);
   const gruppe = (typ: string) =>
     seiten
       .filter((e) => e.data.typ === typ)

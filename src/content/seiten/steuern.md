@@ -14,14 +14,12 @@ kurz:
   - "Für Privatspieler sind Casino-Gewinne in Deutschland grundsätzlich steuerfrei."
   - "Steuern können trotzdem anfallen: auf Zinsen aus dem Gewinn, auf Kursgewinne bei Krypto und bei Schenkungen."
   - "Wer Glücksspiel beruflich und planmäßig betreibt, kann gewerbliche Einkünfte haben."
-  - "Steuerfrei heißt nicht legal: Erlaubt ist Online-Glücksspiel in Deutschland nur bei Anbietern mit GGL-Erlaubnis."
+  - "Steuerfrei heißt nicht legal: Erlaubt ist Online-Glücksspiel in Deutschland nur bei Anbietern mit deutscher Erlaubnis."
 verwandt:
   - zahlungsmethoden/krypto
   - gebuehren
   - casino-zahlt-nicht-aus
 faq:
-  - frage: "Muss ich Gewinne aus Online-Casinos in Österreich versteuern?"
-    antwort: "Für Privatspieler sind Glücksspielgewinne in Österreich grundsätzlich einkommensteuerfrei. Die Abgaben auf das Glücksspiel tragen die Anbieter. Wie in Deutschland können aber Erträge aus dem angelegten Gewinn steuerpflichtig sein."
   - frage: "Kann ich Spielverluste von der Steuer absetzen?"
     antwort: "Nein. Da Gewinne aus privatem Glücksspiel nicht steuerpflichtig sind, können Verluste auch nicht steuerlich geltend gemacht werden. Das gilt für Online-Casinos, Spielbanken, Sportwetten und Lotterien gleichermaßen."
   - frage: "Muss ich Casino-Gewinne beim Finanzamt angeben?"
@@ -40,7 +38,7 @@ Für Privatspieler sind Casino-Gewinne in Deutschland grundsätzlich steuerfrei.
 
 Die Einkommensteuer erfasst nur Einkünfte aus sieben Einkunftsarten, die in [§ 2 des Einkommensteuergesetzes](https://www.gesetze-im-internet.de/estg/__2.html) aufgezählt sind: Land- und Forstwirtschaft, Gewerbebetrieb, selbständige Arbeit, nichtselbständige Arbeit, Kapitalvermögen, Vermietung und Verpachtung sowie sonstige Einkünfte. Ein Gewinn beim Glücksspiel passt in keine dieser Kategorien, weil er vom Zufall abhängt und nicht aus einer Leistung oder einem Vermögen entsteht. Damit bleibt er für Privatpersonen steuerfrei, unabhängig von der Höhe.
 
-Besteuert wird das Glücksspiel stattdessen beim Anbieter. Für virtuelle Automatenspiele und Online-Poker gilt in Deutschland seit Juli 2021 eine eigene Steuer auf die Einsätze, die Anbieter mit deutscher Erlaubnis abführen. Für dich als Spieler bedeutet das: Du zahlst keine Steuer auf deinen Gewinn, die Steuer steckt aber indirekt im Spielangebot.
+Besteuert wird das Glücksspiel stattdessen beim Anbieter. Für virtuelle Automatenspiele und Online-Poker gilt in Deutschland seit Juli 2021 eine eigene Steuer von 5,3 Prozent auf die Einsätze, die die Anbieter abführen. Für dich als Spieler bedeutet das: Du zahlst keine Steuer auf deinen Gewinn, die Steuer steckt aber indirekt im Spielangebot.
 
 ## Wann doch Steuern anfallen
 
@@ -62,6 +60,8 @@ Erhältst du eine Auszahlung in Bitcoin, Ether oder einem anderen Coin, ist der 
 
 Praktisch heißt das: Wer Krypto-Auszahlungen direkt in Euro tauscht, hat steuerlich meist nichts zu tun. Wer die Coins hält, sollte Datum, Menge und Kurs jeder Auszahlung dokumentieren. Mehr zum Ablauf steht im Ratgeber zur [Krypto-Auszahlung](/zahlungsmethoden/krypto/).
 
+> **Tipp:** Leg für Krypto-Auszahlungen eine einfache Tabelle an: Datum, Coin, Menge und Kurs in Euro beim Eingang, später auch beim Verkauf. Damit beantwortest du jede Rückfrage zu Haltedauer und Kursgewinn in wenigen Minuten, auch Jahre später.
+
 ### Berufsspieler
 
 Wer Glücksspiel nachhaltig, planmäßig und mit Gewinnerzielungsabsicht betreibt, kann gewerbliche Einkünfte haben. Der Bundesfinanzhof hat das 2015 für einen Pokerspieler entschieden, der über Jahre erfolgreich an Turnieren teilgenommen hatte. Bei reinen Glücksspielen wie Slots oder Roulette spielt das praktisch keine Rolle, weil dort kein Können den Ausgang bestimmt.
@@ -82,16 +82,16 @@ Verschenkst du einen großen Gewinn, gelten die normalen Regeln der Schenkungste
 
 Auch wenn der Gewinn steuerfrei ist, kann jemand nach der Herkunft des Geldes fragen. Banken müssen bei größeren Zahlungseingängen nach dem Geldwäschegesetz prüfen, woher das Geld stammt, und auch das Finanzamt kann bei auffälligen Vermögenszuwächsen nachfragen. Bewahre deshalb auf:
 
-1. **Auszahlungsbestätigungen des Casinos** mit Datum und Betrag.
-2. **Den Spielverlauf oder Kontoauszug des Spielerkontos,** den du im Kontobereich meist als Übersicht abrufen kannst.
-3. **Kontoauszüge,** auf denen die Gutschrift sichtbar ist.
-4. **Bei Krypto: die Transaktions-ID** und den Kurs zum Zeitpunkt des Eingangs.
+- **Auszahlungsbestätigungen des Casinos** mit Datum und Betrag.
+- **Den Spielverlauf oder Kontoauszug des Spielerkontos,** den du im Kontobereich meist als Übersicht abrufen kannst.
+- **Kontoauszüge,** auf denen die Gutschrift sichtbar ist.
+- **Bei Krypto: die Transaktions-ID** und den Kurs zum Zeitpunkt des Eingangs.
 
-Mit diesen Unterlagen lässt sich eine Nachfrage meist schnell klären. Fehlen sie, kann es mühsam werden, die Herkunft eines größeren Betrags zu belegen.
+Mit diesen Unterlagen lässt sich eine Nachfrage meist schnell klären. Fehlen sie, kann es mühsam werden, die Herkunft eines größeren Betrags zu belegen.<span data-wenn="/mittelherkunft/"> Wie so ein Nachweis aussieht, wenn Casino oder Bank danach fragen, zeigt der Ratgeber [Herkunft der Mittel nachweisen](/mittelherkunft/).</span><span data-wenn="/jackpot-auszahlung/"> Was bei sehr großen Gewinnen sonst noch zu beachten ist, erklärt der Ratgeber zur [Jackpot-Auszahlung](/jackpot-auszahlung/).</span>
 
 ## Steuerfrei heißt nicht legal
 
-Die Steuerfreiheit sagt nichts darüber, ob ein Angebot in Deutschland erlaubt ist. Legal sind Online-Casinos hier nur mit einer Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder. Die Teilnahme an unerlaubtem Glücksspiel kann nach [§ 285 StGB](https://www.gesetze-im-internet.de/stgb/__285.html) strafbar sein. Welche Lizenz ein Anbieter hat, nennen wir in unserer [Rangliste](/) bei jedem Casino ausdrücklich.
+Die Steuerfreiheit sagt nichts darüber, ob ein Angebot in Deutschland erlaubt ist. Legal sind Online-Casinos hier nur mit einer deutschen Erlaubnis. Für virtuelle Automatenspiele und Online-Poker erteilt sie die Gemeinsame Glücksspielbehörde der Länder (GGL), Online-Tischspiele wie Roulette regeln die Bundesländer jeweils selbst. Die Teilnahme an unerlaubtem Glücksspiel kann nach [§ 285 StGB](https://www.gesetze-im-internet.de/stgb/__285.html) strafbar sein. Welche Lizenz ein Anbieter hat, nennen wir in unserer [Rangliste](/) bei jedem Casino ausdrücklich.
 
 ## Österreich und die Schweiz
 

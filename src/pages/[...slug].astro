@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import KeyFacts from '../components/KeyFacts.astro';
@@ -7,37 +6,49 @@ import Toc from '../components/Toc.astro';
 import Faq from '../components/Faq.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import Related from '../components/Related.astro';
+import UmsatzRechnerSkript from '../components/UmsatzRechnerSkript.astro';
+import AnkunftRechnerSkript from '../components/AnkunftRechnerSkript.astro';
+import themen from '../data/cluster.json';
+import PraxisBox from '../components/PraxisBox.astro';
 import AgeNotice from '../components/AgeNotice.astro';
 import { AUTHOR } from '../consts';
 import { verarbeite } from '../lib/content-html';
 import { datum } from '../lib/format';
 import { url, absUrl } from '../lib/url';
-import { pfad, ogPfad, brotkrumen, type Seite } from '../lib/pages';
+import { pfad, ogPfad, brotkrumen, seitenLive, geplantePfade, istLive, ZEIGE_ENTWUERFE, BUILD_DATUM, type Seite } from '../lib/pages';
 import { graph, article, breadcrumbs, faqPage, webPage, person } from '../lib/schema';
+import { iconSvg, clusterIcon, clusterId } from '../lib/icons';
 
 export async function getStaticPaths() {
-  const alle = await getCollection('seiten');
-  return alle.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, alle } }));
+  const alle = await seitenLive();
+  const geplant = await geplantePfade();
+  return alle.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, alle, geplant } }));
 }
 
 interface Props {
   entry: Seite;
   alle: Seite[];
+  geplant: Set<string>;
 }
-const { entry, alle } = Astro.props;
+const { entry, alle, geplant } = Astro.props;
+const vorschauGeplant = ZEIGE_ENTWUERFE && !istLive(entry);
 const d = entry.data;
 const path = pfad(entry);
 const crumbs = brotkrumen(entry, alle);
-const html = verarbeite(entry.rendered!.html, path);
+const html = verarbeite(entry.rendered!.html, path, geplant);
+// Lesezeit: rund 200 Wörter pro Minute
+const lesezeit = Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 const headings = (entry.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
 const istArtikel = d.typ === 'artikel';
+const hatRechner = html.includes('id="umsatzrechner"');
+const hatAnkunft = html.includes('id="ankunftsrechner"');
 const og = ogPfad(d.slug);
 
 const nodes: Record<string, unknown>[] = [];
 if (istArtikel) {
   nodes.push(
     webPage(path, d.title, d.description),
-    article({ path, headline: d.h1, description: d.description, image: absUrl(og), published: d.veroeffentlicht, modified: d.aktualisiert }),
+    article({ path, headline: d.h1, description: d.description, image: absUrl(og), published: d.veroeffentlicht, modified: d.aktualisiert, section: d.cluster }),
     person(),
   );
 } else {
@@ -49,8 +60,28 @@ if (d.faq?.length) nodes.push(faqPage(path, d.faq));
 const schema = graph(nodes);
 
 // Hub: alle Artikel nach Themen gruppiert
-const artikel = alle.filter((e) => e.data.typ === 'artikel');
-const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen'))];
+const artikel = alle.filter((e) => e.data.typ === 'artikel').sort((a, b) => a.data.veroeffentlicht.getTime() - b.data.veroeffentlicht.getTime() || a.data.navTitel.localeCompare(b.data.navTitel, 'de'));
+const reihenfolge = themen.themen.map((t) => t.name);
+const rang = (name: string) => (reihenfolge.includes(name) ? reihenfolge.indexOf(name) : reihenfolge.length);
+const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen'))].sort((a, b) => rang(a) - rang(b));
+const themenText = (name: string) => themen.themen.find((t) => t.name === name)?.text;
+// Kachel mit Icon im Seitenkopf: Artikel zeigen ihr Thema, einige Service-Seiten ein eigenes Icon.
+const KOPF_ICON: Record<string, string> = { ratgeber: 'buch', glossar: 'lupe', spielerschutz: 'herz', 'ueber-uns': 'schild' };
+const kopfIcon = istArtikel ? clusterIcon(d.cluster) : KOPF_ICON[d.slug];
+const anzahl = (name: string) => artikel.filter((e) => (e.data.cluster ?? 'Weitere Themen') === name).length;
+
+// Übersichtsseiten mit Unterseiten (z. B. /zahlungsmethoden/) stehen in ihrem Thema zuerst.
+const istEltern = (e: Seite) => artikel.some((x) => x.data.slug.startsWith(e.data.slug + '/'));
+
+// Der Hub ändert sich mit jedem neuen Artikel: sein Stand folgt dem neuesten veröffentlichten Artikel.
+const neuesterArtikel = artikel.filter(istLive).reduce((m, e) => Math.max(m, e.data.veroeffentlicht.getTime()), 0);
+const stand = d.typ === 'hub' && neuesterArtikel > d.aktualisiert.getTime() ? new Date(neuesterArtikel) : d.aktualisiert;
+// „Neu“-Markierung im Hub: in den letzten 14 Tagen erschienen, aber nicht Teil des Startpakets.
+const startDatum = Math.min(...alle.map((e) => e.data.veroeffentlicht.getTime()));
+const istNeu = (e: Seite) => {
+  const t = e.data.veroeffentlicht.getTime();
+  return t > startDatum && t <= BUILD_DATUM.getTime() && BUILD_DATUM.getTime() - t <= 14 * 24 * 60 * 60 * 1000;
+};
 ---
 <Base
   title={d.title}
@@ -61,17 +92,32 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
   noindex={d.noindex}
   schema={schema}
   published={d.veroeffentlicht}
-  modified={d.aktualisiert}
+  modified={stand}
 >
   <div class="container">
     <Breadcrumbs items={crumbs} />
-    <header class="page-head">
+    <header class={kopfIcon ? 'page-head page-head--bild' : 'page-head'}>
+      {vorschauGeplant && <p class="draft-note">Vorschau: Dieser Artikel ist geplant für den {datum(d.veroeffentlicht)} und erscheint dann automatisch.</p>}
+      {istArtikel && d.cluster && (
+        <div class="kopfzeile">
+          <a class="thema" href={url('/ratgeber/') + '#' + clusterId(d.cluster)}>
+            <Fragment set:html={iconSvg(clusterIcon(d.cluster), 'icon thema__icon')} />
+            {d.cluster}
+          </a>
+          <span class="lesezeit"><Fragment set:html={iconSvg('buch', 'icon lesezeit__icon')} />{lesezeit} Min. Lesezeit</span>
+        </div>
+      )}
       <h1>{d.h1}</h1>
       {(istArtikel || d.typ === 'hub') && (
         <p class="byline">
-          Aktualisiert am <time datetime={d.aktualisiert.toISOString().slice(0, 10)}>{datum(d.aktualisiert)}</time> von
+          Aktualisiert am <time datetime={stand.toISOString().slice(0, 10)}>{datum(stand)}</time> von
           <a href={url('/ueber-uns/') + '#' + AUTHOR.id}>{AUTHOR.name}</a>
         </p>
+      )}
+      {kopfIcon && (
+        <div class="kopfbild" aria-hidden="true">
+          <Fragment set:html={iconSvg(kopfIcon, 'kopfbild__icon')} />
+        </div>
       )}
     </header>
 
@@ -80,11 +126,12 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
         <div class="article-main">
           {d.kurz && <KeyFacts items={d.kurz} />}
           <Toc headings={headings} variant="inline" />
-          <article class="prose" set:html={html} />
+          <article class="prose" set:html={html} data-ohne-rangliste={d.ohneRangliste ? 'ja' : undefined} />
+          {d.praxis && <PraxisBox text={d.praxis} />}
           {d.faq && <Faq items={d.faq} />}
           <AgeNotice />
-          <AuthorBox updated={d.aktualisiert} />
-          {d.verwandt && <Related slugs={d.verwandt} />}
+          <AuthorBox updated={stand} />
+          {d.verwandt && <Related slugs={d.verwandt} alle={alle} />}
         </div>
         <aside class="article-aside">
           <Toc headings={headings} variant="aside" />
@@ -92,17 +139,31 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
       </div>
     ) : (
       <div class="section-stack">
-        <div class="prose" set:html={html} />
+        <div class={['glossar', 'spielerschutz'].includes(d.slug) ? 'prose prose--breit' : 'prose'} set:html={html} />
         {d.typ === 'hub' && (
           <div class="hub">
+            <nav class="themen" aria-label="Themen">
+              <ul>
+                {cluster.map((name) => (
+                  <li>
+                    <a href={'#' + clusterId(name)}>
+                      <Fragment set:html={iconSvg(clusterIcon(name), 'icon themen__icon')} />
+                      <strong>{name}</strong>
+                      <span>{anzahl(name)} Artikel</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             {cluster.map((name) => (
-              <section class="hub__group" aria-label={name}>
-                <h2>{name}</h2>
+              <section class="hub__group" id={clusterId(name)} aria-labelledby={'t-' + clusterId(name)}>
+                <h2 id={'t-' + clusterId(name)}><Fragment set:html={iconSvg(clusterIcon(name), 'icon hub__icon')} />{name}</h2>
+                {themenText(name) && <p class="hub__intro">{themenText(name)}</p>}
                 <ul>
-                  {artikel.filter((e) => (e.data.cluster ?? 'Weitere Themen') === name).map((e) => (
+                  {artikel.filter((e) => (e.data.cluster ?? 'Weitere Themen') === name).sort((a, b) => Number(istEltern(b)) - Number(istEltern(a))).map((e) => (
                     <li>
                       <a href={url(pfad(e))}>
-                        <strong>{e.data.navTitel}</strong>
+                        <strong>{e.data.navTitel}{istNeu(e) && <span class="hub__neu">Neu</span>}</strong>
                         <span>{e.data.teaser ?? e.data.description}</span>
                       </a>
                     </li>
@@ -117,6 +178,8 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
       </div>
     )}
   </div>
+  {hatRechner && <UmsatzRechnerSkript />}
+  {hatAnkunft && <AnkunftRechnerSkript />}
 </Base>
 
 <style>
@@ -128,8 +191,87 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
 
   .hub__group {
     display: grid;
-  grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
+    scroll-margin-top: var(--s-5);
+  }
+
+  .hub__group h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .hub__group h2 :global(.hub__icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  /* Themen-Kacheln oben im Hub */
+  .themen ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 900px) {
+    .themen ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .themen a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--s-3);
+    align-items: center;
+    height: 100%;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .themen a:hover {
+    border-color: var(--c-accent);
+  }
+
+  .themen a :global(.themen__icon) {
+    grid-row: 1 / span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.4rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  .themen strong {
+    font-family: var(--f-head);
+    font-stretch: 92%;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .themen span {
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  .hub__intro {
+    margin: 0;
+    max-width: var(--w-text);
+    color: var(--c-muted);
   }
 
   .hub__group ul {
@@ -174,5 +316,18 @@ const cluster = [...new Set(artikel.map((e) => e.data.cluster ?? 'Weitere Themen
     margin-top: var(--s-2);
     color: var(--c-muted);
     font-size: var(--fs-sm);
+  }
+
+  .hub__group .hub__neu {
+    display: inline-block;
+    margin: 0 0 0 var(--s-2);
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--r-pill);
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+    font-family: var(--f-body);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    vertical-align: 0.15em;
   }
 </style>

@@ -11,34 +11,115 @@ import AuthorBox from '../components/AuthorBox.astro';
 import { MAX_CASINOS, AUTHOR } from '../consts';
 import { rangliste, DATEN_ENTWURF, DATEN_STAND } from '../lib/score';
 import { verarbeite } from '../lib/content-html';
-import { datum, monatJahr } from '../lib/format';
-import { url } from '../lib/url';
+import { datum, monatJahr, zahl, euro } from '../lib/format';
+import { url, absUrl } from '../lib/url';
 import { graph, organization, website, webPage, faqPage, person } from '../lib/schema';
-import { ogPfad } from '../lib/pages';
+import { ogPfad, pfad, seitenLive, geplantePfade } from '../lib/pages';
+import { iconSvg, clusterIcon } from '../lib/icons';
+import clusterDaten from '../data/cluster.json';
 
 const einleitung = await getEntry('startseite', 'einleitung');
 const ratgeber = await getEntry('startseite', 'ratgeber');
 if (!einleitung || !ratgeber) throw new Error('Startseiten-Texte fehlen');
 
 const jahr = new Date().getFullYear();
-const ersetzeJahr = (s: string) => s.replaceAll('{jahr}', String(jahr)).replaceAll('{monat}', monatJahr(new Date()));
+const casinos = rangliste(MAX_CASINOS);
+const ersetzeJahr = (s: string) =>
+  s.replaceAll('{jahr}', String(jahr)).replaceAll('{monat}', monatJahr(new Date())).replaceAll('{anzahl}', String(casinos.length));
 const title = ersetzeJahr(einleitung.data.title!);
 const description = ersetzeJahr(einleitung.data.description!);
 const h1 = ersetzeJahr(einleitung.data.h1!);
 
 const aktualisiert = [einleitung.data.aktualisiert!, ratgeber.data.aktualisiert!, DATEN_STAND].sort((a, b) => b.getTime() - a.getTime())[0];
-const casinos = rangliste(MAX_CASINOS);
 const top3 = casinos.slice(0, 3);
 const faq = ratgeber.data.faq ?? [];
 
-const introHtml = verarbeite(einleitung.rendered!.html, '/');
-const ratgeberHtml = verarbeite(ratgeber.rendered!.html, '/');
+// Stärken auf einen Blick (aus den Daten berechnet)
+const namen = (list: typeof casinos) => list.slice(0, 3);
+const maxScore = Math.max(...casinos.map((c) => c.bewertung.gesamt));
+const ohneUmsatz = casinos.filter((c) => c.umsatzBonus === 0);
+const positiveUmsaetze = casinos.filter((c) => (c.umsatzBonus ?? 0) > 0).map((c) => c.umsatzBonus!);
+const minUmsatz = positiveUmsaetze.length ? Math.min(...positiveUmsaetze) : null;
+const sofort = casinos.filter((c) => c.bearbeitungStunden === 0);
+const minAus = Math.min(...casinos.filter((c) => c.mindestauszahlung != null).map((c) => c.mindestauszahlung!));
+const staerken = [
+  { icon: 'medaille', label: 'Höchster Auszahlungs-Score', wert: `${zahl(maxScore)} von 10`, liste: casinos.filter((c) => c.bewertung.gesamt === maxScore) },
+  ohneUmsatz.length ? { icon: 'null', label: 'Kein Umsatz für den Bonus', wert: '0-fach', liste: ohneUmsatz } : null,
+  minUmsatz != null ? { icon: 'sinkt', label: 'Niedrigster Umsatz', wert: `${minUmsatz}-fach`, liste: casinos.filter((c) => c.umsatzBonus === minUmsatz) } : null,
+  sofort.length ? { icon: 'blitz', label: 'Bearbeitung laut Anbieter sofort', wert: `${sofort.length} Anbieter, darunter`, liste: namen(sofort) } : null,
+  Number.isFinite(minAus) ? { icon: 'muenzen', label: 'Niedrigste Mindestauszahlung', wert: `ab ${euro(minAus)}`, liste: casinos.filter((c) => c.mindestauszahlung === minAus) } : null,
+].filter((x) => x !== null);
+
+// Formel des Auszahlungs-Scores (gleiche Farben wie die Segmente in den Casino-Karten)
+const formel = [
+  { anteil: 40, name: 'Bearbeitungszeit' },
+  { anteil: 20, name: 'Auszahlungslimit' },
+  { anteil: 20, name: 'Umsatzbedingung' },
+  { anteil: 20, name: 'Lizenz' },
+];
+
+const findeAnker = (anfang: string) =>
+  (ratgeber.rendered?.metadata?.headings as { depth: number; slug: string; text: string }[] | undefined)?.find((h) => h.text.startsWith(anfang))?.slug;
+const sprung = [
+  { href: '#rangliste', label: 'Rangliste' },
+  { href: '#vergleich', label: 'Vergleichstabelle' },
+  { href: '#staerken', label: 'Auf einen Blick' },
+  { href: '#top-3', label: 'Top 3 im Detail' },
+  { slug: findeAnker('So funktioniert'), label: 'Ablauf' },
+  { slug: findeAnker('Auszahlungsmethoden'), label: 'Zahlungsmethoden' },
+  { href: '#faq', label: 'FAQ' },
+]
+  .map((l) => ('slug' in l ? (l.slug ? { href: '#' + l.slug, label: l.label } : null) : l))
+  .filter((l): l is { href: string; label: string } => l !== null);
+
+const geplant = await geplantePfade();
+const introHtml = verarbeite(einleitung.rendered!.html, '/', geplant);
+const ratgeberHtml = verarbeite(ratgeber.rendered!.html, '/', geplant);
+
+// Neueste Ratgeber (neue Artikel erscheinen hier automatisch am Stichtag)
+const neueste = (await seitenLive())
+  .filter((e) => e.data.typ === 'artikel')
+  .sort((a, b) => b.data.veroeffentlicht.getTime() - a.data.veroeffentlicht.getTime() || b.data.aktualisiert.getTime() - a.data.aktualisiert.getTime() || a.data.navTitel.localeCompare(b.data.navTitel, 'de'))
+  .slice(0, 3);
+
+// Themen-Kacheln: je Cluster der Grundlagenartikel; solange er noch nicht erschienen ist, der älteste erschienene Artikel
+const PILLAR: Record<string, string> = {
+  'Dauer und Ablauf': 'auszahlungsdauer',
+  Zahlungsmethoden: 'zahlungsmethoden',
+  'Limits und Kosten': 'auszahlungslimits',
+  'Bonus und Bedingungen': 'bonus-und-auszahlung',
+  'Probleme lösen': 'auszahlung-dauert-lange',
+  'Recht und Steuern': 'steuern',
+  Grundlagen: 'serioese-casinos-erkennen',
+};
+const liveArtikel = (await seitenLive()).filter((e) => e.data.typ === 'artikel');
+const themenKacheln = clusterDaten.themen
+  .map((t) => {
+    const liste = liveArtikel.filter((e) => e.data.cluster === t.name);
+    if (!liste.length) return null;
+    const pillar =
+      liste.find((e) => e.data.slug === PILLAR[t.name]) ??
+      [...liste].sort((a, b) => a.data.veroeffentlicht.getTime() - b.data.veroeffentlicht.getTime())[0];
+    return { name: t.name, anzahl: liste.length, titel: pillar.data.navTitel, href: pfad(pillar) };
+  })
+  .filter((k): k is NonNullable<typeof k> => k !== null);
+
+// Rangliste als ItemList (beschreibt die Liste auf der Seite, kein Rich Result)
+const ranglisteSchema = {
+  '@type': 'ItemList',
+  '@id': absUrl('/') + '#rangliste',
+  name: 'Rangliste nach Auszahlungs-Score',
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  numberOfItems: casinos.length,
+  itemListElement: casinos.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: absUrl('/') + '#casino-' + c.id })),
+};
 
 const schema = graph([
   organization(),
   website(),
   person(),
   webPage('/', title, description),
+  ranglisteSchema,
   faqPage('/', faq),
 ]);
 ---
@@ -48,6 +129,11 @@ const schema = graph([
       <div class="hero__text">
         <h1 id="titel">{h1}</h1>
         <div class="prose hero__intro" set:html={introHtml} />
+        <ul class="hero__fakten">
+          <li><span class="hero__icon" set:html={iconSvg('medaille')} /><span><strong>{casinos.length} Casinos</strong> im Vergleich</span></li>
+          <li><span class="hero__icon" set:html={iconSvg('blitz')} /><span><strong>{sofort.length} Anbieter</strong> mit Sofort-Bearbeitung</span></li>
+          <li><span class="hero__icon" set:html={iconSvg('limit')} /><span><strong>Offene Formel:</strong> Bearbeitung zählt 40 %</span></li>
+        </ul>
         <p class="byline">
           Aktualisiert am <time datetime={aktualisiert.toISOString().slice(0, 10)}>{datum(aktualisiert)}</time> von
           <a href={url('/ueber-uns/') + '#' + AUTHOR.id}>{AUTHOR.name}</a>
@@ -58,16 +144,27 @@ const schema = graph([
       </div>
     </section>
 
+    <nav class="jump" aria-label="Auf dieser Seite">
+      {sprung.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
     <section class="block" id="rangliste" aria-labelledby="rangliste-titel">
       <div class="block__head">
         <h2 id="rangliste-titel">Rangliste nach Auszahlungs-Score</h2>
-        <span class="ad-label">Werbung</span>
       </div>
+      <figure class="formel">
+        <figcaption class="formel__titel">So setzt sich der Score zusammen</figcaption>
+        <div class="formel__balken" aria-hidden="true">
+          {formel.map((f, i) => <span class={`formel__teil teil--${i + 1}`} style={`--w: ${f.anteil}%`}></span>)}
+        </div>
+        <ol class="formel__legende">
+          {formel.map((f, i) => (
+            <li class={`teil--${i + 1}`} style={`--w: ${f.anteil}%`}><strong>{f.anteil} %</strong> {f.name}</li>
+          ))}
+        </ol>
+      </figure>
       <p class="block__lead">
-        Sortiert nach unserer offenen Formel: Bearbeitungszeit 40 %, Auszahlungslimit 20 %, Umsatzbedingung 20 %, Lizenz 20 %.
-        Alle Werte stammen vom jeweiligen Anbieter (Stand: {datum(DATEN_STAND)}). Wie wir rechnen, steht unter
-        <a href={url('/ueber-uns/') + '#methodik'}>Methodik</a>. Die Buttons führen zu einer externen Vergleichsseite mit den Angeboten.
-        Bonusangaben über 100 % gelten meist für ein Paket über mehrere Einzahlungen; die Aufteilung steht in den Bonusbedingungen.
+        Werte laut Anbieter, Stand: {datum(DATEN_STAND)}. Wie wir rechnen, steht unter <a href={url('/ueber-uns/') + '#methodik'}>Methodik</a>.
       </p>
       {DATEN_ENTWURF && (
         <p class="draft-note">
@@ -77,7 +174,7 @@ const schema = graph([
       )}
       <ol class="casino-list">
         {casinos.map((c, i) => (
-          <li><CasinoCard casino={c} rank={i + 1} /></li>
+          <li><CasinoCard casino={c} rank={i + 1} kompakt={i >= 3} /></li>
         ))}
       </ol>
       <AgeNotice />
@@ -86,10 +183,31 @@ const schema = graph([
     <section class="block" id="vergleich" aria-labelledby="vergleich-titel">
       <div class="block__head">
         <h2 id="vergleich-titel">Alle Casinos im Vergleich</h2>
-        <span class="ad-label">Werbung</span>
       </div>
       <p class="block__lead">Die wichtigsten Auszahlungsbedingungen auf einen Blick. Auf dem Smartphone siehst du jedes Casino als eigene Karte.</p>
       <CompareTable casinos={casinos} />
+    </section>
+
+    <section class="block" id="staerken" aria-labelledby="staerken-titel">
+      <div class="block__head">
+        <h2 id="staerken-titel">Auf einen Blick: Wer wo vorne liegt</h2>
+      </div>
+      <dl class="staerken">
+        {staerken.map((s) => (
+          <div class="staerke">
+            <dt><span class="staerke__icon" set:html={iconSvg(s.icon)} />{s.label}</dt>
+            <dd>
+              <span class="staerke__wert">{s.wert}</span>
+              <span class="staerke__namen">
+                {s.liste.map((c, i) => (
+                  <>{i > 0 && ', '}<a href={`#casino-${c.id}`}>{c.name}</a></>
+                ))}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="block__lead">Alle Werte laut Anbieter, Stand: {datum(DATEN_STAND)}.</p>
     </section>
 
     <section class="block" id="top-3" aria-labelledby="top-titel">
@@ -101,10 +219,45 @@ const schema = graph([
 
     <div class="prose home__guide" set:html={ratgeberHtml} />
 
-    <div class="block home__end">
+    <section class="block" id="themen" aria-labelledby="themen-titel">
+      <h2 id="themen-titel">Ratgeber nach Thema</h2>
+      <ul class="themen-kacheln">
+        {themenKacheln.map((k) => (
+          <li>
+            <span class="themen-kacheln__icon" set:html={iconSvg(clusterIcon(k.name))} />
+            <span class="themen-kacheln__name">{k.name}</span>
+            <a href={url(k.href)}>{k.titel}</a>
+            <span class="themen-kacheln__zahl">{k.anzahl} Artikel</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block" id="neu" aria-labelledby="neu-titel">
+      <h2 id="neu-titel">Neu im Ratgeber</h2>
+      <ul class="neu">
+        {neueste.map((e) => (
+          <li>
+            <a href={url(pfad(e))}>
+              <span class="neu__kopf">
+                <span class="neu__icon" set:html={iconSvg(clusterIcon(e.data.cluster))} />
+                <time datetime={e.data.veroeffentlicht.toISOString().slice(0, 10)}>{datum(e.data.veroeffentlicht)}</time>
+              </span>
+              <strong>{e.data.navTitel}</strong>
+              <span>{e.data.teaser ?? e.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p><a href={url('/ratgeber/')}>Alle Ratgeber ansehen</a></p>
+    </section>
+
+    <div class="home__end">
       <Faq items={faq} />
-      <AgeNotice />
-      <AuthorBox updated={aktualisiert} />
+      <div class="home__end-aside">
+        <AuthorBox updated={aktualisiert} />
+        <AgeNotice />
+      </div>
     </div>
   </div>
 </Base>
@@ -135,6 +288,62 @@ const schema = graph([
 
   .hero__intro {
     font-size: 1.0625rem;
+  }
+
+  /* Einleitung: erster Absatz als Lead, der zweite leiser */
+  .hero__intro :global(p:first-child) {
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--c-text);
+  }
+
+  .hero__intro :global(p + p) {
+    color: var(--c-muted);
+  }
+
+  .hero__fakten {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2) var(--s-4);
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+  }
+
+  .hero__fakten li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .hero__fakten strong {
+    color: var(--c-text);
+  }
+
+  .hero__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  .hero__icon :global(.icon) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  @media (min-width: 720px) {
+    .hero__fakten {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-block: var(--s-3);
+      border-block: 1px solid var(--c-line);
+    }
   }
 
   .hero__aside {
@@ -184,8 +393,261 @@ const schema = graph([
     padding: 0;
     margin: 0;
     display: grid;
-  grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
+  }
+
+  /* Plätze 1 bis 3 über die volle Breite, ab Platz 4 zweispaltig */
+  @media (min-width: 960px) {
+    .casino-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casino-list > li:nth-child(-n + 3) {
+      grid-column: 1 / -1;
+    }
+
+    .casino-list > li:nth-child(3) {
+      margin-bottom: var(--s-3);
+    }
+  }
+
+  .jump {
+    margin-top: calc(var(--s-5) * -1);
+  }
+
+  .staerken {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  @media (min-width: 720px) {
+    .staerken {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .staerken {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Bei fünf Kacheln: zwei breite oben, drei darunter, ohne leere Zelle */
+    .staerken:has(> :nth-child(5):last-child) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .staerken:has(> :nth-child(5):last-child) > :nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+
+    .staerken:has(> :nth-child(5):last-child) > :nth-child(n + 3) {
+      grid-column: span 2;
+    }
+  }
+
+  .staerke {
+    position: relative;
+    padding: var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 3.5rem);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    box-shadow: var(--elev-1);
+  }
+
+  .staerke__icon {
+    position: absolute;
+    left: var(--s-5);
+    top: var(--s-4);
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  .staerke dt {
+    font-size: var(--fs-sm);
+    color: var(--c-muted);
+  }
+
+  .staerke dd {
+    margin: var(--s-1) 0 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .staerke__wert {
+    font-family: var(--f-head);
+    font-stretch: 90%;
+    font-weight: 760;
+    font-size: 1.25rem;
+    color: var(--c-accent);
+  }
+
+  .staerke__namen a {
+    color: var(--c-text);
+  }
+
+  .neu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 720px) {
+    .neu {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .neu a {
+    display: grid;
+    align-content: start;
+    gap: var(--s-1);
+    height: 100%;
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    box-shadow: var(--elev-1);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .neu a:hover {
+    border-color: var(--c-accent);
+  }
+
+  /* Themen-Kacheln: Cluster mit Grundlagenartikel */
+  .themen-kacheln {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  .themen-kacheln li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon name'
+      'icon link'
+      'icon zahl';
+    column-gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-4);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+  }
+
+  .themen-kacheln li:hover {
+    border-color: var(--c-accent);
+  }
+
+  .themen-kacheln__icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  .themen-kacheln__name {
+    grid-area: name;
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  /* Die ganze Kachel ist klickbar, der Link bleibt das einzige Linkziel */
+  .themen-kacheln a {
+    grid-area: link;
+    font-family: var(--f-head);
+    font-stretch: 92%;
+    font-weight: 720;
+    line-height: 1.3;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .themen-kacheln a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .themen-kacheln a:focus-visible::after {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  .themen-kacheln__zahl {
+    grid-area: zahl;
+    margin-top: var(--s-1);
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  @media (min-width: 600px) {
+    .themen-kacheln {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .themen-kacheln {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .neu__kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-bottom: var(--s-2);
+  }
+
+  .neu__icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: var(--r-md);
+    background: var(--c-accent-tint);
+    color: var(--c-accent);
+  }
+
+  .neu time {
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  .neu strong {
+    font-family: var(--f-head);
+    font-stretch: 92%;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .neu span {
+    font-size: var(--fs-sm);
+    color: var(--c-muted);
+    line-height: 1.45;
   }
 
   .top-list {
@@ -195,6 +657,48 @@ const schema = graph([
   }
 
   .home__end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
+    align-items: start;
+  }
+
+  .home__end-aside {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  @media (min-width: 1100px) {
+    .home__end {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--s-7);
+    }
+
+    .home__end-aside {
+      position: sticky;
+      top: var(--s-5);
+      margin-top: 3.25rem;
+    }
+  }
+
+  /* Guilloche-Rosette hinter dem Statusverlauf im Kopf (Banknoten-Motiv) */
+  .hero__aside :global(.tracker) {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__aside :global(.tracker)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 25rem;
+    aspect-ratio: 1;
+    right: -10.5rem;
+    top: -9.5rem;
+    background: var(--c-accent);
+    opacity: 0.17;
+    -webkit-mask: var(--rosette) center / contain no-repeat;
+    mask: var(--rosette) center / contain no-repeat;
   }
 </style>

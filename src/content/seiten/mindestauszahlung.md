@@ -20,8 +20,6 @@ verwandt:
   - auszahlungslimits
   - zahlungsmethoden
 faq:
-  - frage: "Kann sich die Mindestauszahlung ändern?"
-    antwort: "Ja. Casinos können ihre Bedingungen anpassen, und bei Kryptowährungen ändert sich der Euro-Gegenwert der Untergrenze mit dem Kurs. Prüfe die Grenze deshalb direkt vor dem Antrag im Kassenbereich."
   - frage: "Gilt die Mindestauszahlung auch bei der Kontoschließung?"
     antwort: "Nicht unbedingt. Viele Casinos zahlen bei der Schließung eines Kontos das verbleibende Guthaben aus, auch wenn es unter der normalen Untergrenze liegt. Frag beim Support ausdrücklich danach, bevor du das Konto schließen lässt."
   - frage: "Wie hoch ist die Mindestauszahlung in Online Casinos?"
@@ -34,7 +32,7 @@ faq:
     antwort: "Sie ist vor allem praktisch, wenn du mit kleinen Beträgen spielst und Gewinne regelmäßig abheben willst. Über die Seriosität eines Anbieters sagt sie wenig. Wichtiger sind Bearbeitungszeit, Limits, Lizenz und klare AGB."
 ---
 
-Die Mindestauszahlung ist der kleinste Betrag, den ein Casino pro Auszahlungsantrag überweist. Liegt dein Guthaben darunter, kannst du es nicht abheben. Wie hoch die Grenze ist, legt jedes Casino in seinen AGB fest, oft getrennt nach Zahlungsmethode. Häufig liegt sie im niedrigen zweistelligen Euro-Bereich, bei Banküberweisungen und einigen Kryptowährungen auch höher. Den genauen Wert siehst du im Kassenbereich, sobald du eine Auszahlungsmethode auswählst. Für Spieler mit kleinen Einsätzen ist eine niedrige Untergrenze praktisch, weil sie Gewinne regelmäßig sichern können.
+Die Mindestauszahlung ist der kleinste Betrag, den ein Casino pro Auszahlungsantrag auszahlt. Liegt dein Guthaben darunter, kannst du es nicht abheben. Wie hoch die Grenze ist, legt jedes Casino in seinen AGB fest, oft getrennt nach Zahlungsmethode. Häufig liegt sie im niedrigen zweistelligen Euro-Bereich, bei Banküberweisungen und einigen Kryptowährungen auch höher. Den genauen Wert siehst du im Kassenbereich, sobald du eine Auszahlungsmethode auswählst. Für Spieler mit kleinen Einsätzen ist eine niedrige Untergrenze praktisch, weil sie Gewinne regelmäßig sichern können.
 
 ## Warum es eine Mindestauszahlung gibt
 
@@ -60,13 +58,13 @@ Bei Kryptowährungen lohnt sich ein genauer Blick: Coins mit niedriger Netzwerkg
 
 Bei Kryptowährungen legen Casinos die Untergrenze oft pro Coin fest, und zwar in der jeweiligen Währung. Der Grund ist die Netzwerkgebühr: Sie ist für jede Transaktion fällig, unabhängig vom Betrag. Ist sie im Verhältnis zum Betrag hoch, setzt das Casino eine höhere Untergrenze.
 
-Ein Rechenbeispiel mit angenommenen Werten: Kostet eine Transaktion im Bitcoin-Netzwerk gerade umgerechnet 3 €, wären das bei einer Auszahlung von 20 € schon 15 Prozent. Im Tron-Netzwerk mit einer Gebühr von wenigen Cent fällt dieselbe Auszahlung kaum ins Gewicht. Deshalb erlauben viele Casinos bei günstigen Netzwerken kleinere Auszahlungen als bei Bitcoin.
+Ein Rechenbeispiel mit angenommenen Werten: Kostet eine Transaktion im Bitcoin-Netzwerk gerade umgerechnet 3 €, wären das bei einer Auszahlung von 20 € schon 15 Prozent. Bei Litecoin, wo eine Transaktion meist nur wenige Cent kostet, fällt die Gebühr bei derselben Auszahlung kaum ins Gewicht. Deshalb erlauben viele Casinos bei günstigen Netzwerken kleinere Auszahlungen als bei Bitcoin.
 
 Weil Kurse schwanken, kann sich die Untergrenze in Euro gerechnet von Tag zu Tag ändern. Prüfe sie deshalb direkt vor dem Antrag im Kassenbereich.
 
 ## Kleine Gewinne aus Freispielen
 
-Ein typischer Fall: Du hast Freispiele erhalten, ein paar Euro gewonnen und willst sie auszahlen. Hier kommen oft drei Regeln zusammen. Erstens können für Freispielgewinne Umsatzbedingungen gelten, die zuerst erfüllt sein müssen. Zweitens kann eine Gewinnobergrenze den auszahlbaren Betrag deckeln. Drittens muss das Ergebnis über der Mindestauszahlung liegen. Erst wenn alle drei Hürden genommen sind, ist der Betrag auszahlbar. Wie Umsatz und Gewinnobergrenze funktionieren, erklärt der Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).
+Ein typischer Fall: Du hast Freispiele erhalten, ein paar Euro gewonnen und willst sie auszahlen. Hier kommen oft drei Regeln zusammen. Erstens können für Freispielgewinne Umsatzbedingungen gelten, die zuerst erfüllt sein müssen. Zweitens kann eine Gewinnobergrenze den auszahlbaren Betrag deckeln. Drittens muss das Ergebnis über der Mindestauszahlung liegen. Erst wenn alle drei Hürden genommen sind, ist der Betrag auszahlbar. Wie Umsatz und Gewinnobergrenze funktionieren, erklärt der Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).<span data-wenn="/freispiele-auszahlen/"> Den ganzen Weg vom Freispiel bis zum Auszahlungsantrag zeigt der Ratgeber [Gewinne aus Freispielen auszahlen](/freispiele-auszahlen/).</span>
 
 ## Mindestauszahlung und Mindesteinzahlung
 
@@ -78,7 +76,7 @@ Die beiden Werte werden oft verwechselt. Sie stehen nebeneinander in den AGB, ha
 | Für dich wichtig, wenn | du mit kleinem Budget starten willst | du kleine Gewinne regelmäßig abheben willst |
 | Typische Abhängigkeit | Zahlungsmethode, Bonusbedingungen | Zahlungsmethode, Gebühren |
 
-Manche Casinos verlangen für einen Bonus eine höhere Mindesteinzahlung als für eine normale Einzahlung. Auf die Mindestauszahlung hat das keinen Einfluss, wohl aber auf die Umsatzbedingungen, die vor der Auszahlung erfüllt sein müssen.
+Manche Casinos verlangen für einen Bonus eine höhere Mindesteinzahlung als für eine normale Einzahlung. Auf die Mindestauszahlung hat das keinen Einfluss. Wer den Bonus annimmt, muss vor der Auszahlung aber zuerst dessen Umsatzbedingungen erfüllen.
 
 ## Wenn dein Guthaben unter der Grenze liegt
 
@@ -89,7 +87,7 @@ Ein kleiner Restbetrag unter der Mindestauszahlung ist ärgerlich, aber kein Gru
 3. **Konto schließen und Restguthaben anfordern.** Bei einer Kontoschließung zahlen viele Anbieter das verbleibende Guthaben aus, auch unter der normalen Grenze. Frag ausdrücklich danach.
 4. **Den Betrag stehen lassen.** Kleine Beträge sind manchmal den Aufwand nicht wert. Achte dann aber auf Inaktivitätsgebühren, die manche Casinos nach längerer Zeit ohne Login erheben.
 
-Nicht empfehlenswert ist, nur deshalb weiterzuspielen oder nachzuzahlen, um die Grenze zu erreichen. Das kostet im Schnitt mehr, als es bringt.
+Nicht empfehlenswert ist, nur deshalb weiterzuspielen oder nachzuzahlen, um die Grenze zu erreichen. Das kostet im Schnitt mehr, als es bringt. <span data-wenn="/konto-schliessen/">Wie du ein Konto sauber schließt, steht im Ratgeber [Casino-Konto schließen](/konto-schliessen/).</span>
 
 ## Wo du die Mindestauszahlung findest
 
@@ -100,6 +98,8 @@ Die Untergrenze steht nicht immer an derselben Stelle. Diese drei Orte lohnen ei
 3. **Support.** Wenn die Angaben fehlen oder widersprüchlich sind, frag schriftlich nach. Die Antwort dient dir später als Nachweis.
 
 Notiere dir die Untergrenze für deine Methode schon bei der ersten Einzahlung. Dann weißt du später sofort, ob ein Gewinn auszahlbar ist.
+
+> **Wichtig:** Casinos können ihre Grenzen ändern, und bei Kryptowährungen schwankt der Euro-Gegenwert der Untergrenze mit dem Kurs. Prüfe sie deshalb direkt vor jedem Antrag im Kassenbereich.
 
 ## Mindestauszahlung und Gebühren
 

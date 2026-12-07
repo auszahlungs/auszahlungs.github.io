@@ -1,61 +1,89 @@
 ---
 import TimeTrack from './TimeTrack.astro';
-import { CASINO_BUTTONS_ENABLED, MAIN_SITE_URL } from '../consts';
-import { umsatzText, type BewerteterCasino } from '../lib/score';
+import { type BewerteterCasino } from '../lib/score';
 import { euro, zahl } from '../lib/format';
+import { monogrammHtml } from '../lib/monogramm';
 
 interface Props {
   casino: BewerteterCasino;
   rank: number;
+  /** Plätze ab 4: kompakte Karte ohne Merkmal-Chips und ohne Zeitachsen-Beschriftung */
+  kompakt?: boolean;
 }
-const { casino: c, rank } = Astro.props;
+const { casino: c, rank, kompakt = false } = Astro.props;
 const folgt = 'Angaben folgen';
 const bonus = c.bonus ? (c.bonusPaket ? `${c.bonus} (Paket über mehrere Einzahlungen)` : c.bonus) : null;
 const tags = [...c.merkmale].slice(0, 3);
+// Zusammensetzung des Scores: Anteil jedes Kriteriums an 10 Punkten (Bearbeitung 40 %, die anderen je 20 %)
+const t = c.bewertung.teile;
+const teile = [
+  { name: 'Bearbeitung', punkte: t.dauer, anteil: t.dauer * 4 },
+  { name: 'Limit', punkte: t.limit, anteil: t.limit * 2 },
+  { name: 'Umsatz', punkte: t.umsatz, anteil: t.umsatz * 2 },
+  { name: 'Lizenz', punkte: t.lizenz, anteil: t.lizenz * 2 },
+];
+const teileLabel = 'Punkte je Kriterium: ' + teile.map((x) => `${x.name} ${Number.isInteger(x.punkte) ? x.punkte : zahl(x.punkte)} von 10`).join(', ');
+const fach = (n: number) => (n === 0 ? 'ohne Umsatz' : `${n}-fach`);
+// Nur Werte zeigen, die vorliegen; Lizenz immer (ggf. „k. A.“).
+const fakten = [
+  c.umsatzBonus != null ? { label: 'Umsatz Bonus', wert: fach(c.umsatzBonus) } : null,
+  c.umsatzFreispiele != null ? { label: 'Umsatz Freispiele', wert: fach(c.umsatzFreispiele) } : null,
+  { label: 'Lizenz', wert: c.lizenz ?? 'k. A.' },
+  c.mindestauszahlung != null ? { label: 'Mindestauszahlung', wert: euro(c.mindestauszahlung) } : null,
+  c.methoden.length ? { label: 'Auszahlung per', wert: c.methoden.join(', ') } : null,
+].filter((f): f is { label: string; wert: string } => f !== null).slice(0, kompakt ? 3 : 4);
+const klasse = ['casino', kompakt ? 'casino--kompakt' : 'casino--top', rank === 1 && 'casino--erster'].filter(Boolean).join(' ');
 ---
-<article class="casino" id={`casino-${c.id}`} aria-labelledby={`name-${c.id}`}>
+<article class={klasse} id={`casino-${c.id}`} aria-labelledby={`name-${c.id}`}>
   <p class="casino__rank" aria-label={`Platz ${rank}`}>{rank}</p>
   <div class="casino__main">
-    <h3 class="casino__name" id={`name-${c.id}`}>{c.name}</h3>
+    <div class="casino__titel">
+      <Fragment set:html={monogrammHtml(c.name, c.id)} />
+      <h3 class="casino__name" id={`name-${c.id}`}>{c.name}</h3>
+    </div>
     <p class="casino__bonus"><span>Willkommensbonus:</span> {bonus ?? folgt}</p>
-    {tags.length > 0 && (
+    {!kompakt && tags.length > 0 && (
       <ul class="casino__tags">{tags.map((t) => <li>{t}</li>)}</ul>
     )}
   </div>
   <dl class="casino__facts">
-    <div><dt>Umsatz</dt><dd>{umsatzText(c) ?? 'k. A.'}</dd></div>
-    <div><dt>Mindestauszahlung</dt><dd>{c.mindestauszahlung != null ? euro(c.mindestauszahlung) : 'k. A.'}</dd></div>
-    <div><dt>Lizenz</dt><dd>{c.lizenz ?? 'k. A.'}</dd></div>
-    <div><dt>Auszahlung per</dt><dd>{c.methoden.length ? c.methoden.join(', ') : 'k. A.'}</dd></div>
+    {fakten.map((f) => <div><dt>{f.label}</dt><dd>{f.wert}</dd></div>)}
   </dl>
   <div class="casino__time">
-    <TimeTrack stunden={c.bearbeitungStunden} text={c.bearbeitung} />
+    <TimeTrack stunden={c.bearbeitungStunden} text={c.bearbeitung} kompakt={kompakt} />
   </div>
   <div class="casino__side">
     <p class="score">
       <span class="score__num"><span class="score__value">{zahl(c.bewertung.gesamt)}</span><span class="score__max">/10</span></span>
       <span class="score__label">Auszahlungs-Score{!c.geprueft && ' (vorläufig)'}</span>
+      <span class="score__teile" role="img" aria-label={teileLabel}>
+        {teile.map((x, i) => x.anteil > 0 && <span class={`teil teil--${i + 1}`} style={`--w: ${x.anteil.toFixed(1)}%`}></span>)}
+      </span>
     </p>
-    {CASINO_BUTTONS_ENABLED ? (
-      <a class="btn casino__btn" href={MAIN_SITE_URL}>Zum Angebot<span class="sr-only"> von {c.name}</span></a>
-    ) : (
-      <span class="btn btn--ghost casino__btn" aria-disabled="true">Angebot folgt</span>
-    )}
   </div>
 </article>
 
 <style>
+  /* Grundform (Smartphone): Platz | Name und Bonus, darunter der Score als Leiste, Fakten und Zeitachse */
   .casino {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--s-4) var(--s-3);
+    grid-template-areas:
+      'rank main'
+      'side side'
+      'facts facts'
+      'time time';
+    gap: var(--s-3);
     padding: var(--s-4);
     border: 1px solid var(--c-line);
     border-radius: var(--r-lg);
     background: var(--c-surface);
+    box-shadow: var(--elev-1);
+    height: 100%;
   }
 
   .casino__rank {
+    grid-area: rank;
     font-family: var(--f-head);
     font-stretch: 80%;
     font-weight: 800;
@@ -66,18 +94,52 @@ const tags = [...c.merkmale].slice(0, 3);
     min-width: 1.6ch;
   }
 
+  .casino--top .casino__rank {
+    color: var(--c-accent);
+  }
+
+  /* Platz 1: Rahmen in der Akzentfarbe */
+  .casino--erster {
+    border-color: rgb(168 152 255 / 0.5);
+    box-shadow: var(--elev-1), 0 0 0 1px rgb(168 152 255 / 0.25);
+  }
+
   .casino__main {
+    grid-area: main;
     display: grid;
     gap: var(--s-2);
     align-content: start;
+  }
+
+  .casino__titel {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .casino__titel :global(.monogramm) {
+    font-size: 1.05rem;
+  }
+
+  .casino--kompakt .casino__titel :global(.monogramm) {
+    font-size: 0.9rem;
   }
 
   .casino__name {
     font-size: 1.375rem;
   }
 
+  .casino--kompakt .casino__name {
+    font-size: 1.1875rem;
+  }
+
   .casino__bonus {
     font-size: 0.97rem;
+  }
+
+  .casino--kompakt .casino__bonus {
+    font-size: var(--fs-sm);
+    line-height: 1.45;
   }
 
   .casino__bonus span {
@@ -99,18 +161,14 @@ const tags = [...c.merkmale].slice(0, 3);
     border: 1px solid var(--c-line-strong);
   }
 
-  .casino__facts,
-  .casino__time,
-  .casino__side {
-    grid-column: 1 / -1;
-  }
-
   .casino__facts {
+    grid-area: facts;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-3) var(--s-4);
     padding-top: var(--s-3);
     border-top: 1px solid var(--c-line);
+    margin: 0;
   }
 
   .casino__facts dt {
@@ -125,22 +183,55 @@ const tags = [...c.merkmale].slice(0, 3);
     line-height: 1.35;
   }
 
-  .casino__side {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4);
+  .casino__time {
+    grid-area: time;
   }
 
-  .score {
+  .casino__side {
+    grid-area: side;
     display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    padding: 0.45rem 0.8rem;
+    align-items: flex-start;
+  }
+
+  /* Smartphone: Score als Leiste über die ganze Breite */
+  .score {
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.1rem var(--s-3);
+    padding: 0.45rem 0.75rem;
     border-radius: var(--r-md);
-    background: var(--c-accent-soft);
-    color: var(--c-accent-ink);
+    background: var(--c-surface-2);
+    color: var(--c-accent);
     line-height: 1.1;
+  }
+
+  .score .score__teile {
+    margin-top: 0;
+  }
+
+  @media (min-width: 480px) {
+    .casino {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'rank main side'
+        'facts facts facts'
+        'time time time';
+    }
+
+    .score {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 6.5rem;
+      padding: 0.45rem 0.7rem 0.55rem;
+    }
+
+    .score .score__teile {
+      margin-top: 0.35rem;
+    }
   }
 
   .score__num {
@@ -162,58 +253,82 @@ const tags = [...c.merkmale].slice(0, 3);
   }
 
   .score__label {
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--c-muted);
   }
 
-  .casino__btn {
-    flex: 1;
-    max-width: 14rem;
+  /* Score-Zusammensetzung: 10 Punkte = volle Breite; die Segmente folgen der Formel-Legende */
+  .score__teile {
+    display: flex;
+    gap: 2px;
+    height: 6px;
+    margin-top: 0.35rem;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    background: var(--c-bg);
+  }
+
+  .teil {
+    width: var(--w);
+    flex: none;
+    background: var(--teil);
+  }
+
+  @media (min-width: 480px) {
+    .casino--kompakt {
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        'rank main side'
+        'rank facts facts'
+        'rank time time';
+    }
+
+    .casino--kompakt .casino__facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 900px) {
-    .casino {
-      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.05fr) 11rem;
+    .casino--top {
+      grid-template-columns: 3.25rem minmax(0, 1fr) minmax(0, 1fr) 12rem;
       grid-template-areas:
         'rank main facts side'
-        'rank main time side';
+        'rank time facts side';
       gap: var(--s-4) var(--s-5);
-      padding: var(--s-5) var(--s-5);
-      align-items: start;
+      padding: var(--s-5);
     }
 
-    .casino__rank {
-      grid-area: rank;
-      font-size: 2.5rem;
+    .casino--top .casino__rank {
+      font-size: 2.75rem;
     }
 
-    .casino__main {
-      grid-area: main;
-    }
-
-    .casino__facts {
-      grid-area: facts;
-      grid-column: auto;
-      border-top: 0;
+    .casino--top .casino__facts {
+      align-content: start;
       padding-top: 0;
+      border-top: 0;
+      padding-left: var(--s-5);
+      border-left: 1px solid var(--c-line);
     }
 
-    .casino__time {
-      grid-area: time;
-      grid-column: auto;
-    }
-
-    .casino__side {
-      grid-area: side;
-      grid-column: auto;
-      flex-direction: column;
+    /* Score-Feld über die ganze Kartenhöhe */
+    .casino--top .casino__side {
       align-items: stretch;
-      justify-content: start;
-      gap: var(--s-3);
     }
 
-    .casino__btn {
-      max-width: none;
+    .casino--top .score {
+      width: 100%;
+      justify-content: center;
+      padding: var(--s-4);
+      gap: 0.2rem;
+    }
+
+    .casino--top .score__value {
+      font-size: 2.25rem;
+    }
+
+    .casino--top .score__teile {
+      height: 8px;
+      margin-top: 0.6rem;
     }
   }
 </style>

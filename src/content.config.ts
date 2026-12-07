@@ -22,7 +22,11 @@ const seiten = defineCollection({
     kurz: z.array(z.string()).optional(),
     faq: faq.optional(),
     verwandt: z.array(z.string()).optional(),
+    /** Erfahrung des Autors in eigenen Worten (nur echte Erlebnisse), erscheint als Kasten „Aus der Praxis“. */
+    praxis: z.string().min(40).max(700).optional(),
     noindex: z.boolean().default(false),
+    /** Spielerschutz-Themen (z. B. Selbstsperre): kein Link zur Rangliste im Text. Der Prüfskript achtet darauf. */
+    ohneRangliste: z.boolean().default(false),
   }),
 });
 
@@ -30,8 +34,9 @@ const seiten = defineCollection({
 const startseite = defineCollection({
   loader: glob({ base: './src/content/startseite', pattern: '*.md' }),
   schema: z.object({
-    title: z.string().max(60).optional(),
-    description: z.string().max(155).optional(),
+    // Platzhalter {jahr}, {monat}, {anzahl} werden ersetzt; die Endlänge prüft scripts/check.mjs.
+    title: z.string().max(70).optional(),
+    description: z.string().max(165).optional(),
     h1: z.string().optional(),
     aktualisiert: z.coerce.date().optional(),
     faq: faq.optional(),

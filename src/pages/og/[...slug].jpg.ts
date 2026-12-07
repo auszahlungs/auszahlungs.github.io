@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { seitenLive } from '../../lib/pages';
 import { ogImage } from '../../lib/og';
 
 export async function getStaticPaths() {
-  const seiten = await getCollection('seiten');
+  const seiten = await seitenLive();
   const start = await getEntry('startseite', 'einleitung');
   const jahr = String(new Date().getFullYear());
   return [

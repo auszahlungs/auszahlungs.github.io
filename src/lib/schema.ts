@@ -63,6 +63,7 @@ export function article(o: {
   image: string;
   published: Date;
   modified: Date;
+  section?: string;
 }): Node {
   return {
     '@type': 'Article',
@@ -73,6 +74,7 @@ export function article(o: {
     datePublished: o.published.toISOString(),
     dateModified: o.modified.toISOString(),
     inLanguage: 'de-DE',
+    ...(o.section ? { articleSection: o.section } : {}),
     author: { '@id': PERSON_ID },
     publisher: { '@id': ORG_ID },
     mainEntityOfPage: { '@id': absUrl(o.path) + '#webpage' },

@@ -4,24 +4,28 @@ import { zeitPosition } from '../lib/score';
 interface Props {
   stunden: number | null;
   text: string | null;
+  /** ohne Skalenbeschriftung (kompakte Karten ab Platz 4) */
+  kompakt?: boolean;
 }
-const { stunden, text } = Astro.props;
+const { stunden, text, kompakt = false } = Astro.props;
 const pos = zeitPosition(stunden);
 ---
-<div class="track">
+<div class={kompakt ? 'track track--kompakt' : 'track'}>
   <p class="track__value">
-    <span class="track__label">Bearbeitung laut Anbieter</span>
+    <span class="track__label">Bearbeitung</span>
     <strong>{text ?? 'Angaben folgen'}</strong>
   </p>
   <div class="track__bar" aria-hidden="true">
     {pos != null && <span class="track__fill" style={`--pos: ${pos.toFixed(1)}%`}></span>}
   </div>
+{!kompakt && (
   <div class="track__scale" aria-hidden="true">
     <span style="--at: 0%">sofort</span>
     <span style="--at: 25%">1 Std.</span>
     <span style="--at: 60%">24 Std.</span>
     <span style="--at: 100%">5 Tage</span>
   </div>
+  )}
 </div>
 
 <style>
@@ -78,6 +82,19 @@ const pos = zeitPosition(stunden);
     border-radius: 50%;
     background: var(--c-accent);
     box-shadow: 0 0 0 3px var(--c-surface);
+  }
+
+  /* Kompakt: ab 480 px Wert links in fester Breite, damit die Balken aller Karten gleich beginnen */
+  @media (min-width: 480px) {
+    .track--kompakt {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--s-3);
+    }
+  }
+
+  .track--kompakt .track__bar {
+    height: 6px;
   }
 
   .track__scale {

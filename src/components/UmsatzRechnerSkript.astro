@@ -1,0 +1,77 @@
+---
+// Rechnet den Umsatzrechner live nach. Ohne JavaScript bleiben die Beispielwerte stehen.
+---
+<script is:inline>
+  (function () {
+    var form = document.getElementById('umsatzrechner');
+    if (!form) return;
+    var ganz = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+    var euroGanz = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    var euroCent = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function eur(x) {
+      var r = Math.round(x * 100) / 100;
+      var s = (Math.round(Math.abs(r) * 100) % 100 === 0 ? euroGanz : euroCent).format(Math.abs(r));
+      return r < 0 ? '\u2212' + s : s;
+    }
+    function wert(name, min, max) {
+      var v = parseFloat(String(form.elements.namedItem(name).value).replace(',', '.'));
+      if (!Number.isFinite(v)) v = 0;
+      return Math.min(Math.max(v, min), max);
+    }
+    function setze(key, text) {
+      var el = form.querySelector('[data-aus="' + key + '"]');
+      if (el && el.textContent !== text) el.textContent = text;
+    }
+    function dauer(min) {
+      return min >= 60 ? ganz.format(Math.floor(min / 60)) + ' Std. ' + (min % 60) + ' Min.' : min + ' Min.';
+    }
+    function rechne() {
+      var einzahlung = wert('einzahlung', 0, 10000000);
+      var bonus = wert('bonus', 0, 10000000);
+      var faktor = wert('faktor', 0, 1000);
+      var einsatz = wert('einsatz', 0, 100000);
+      var maxEinsatz = wert('maxeinsatz', 0, 100000);
+      var frist = wert('frist', 1, 3650);
+      var gewichtung = wert('gewichtung', 1, 100);
+      var rtp = wert('rtp', 50, 100);
+      var basis = form.elements.namedItem('basis').value === 'beides' ? bonus + einzahlung : bonus;
+      var umsatz = basis * faktor;
+      var gesetzt = (umsatz * 100) / gewichtung;
+      var runden = einsatz > 0 ? Math.ceil(gesetzt / einsatz) : 0;
+      var proTag = Math.ceil(runden / frist);
+      var verlust = (gesetzt * (100 - rtp)) / 100;
+      var rest = bonus - verlust;
+      setze('umsatz', eur(umsatz));
+      setze('gesetzt', eur(gesetzt));
+      setze('runden', einsatz > 0 ? ganz.format(runden) : '–');
+      setze('protag', einsatz > 0 ? ganz.format(proTag) : '–');
+      setze('verlust', eur(verlust));
+      setze('wert', eur(rest));
+      var groesster = Math.max(bonus, verlust, 1);
+      var bb = form.querySelector('[data-balken="bonus"]');
+      var bv = form.querySelector('[data-balken="verlust"]');
+      if (bb) bb.style.setProperty('--w', Math.round((bonus / groesster) * 100) + '%');
+      if (bv) bv.style.setProperty('--w', Math.round((verlust / groesster) * 100) + '%');
+      var vz = form.querySelector('[data-vorzeichen]');
+      if (vz) { vz.classList.toggle('ist-negativ', rest < 0); vz.classList.toggle('ist-positiv', rest >= 0); }
+      var warnung = form.querySelector('[data-aus="warnung"]');
+      var zuHoch = maxEinsatz > 0 && einsatz > maxEinsatz;
+      if (warnung) {
+        warnung.textContent = zuHoch ? 'Achtung: Dein Einsatz von ' + eur(einsatz) + ' liegt über dem Maximaleinsatz von ' + eur(maxEinsatz) + '. Damit riskierst du, dass das Casino Gewinne aus dem Bonus streicht.' : '';
+        warnung.hidden = !zuHoch;
+      }
+      var saetze = [];
+      saetze.push(rest < 0
+        ? 'Rechnerisch kostet das Durchspielen mehr, als der Bonus bringt.'
+        : 'Rechnerisch bleibt nach dem Durchspielen ein Teil des Bonus übrig, wenn das Guthaben nicht vorher aufgebraucht ist.');
+      if (einsatz > 0) {
+        saetze.push('Bei 10 Runden pro Minute sind das etwa ' + dauer(Math.round(runden / 10)) + ' Spielzeit, rund ' + dauer(Math.round(proTag / 10)) + ' pro Tag.');
+      }
+      setze('hinweis', saetze.join(' '));
+    }
+    form.addEventListener('input', rechne);
+    form.addEventListener('change', rechne);
+    form.addEventListener('submit', function (e) { e.preventDefault(); rechne(); });
+    rechne();
+  })();
+</script>

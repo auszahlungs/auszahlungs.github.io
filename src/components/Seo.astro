@@ -23,6 +23,7 @@ const robots = noindex || !INDEXING_ENABLED ? 'noindex, follow' : 'index, follow
 <title>{title}</title>
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
+<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME}: Ratgeber`} href={absUrl('/rss.xml')} />
 <meta name="robots" content={robots} />
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE_NAME} />
@@ -34,6 +35,7 @@ const robots = noindex || !INDEXING_ENABLED ? 'noindex, follow' : 'index, follow
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="675" />
 <meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content={title} />
 {ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
 {ogType === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image" />

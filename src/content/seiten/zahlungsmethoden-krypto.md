@@ -20,8 +20,6 @@ verwandt:
   - gebuehren
   - steuern
 faq:
-  - frage: "Werden Krypto-Auszahlungen auch am Wochenende bearbeitet?"
-    antwort: "Die Blockchain arbeitet rund um die Uhr, an jedem Tag. Ob das Casino am Wochenende freigibt, hängt von seinen Abläufen ab. Bei automatischer Freigabe kommt die Auszahlung auch samstags und sonntags in Minuten an."
   - frage: "Kann ich eine Krypto-Auszahlung rückgängig machen?"
     antwort: "Nein. Ist eine Transaktion in der Blockchain bestätigt, lässt sie sich nicht zurückholen. Deshalb sind korrekte Adresse, passendes Netzwerk und gegebenenfalls ein Memo so wichtig. Solange die Auszahlung im Casino noch ausstehend ist, kannst du sie dort oft noch stornieren."
   - frage: "Wie lange dauert eine Krypto-Auszahlung im Casino?"
@@ -40,7 +38,9 @@ Eine Krypto-Auszahlung im Casino ist nach der Freigabe meist innerhalb von Minut
 
 Bei einer Krypto-Auszahlung gibt es keine Bank, die nur an Werktagen bucht, und keinen Zahlungsdienstleister, der Anträge sammelt. Sobald das Casino die Auszahlung freigibt, schickt es die Transaktion direkt ins Netzwerk. Dort wird sie in einen Block aufgenommen und bestätigt. Das funktioniert nachts, am Wochenende und an Feiertagen genauso wie am Dienstagmittag.
 
-Viele Casinos automatisieren Krypto-Auszahlungen zudem stärker als andere Methoden. Bei verifizierten Konten ohne laufenden Bonus erfolgt die Freigabe oft ohne manuelle Prüfung. Welche Anbieter Krypto-Auszahlungen besonders schnell bearbeiten, zeigt eine Übersicht zum Thema [Krypto Casino mit schneller Auszahlung](geld:). Die Bearbeitungszeit des Casinos bleibt aber der wichtigste Faktor: Ein Anbieter, der drei Tage prüft, wird auch mit Bitcoin nicht schneller.
+> **Tipp:** Ob dein Casino auch samstags und sonntags freigibt, steht in den AGB oder lässt sich beim Support erfragen. Bei automatischer Freigabe ist eine Krypto-Auszahlung oft auch am Sonntagabend nach wenigen Minuten in deiner Wallet.
+
+Viele Casinos automatisieren Krypto-Auszahlungen zudem stärker als andere Methoden. Bei verifizierten Konten ohne laufenden Bonus erfolgt die Freigabe oft ohne manuelle Prüfung. Die Bearbeitungszeit des Casinos bleibt aber der wichtigste Faktor: Ein Anbieter, der drei Tage prüft, wird auch mit Bitcoin nicht schneller.
 
 ## Coins und Netzwerke im Vergleich
 
@@ -64,7 +64,7 @@ Mehr Hintergrund zu Bitcoin und Blockchains findest du in der [Wikipedia](https:
 4. **Memo oder Tag ergänzen, falls verlangt.** Einige Coins und Börsen brauchen zusätzlich ein Memo oder einen Destination Tag. Fehlt er, kann die Börse den Eingang nicht zuordnen.
 5. **Mit kleinem Betrag testen.** Bei der ersten Auszahlung an eine neue Adresse lohnt ein kleiner Testbetrag, sofern die Mindestauszahlung es erlaubt.
 6. **Auszahlung beantragen.** Betrag eingeben, Adresse einfügen, absenden.
-7. **Transaktion verfolgen.** Sobald das Casino die Auszahlung freigibt, bekommst du meist eine Transaktions-ID. Mit ihr siehst du im Block-Explorer des Netzwerks, ob und wann die Transaktion bestätigt ist.
+7. **Transaktion verfolgen.** Sobald das Casino die Auszahlung freigibt, bekommst du meist eine Transaktions-ID. Mit ihr siehst du im Block-Explorer des Netzwerks, ob und wann die Transaktion bestätigt ist.<span data-wenn="/auszahlung-nicht-angekommen/"> Kommt sie trotzdem nicht an, hilft der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
 
 ## Häufige Fehler bei Krypto-Auszahlungen
 
@@ -77,7 +77,7 @@ Mehr Hintergrund zu Bitcoin und Blockchains findest du in der [Wikipedia](https:
 
 ## Eigene Wallet oder Börse?
 
-**Börsenkonto.** Praktisch, wenn du die Coins schnell in Euro tauschen willst. Die Börse verwahrt die Coins für dich und hat eigene Regeln. Manche Börsen prüfen Eingänge von Glücksspielanbietern genauer und fragen dann nach der Herkunft. Halte dafür die Auszahlungsbestätigung des Casinos bereit.
+**Börsenkonto.** Praktisch, wenn du die Coins schnell in Euro tauschen willst. Die Börse verwahrt die Coins für dich und hat eigene Regeln. Manche Börsen prüfen Eingänge von Glücksspielanbietern genauer und fragen dann nach der Herkunft. Halte dafür die Auszahlungsbestätigung des Casinos bereit.<span data-wenn="/auszahlung-ohne-verifizierung/"> Warum auch Krypto-Casinos ohne Dokumentenpflicht später prüfen können, erklärt der Ratgeber [Auszahlung ohne Verifizierung](/auszahlung-ohne-verifizierung/).</span>
 
 **Eigene Wallet.** Du verwaltest die Schlüssel selbst und bist unabhängig von einer Börse. Dafür trägst du die volle Verantwortung: Geht die Wiederherstellungsphrase verloren, sind die Coins weg. Für den Tausch in Euro brauchst du trotzdem eine Börse oder einen Tauschdienst.
 

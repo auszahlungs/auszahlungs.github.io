@@ -32,13 +32,13 @@ faq:
     antwort: "Dann bleibt die Auszahlung in der Regel gesperrt. Manche Casinos frieren nach einer Frist auch das ganze Konto ein. Dein eingezahltes Geld und mögliche Gewinne bekommst du meist erst, wenn die Prüfung abgeschlossen ist."
 ---
 
-Die Verifizierung im Casino dauert je nach Anbieter zwischen wenigen Minuten und mehreren Werktagen. Automatische Systeme prüfen Ausweis und Selfie oft sofort, manuelle Prüfungen dauern meist einige Stunden bis wenige Werktage. In fast jedem Casino brauchst du dafür drei Nachweise: ein Ausweisdokument, einen aktuellen Adressnachweis und einen Beleg für deine Zahlungsmethode. Am schnellsten geht es, wenn du die Dokumente gleich nach der Registrierung hochlädst, dann ist alles erledigt, bevor du deine erste Auszahlung beantragst.
+Die Verifizierung im Casino dauert je nach Anbieter zwischen wenigen Minuten und mehreren Werktagen. Automatische Systeme prüfen Ausweis und Selfie oft sofort, manuelle Prüfungen dauern meist einige Stunden bis wenige Werktage. In fast jedem Casino brauchst du dafür drei Nachweise: ein Ausweisdokument, einen aktuellen Adressnachweis und einen Beleg für deine Zahlungsmethode. Am schnellsten geht es, wenn du die Dokumente gleich nach der Registrierung hochlädst. Dann ist alles erledigt, bevor du deine [erste Auszahlung](/erste-auszahlung/) beantragst.
 
 ## Warum Casinos dich verifizieren
 
 Die Verifizierung heißt auch KYC, kurz für „Know Your Customer“. Casinos verlangen sie aus mehreren Gründen:
 
-- **Geldwäscheprävention.** Glücksspielanbieter gehören zu den Unternehmen, die nach Geldwäscheregeln die Identität ihrer Kunden feststellen müssen. In Deutschland regelt das das [Geldwäschegesetz](https://www.gesetze-im-internet.de/gwg_2017/), Anbieter mit ausländischer Lizenz unterliegen vergleichbaren Vorgaben ihrer Behörde.
+- **Geldwäscheprävention.** Glücksspielanbieter gehören zu den Unternehmen, die nach Geldwäscheregeln die Identität ihrer Kunden feststellen müssen. In Deutschland ist das im [Geldwäschegesetz](https://www.gesetze-im-internet.de/gwg_2017/) geregelt, Anbieter mit ausländischer Lizenz unterliegen vergleichbaren Vorgaben ihrer Behörde.
 - **Jugendschutz.** Spielen ist erst ab 18 erlaubt. Der Ausweis belegt dein Alter.
 - **Betrugsschutz.** Das Casino will sicherstellen, dass Konto und Zahlungsmittel wirklich dir gehören und du nicht mehrere Konten führst.
 - **Lizenzauflagen.** Die meisten Lizenzgeber verlangen eine Identitätsprüfung spätestens vor der ersten Auszahlung.
@@ -55,16 +55,18 @@ Bei Anbietern mit deutscher Erlaubnis läuft die Identifizierung schon bei der R
 | Selfie | Foto von dir mit dem Ausweis in der Hand | Gesicht und Ausweis gut erkennbar |
 | Herkunft der Mittel | Gehaltsabrechnung, Kontoauszüge, Steuerbescheid | nur bei höheren Beträgen oder Auffälligkeiten |
 
-Nicht jedes Casino verlangt alle Punkte. Welche Nachweise der Anbieter will, siehst du im Kontobereich unter „Verifizierung“, „Dokumente“ oder „KYC“. Wenn du Anbieter vergleichen willst, bei denen Auszahlungen schnell durchlaufen, findest du eine Übersicht unter [https://schneller-auszahlung-casino.com/](geld:).
+Nicht jedes Casino verlangt alle Punkte. Welche Nachweise der Anbieter will, siehst du im Kontobereich unter „Verifizierung“, „Dokumente“ oder „KYC“.
+
+> **Tipp:** Ein PDF-Kontoauszug aus dem Online-Banking erfüllt oft zwei Nachweise auf einmal: Er belegt deine Adresse und, mit sichtbarer IBAN, auch das Bankkonto, auf das du auszahlen willst. Wenn du Anbieter vergleichen willst, bei denen Auszahlungen schnell durchlaufen, hilft unsere [Rangliste](/#rangliste).
 
 ## So läuft die Verifizierung ab
 
 1. **Kontodaten prüfen.** Bevor du etwas hochlädst, vergleiche Name, Geburtsdatum und Adresse im Profil mit deinem Ausweis. Korrigiere Abweichungen über den Support.
-2. **Dokumente vorbereiten.** Fotografiere sie bei Tageslicht auf dunklem Untergrund, ohne Finger im Bild. Ein PDF-Kontoauszug aus dem Online-Banking ist besser als ein abfotografierter Ausdruck.
+2. **Dokumente vorbereiten.** Fotografiere sie bei Tageslicht auf dunklem Untergrund, ohne Finger im Bild. Ein PDF-Kontoauszug aus dem Online-Banking ist besser als ein abfotografierter Ausdruck.<span data-wenn="/casino-app-auszahlung/"> Wie das mit dem Smartphone am besten klappt, erklärt der Ratgeber [Auszahlung in der Casino-App](/casino-app-auszahlung/).</span>
 3. **Hochladen.** Nutze die Upload-Funktion im Kontobereich. Schick Dokumente nicht per E-Mail oder Chat, außer der Support bittet ausdrücklich darum.
 4. **Status beobachten.** Viele Casinos zeigen pro Dokument „in Prüfung“, „bestätigt“ oder „abgelehnt“ an. Bei „abgelehnt“ steht meist ein Grund dabei.
 5. **Nachforderungen schnell erfüllen.** Wenn das Casino ein weiteres Dokument verlangt, lade es zeitnah hoch. Jede Runde kostet sonst erneut Bearbeitungszeit.
-6. **Bestätigung abwarten.** Ist das Konto vollständig verifiziert, steht dem nichts mehr im Weg, und deine Auszahlungen laufen künftig ohne diesen Schritt.
+6. **Bestätigung abwarten.** Ist das Konto vollständig verifiziert, steht der Auszahlung nichts mehr im Weg, und künftige Auszahlungen laufen ohne diesen Schritt.
 
 ## Wie lange dauert die Verifizierung?
 
@@ -77,7 +79,7 @@ Die Dauer hängt vor allem davon ab, ob ein System oder ein Mensch prüft und ob
 | Nachforderung eines Dokuments | verlängert sich um eine weitere Prüfrunde | Grund der Ablehnung genau lesen |
 | Prüfung der Mittelherkunft | mehrere Werktage | bei hohen Gewinnen oder Einzahlungen |
 
-Die Verifizierung ist für die meisten Spieler der größte Einzelposten bei der ersten Auszahlung. Wie sie mit den anderen Etappen zusammenspielt, erklärt der Ratgeber zur [Auszahlungsdauer](/auszahlungsdauer/).
+Die Verifizierung ist für die meisten Spieler der größte Einzelposten bei der ersten Auszahlung. Wie sie mit den anderen Etappen zusammenspielt, erklärt der Ratgeber zur [Auszahlungsdauer](/auszahlungsdauer/).<span data-wenn="/mittelherkunft/"> Was bei einer Prüfung der Mittelherkunft gefragt ist, erklärt der Ratgeber [Herkunft der Mittel nachweisen](/mittelherkunft/).</span>
 
 ## Häufige Gründe für eine Ablehnung
 
@@ -88,7 +90,7 @@ Die meisten abgelehnten Dokumente scheitern an Kleinigkeiten:
 - **Abgelaufener Ausweis.** Ein abgelaufenes Dokument wird praktisch nie akzeptiert.
 - **Veralteter Adressnachweis.** Belege, die älter als etwa drei Monate sind, lehnen viele Anbieter ab.
 - **Abweichende Daten.** Andere Schreibweise des Namens, alte Adresse oder fehlender zweiter Vorname.
-- **Fremde Zahlungsmittel.** Karte oder Wallet laufen auf eine andere Person, etwa den Partner.
+- **Fremde Zahlungsmittel.** Karte oder Wallet laufen auf eine andere Person, etwa den Partner.<span data-wenn="/auszahlung-fremdes-konto/"> Warum das nicht geht, erklärt der Ratgeber [Auszahlung auf ein anderes Konto](/auszahlung-fremdes-konto/).</span>
 - **Bearbeitete Dateien.** Zugeschnittene, gefilterte oder per Software veränderte Bilder wirken verdächtig.
 
 ## Wenn ein Dokument abgelehnt wird
@@ -101,20 +103,20 @@ Eine Ablehnung ist ärgerlich, aber selten endgültig. Meist reicht ein zweiter,
 4. **Bei Unklarheit nachfragen.** Wenn der Grund fehlt oder unverständlich ist, bitte den Support schriftlich um eine konkrete Angabe, welches Dokument in welcher Form gebraucht wird.
 5. **Alternativen anbieten.** Akzeptiert das Casino eine Stromrechnung nicht, klappt es oft mit einem Kontoauszug oder einer Meldebescheinigung.
 
-Verlangt ein Casino nach jedem Upload neue, immer andere Unterlagen, ohne die Auszahlung freizugeben, ist das ein Warnsignal. Dann helfen die Schritte unter [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).
+Verlangt ein Casino nach jedem Upload neue, immer andere Unterlagen, ohne die Auszahlung freizugeben, ist das ein Warnsignal. Dann helfen die Schritte unter [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).<span data-wenn="/konto-gesperrt/"> Ist bereits das ganze Konto gesperrt, lies zuerst den Ratgeber [Casino-Konto gesperrt](/konto-gesperrt/).</span>
 
 ## Casino ohne Verifizierung: Was dran ist
 
 Manche Anbieter werben mit Spielen ohne Verifizierung, oft in Verbindung mit Kryptowährungen. Gemeint ist meist, dass du dich ohne Dokumente registrieren und kleinere Beträge auszahlen kannst. In den AGB behalten sich aber auch diese Casinos vor, jederzeit eine Prüfung zu verlangen, typischerweise bei höheren Auszahlungen, bei Verdacht auf Missbrauch oder auf Anforderung ihrer Lizenzbehörde.
 
-Plane die Verifizierung deshalb immer ein. Ein Casino, das bei der Registrierung keine Dokumente will, kann sie bei deiner größten Auszahlung trotzdem verlangen, und dann wartest du genau in dem Moment, in dem es am meisten nervt. Bei Anbietern mit deutscher Erlaubnis ist ein Spiel ohne Identifizierung grundsätzlich nicht möglich.
+Plane die Verifizierung deshalb immer ein. Ein Casino, das bei der Registrierung keine Dokumente will, kann sie bei deiner größten Auszahlung trotzdem verlangen, und dann wartest du genau in dem Moment, in dem es am meisten nervt. Bei Anbietern mit deutscher Erlaubnis ist ein Spiel ohne Identifizierung grundsätzlich nicht möglich.<span data-wenn="/auszahlung-ohne-verifizierung/"> Was hinter solchen Angeboten steckt und wann die Prüfung doch kommt, erklärt der Ratgeber [Casino-Auszahlung ohne Verifizierung](/auszahlung-ohne-verifizierung/).</span>
 
 ## So schützt du deine Daten
 
 Ausweiskopien sind sensibel. Ein paar Regeln senken das Risiko:
 
 - Lade Dokumente nur über die Upload-Funktion im Konto hoch, nicht per E-Mail.
-- Decke bei Kartenfotos die mittleren Ziffern und die Prüfnummer auf der Rückseite ab. Sichtbar bleiben sollten nur die ersten sechs und die letzten vier Ziffern.
+- Decke bei Kartenfotos die mittleren Ziffern und die Prüfnummer auf der Rückseite ab. Sichtbar bleiben sollten nur die ersten sechs und die letzten vier Ziffern.<span data-wenn="/zahlungsmethoden/apple-pay/"> Hast du per Apple Pay oder Google Pay eingezahlt, kennt das Casino nur eine Gerätekartennummer. Wie du damit umgehst, erklärt der Ratgeber [Apple Pay und Google Pay](/zahlungsmethoden/apple-pay/).</span>
 - Prüfe vor der Registrierung Lizenz und Datenschutzerklärung des Anbieters.
 - Notiere dir, bei welchen Casinos du Dokumente hinterlegt hast, und lass inaktive Konten schließen.
 

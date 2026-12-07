@@ -1,7 +1,7 @@
 ---
 slug: zahlungsmethoden/e-wallets
 title: "E-Wallet-Auszahlung im Casino: Skrill, Neteller und Co."
-description: "E-Wallet-Auszahlung im Casino: wie schnell Skrill, Neteller und MiFinity auszahlen, was die Weiterleitung aufs Bankkonto kostet und worauf du achten musst."
+description: "E-Wallet-Auszahlung im Casino: wie schnell Geld auf Skrill, Neteller und MiFinity ankommt, was die Weiterleitung kostet und worauf du achtest."
 h1: "Casino-Auszahlung auf E-Wallets: Schnell, aber mit Zwischenschritt"
 navTitel: "E-Wallets"
 typ: artikel
@@ -20,8 +20,6 @@ verwandt:
   - zahlungsmethoden/ueberweisung
   - gebuehren
 faq:
-  - frage: "Welche E-Wallet ist für Casino-Auszahlungen am besten?"
-    antwort: "Das hängt davon ab, welche Wallets dein Casino für Auszahlungen anbietet und welche Gebühren für die Weiterleitung auf dein Bankkonto anfallen. Wichtig ist, dass die Wallet auf deinen Namen verifiziert ist und auch für Auszahlungen gelistet ist, nicht nur für Einzahlungen."
   - frage: "Kann ich mit einer E-Wallet einzahlen und auf mein Bankkonto auszahlen?"
     antwort: "Meist nicht direkt. Nach dem Closed-Loop-Prinzip zahlt das Casino in der Regel auf die Wallet aus, mit der du eingezahlt hast. Von dort leitest du das Geld selbst aufs Bankkonto weiter. Ausnahmen regelt der Support im Einzelfall, meist mit zusätzlichem Nachweis."
   - frage: "Wie lange dauert eine Casino-Auszahlung auf Skrill oder Neteller?"
@@ -55,7 +53,9 @@ Viele Spieler lassen Guthaben deshalb in der Wallet und zahlen von dort wieder e
 | PayPal | in Deutschland meist nur bei Anbietern mit deutscher Erlaubnis | bei Casinos mit ausländischer Lizenz kaum verfügbar |
 | Paysafecard | Prepaid-Guthaben für Einzahlungen | Auszahlungen darauf in der Regel nicht möglich |
 
-Welche Wallets ein Casino unterstützt, siehst du im Kassenbereich. Achte darauf, ob die Wallet dort auch für Auszahlungen gelistet ist, nicht nur für Einzahlungen. Einen Vergleich mit den anderen Wegen bietet die Übersicht der [Zahlungsmethoden](/zahlungsmethoden/).
+Welche Wallets ein Casino unterstützt, siehst du im Kassenbereich. Achte darauf, ob die Wallet dort auch für Auszahlungen gelistet ist, nicht nur für Einzahlungen. <span data-wenn="/zahlungsmethoden/paypal/">Mehr zu PayPal steht im Ratgeber zur [PayPal-Auszahlung](/zahlungsmethoden/paypal/).</span> Einen Vergleich mit den anderen Wegen bietet die Übersicht der [Zahlungsmethoden](/zahlungsmethoden/).
+
+> **Tipp:** Welche Wallet am besten passt, hängt weniger vom Namen ab als von drei Fragen: Bietet dein Casino sie auch für Auszahlungen an? Was kostet die Weiterleitung aufs Bankkonto? Und ist dein Wallet-Konto schon vollständig auf deinen Namen verifiziert?
 
 ## Wie lange dauert es?
 
@@ -71,23 +71,23 @@ Die längste Etappe ist meist nicht die Wallet, sondern die Bearbeitung durch da
 
 1. **Wallet-Konto eröffnen und verifizieren.** Nutze deinen echten Namen, dieselbe E-Mail-Adresse wie im Casino und schließ die Verifizierung beim Wallet-Anbieter ab.
 2. **Mit der Wallet einzahlen.** Wegen des Closed-Loop-Prinzips zahlt das Casino später meist dorthin aus. Prüfe vorher, ob ein Bonus für diese Methode ausgeschlossen ist.
-3. **Auszahlung beantragen.** Wähle im Kassenbereich die Wallet und gib den Betrag ein. Die Konto-ID oder E-Mail-Adresse der Wallet muss mit der bei der Einzahlung übereinstimmen.
+3. **Auszahlung beantragen.** Wähle im Kassenbereich die Wallet und gib den Betrag ein. Die Konto-ID oder E-Mail-Adresse der Wallet muss mit der übereinstimmen, die du bei der Einzahlung genutzt hast.
 4. **Eingang prüfen.** Nach der Freigabe erscheint der Betrag im Wallet-Konto, meist mit dem Namen des Casinos oder seines Zahlungsdienstleisters.
 5. **Weiterleiten oder stehen lassen.** Willst du das Geld auf dem Girokonto haben, löse in der Wallet eine Auszahlung auf dein Bankkonto aus. Achte auf die Gebühr und bündle kleinere Beträge.
 
 ## Wenn die Auszahlung nicht in der Wallet ankommt
 
-Steht die Auszahlung im Casino auf „gesendet“, ist aber nicht in der Wallet zu sehen, geh so vor: Prüfe zuerst, ob du im richtigen Wallet-Konto eingeloggt bist und ob die E-Mail-Adresse oder Konto-ID im Casino stimmt. Schau dann in die Transaktionsliste der Wallet, auch unter „ausstehend“. Hilft das nicht, frag beim Casino nach der Transaktionsnummer und gib sie dem Support des Wallet-Anbieters. Mit dieser Nummer lässt sich die Zahlung in der Regel schnell finden. Weitere Ursachen für verzögerte Auszahlungen beschreibt der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).
+Steht die Auszahlung im Casino auf „gesendet“, ist aber nicht in der Wallet zu sehen, geh so vor: Prüfe zuerst, ob du im richtigen Wallet-Konto eingeloggt bist und ob die E-Mail-Adresse oder Konto-ID im Casino stimmt. Schau dann in die Transaktionsliste der Wallet, auch unter „ausstehend“. Hilft das nicht, frag beim Casino nach der Transaktionsnummer und gib sie dem Support des Wallet-Anbieters. Mit dieser Nummer lässt sich die Zahlung in der Regel schnell finden. Weitere Ursachen für verzögerte Auszahlungen beschreibt der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).<span data-wenn="/auszahlung-nicht-angekommen/"> Was du bei jedem Zahlungsweg tun kannst, wenn eine gesendete Auszahlung fehlt, erklärt der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
 
 ## Bonus-Ausschluss bei E-Wallet-Einzahlungen
 
 Viele Casinos gewähren keinen Willkommensbonus, wenn du per Skrill oder Neteller einzahlst. Der Grund: Diese Wallets wurden in der Vergangenheit oft genutzt, um mit mehreren Konten Boni abzugreifen. Die Regel steht in den Bonusbedingungen, meist in einer Liste ausgeschlossener Zahlungsmethoden.
 
-Für dich bedeutet das: Wenn dir der Bonus wichtig ist, zahl mit einer anderen Methode ein. Wenn dir eine schnelle Auszahlung wichtiger ist, kann die E-Wallet trotzdem die bessere Wahl sein, denn ohne Bonus kannst du jederzeit auszahlen. Mehr dazu im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).
+Für dich bedeutet das: Wenn dir der Bonus wichtig ist, zahl mit einer anderen Methode ein. Wenn dir eine schnelle Auszahlung wichtiger ist, kann die E-Wallet trotzdem die bessere Wahl sein, denn ohne Bonus entfallen die Umsatzbedingungen, die eine Auszahlung sonst blockieren. Mehr dazu im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).
 
 ## Verifizierung der Wallet
 
-E-Wallet-Anbieter unterliegen selbst den Regeln gegen Geldwäsche und prüfen ihre Kunden. Ohne Verifizierung gelten niedrige Limits, und Auszahlungen können hängen bleiben. Für einen reibungslosen Ablauf:
+E-Wallet-Anbieter unterliegen selbst den Regeln gegen Geldwäsche und prüfen ihre Kunden. Sie brauchen eine Zulassung als E-Geld- oder Zahlungsinstitut. Welche Anbieter in Deutschland tätig sein dürfen, zeigt die Unternehmensdatenbank der [BaFin](https://www.bafin.de/). Ohne Verifizierung gelten niedrige Limits, und Auszahlungen können hängen bleiben. Für einen reibungslosen Ablauf:
 
 - Verifiziere dein Wallet-Konto vollständig, bevor du es im Casino nutzt.
 - Nutze dieselbe E-Mail-Adresse und denselben Namen wie im Casino-Konto.
@@ -95,7 +95,7 @@ E-Wallet-Anbieter unterliegen selbst den Regeln gegen Geldwäsche und prüfen ih
 
 ## Gebühren
 
-Für den Empfang einer Casino-Auszahlung berechnen die meisten Wallets keine Gebühr. Kosten entstehen eher an zwei anderen Stellen: bei der Weiterleitung aufs Bankkonto und beim Währungstausch, wenn Wallet und Casino in unterschiedlichen Währungen geführt werden. Die genauen Konditionen hängen vom Anbieter und von deinem Kontomodell ab und stehen in dessen Preisverzeichnis. Wie du Gebühren insgesamt gering hältst, erklärt der Ratgeber zu [Gebühren bei der Auszahlung](/gebuehren/).
+Für den Empfang einer Casino-Auszahlung berechnen die meisten Wallets keine Gebühr. Kosten entstehen eher an zwei anderen Stellen: bei der Weiterleitung aufs Bankkonto und beim Währungstausch, wenn Wallet und Casino in unterschiedlichen Währungen geführt werden. Die genauen Konditionen hängen vom Anbieter und von deinem Kontomodell ab und stehen im Preisverzeichnis des Anbieters. Wie du Gebühren insgesamt gering hältst, erklärt der Ratgeber zu [Gebühren bei der Auszahlung](/gebuehren/).
 
 ## Vor- und Nachteile auf einen Blick
 

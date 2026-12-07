@@ -20,8 +20,6 @@ verwandt:
   - zahlungsmethoden/ueberweisung
   - gebuehren
 faq:
-  - frage: "Ist eine Auszahlung auf die Debitkarte schneller als auf die Kreditkarte?"
-    antwort: "Die Laufzeit hängt weniger vom Kartentyp als vom Verfahren ab, das der Zahlungsdienst des Casinos nutzt. Bei der Debitkarte ist das Geld nach der Gutschrift aber direkt auf dem Girokonto verfügbar, bei der Kreditkarte wird es mit der nächsten Abrechnung verrechnet."
   - frage: "Was passiert, wenn meine Karte inzwischen abgelaufen ist?"
     antwort: "Dann kann die Gutschrift auf die alte Karte scheitern oder bei der Bank auf das Nachfolgekonto umgeleitet werden. Sicherer ist es, das Casino vor dem Antrag zu informieren und eine andere Auszahlungsmethode zu hinterlegen, meist eine Banküberweisung mit Nachweis deiner IBAN."
   - frage: "Kann ich Casino-Gewinne auf meine Kreditkarte auszahlen?"
@@ -53,7 +51,7 @@ Weil das erste Verfahren auf die Einzahlungssumme begrenzt ist, teilen viele Cas
 | Sofortauszahlung über das Kartennetzwerk | Minuten bis 1 Tag | nur wenn der Zahlungsdienst des Casinos sie anbietet |
 | Restbetrag per Überweisung | bis 1 Bankarbeitstag, ins Ausland länger | für Gewinne über der Einzahlung |
 
-Bei Kreditkarten mit monatlicher Abrechnung wird die Gutschrift mit offenen Umsätzen verrechnet. Das Geld steht also nicht als Kontoguthaben bereit, sondern senkt den nächsten Rechnungsbetrag. Bei Debitkarten landet es direkt auf dem verbundenen Girokonto.
+Die Zeiten gelten ab der Freigabe. Wie lange das Casino selbst für die Bearbeitung braucht und was sie bremst, erklärt der Ratgeber zur [Auszahlungsdauer](/auszahlungsdauer/).
 
 ## Kreditkarte, Debitkarte, Prepaid
 
@@ -63,17 +61,19 @@ Bei Kreditkarten mit monatlicher Abrechnung wird die Gutschrift mit offenen Ums�
 | Debitkarte (Visa Debit, Debit Mastercard) | fast überall möglich | teils möglich, Gutschrift direkt aufs Girokonto |
 | Prepaid-Kreditkarte | oft möglich | häufig nicht möglich, Casino weicht auf Überweisung aus |
 
-Die in Deutschland verbreitete Girocard ist eine Bankkarte für den deutschen Zahlungsverkehr und bei Online-Casinos als Zahlungsmittel kaum verbreitet. Gemeint sind hier Karten von Visa und Mastercard.
+Schneller ist die Debitkarte dabei nicht automatisch: Die Laufzeit hängt vor allem vom Verfahren ab, das der Zahlungsdienst des Casinos nutzt. Der Unterschied liegt in der Verfügbarkeit. Bei der [Debitkarte](https://de.wikipedia.org/wiki/Debitkarte) steht das Geld nach der Gutschrift direkt auf dem Girokonto bereit, bei der Kreditkarte wird es mit der nächsten Abrechnung verrechnet.
+
+Die Girocard, die in Deutschland fast jeder im Portemonnaie hat, ist für den deutschen Zahlungsverkehr gedacht und spielt bei Online-Casinos kaum eine Rolle. Gemeint sind hier Karten von Visa und Mastercard.<span data-wenn="/zahlungsmethoden/apple-pay/"> Wer per Apple Pay oder Google Pay einzahlt, zahlt technisch ebenfalls mit Karte. Was das für die Auszahlung bedeutet, erklärt der Ratgeber [Apple Pay und Google Pay](/zahlungsmethoden/apple-pay/).</span>
 
 ## Wenn die Bank blockt
 
 Kartenzahlungen an Glücksspielanbieter tragen einen eigenen Händlercode, den Merchant Category Code 7995. Banken können diesen Code gezielt behandeln:
 
-- **Sperre.** Manche Banken lehnen Zahlungen mit diesem Code grundsätzlich ab, andere nur bei Anbietern ohne deutsche Erlaubnis. Viele Banken bieten außerdem an, Glücksspielzahlungen auf Wunsch zu sperren, was ein sinnvolles Werkzeug zum [Spielerschutz](/spielerschutz/) sein kann.
+- **Sperre.** Manche Banken lehnen Zahlungen mit diesem Code grundsätzlich ab, andere nur bei Anbietern ohne deutsche Erlaubnis. Manche Banken bieten außerdem an, Glücksspielzahlungen auf Wunsch zu sperren, was ein sinnvolles Werkzeug zum [Spielerschutz](/spielerschutz/) sein kann.
 - **Gebühren wie bei Bargeld.** Einige Kartenanbieter behandeln Glücksspielzahlungen wie eine Bargeldabhebung, mit Gebühr und teils mit Zinsen ab dem ersten Tag.
 - **Rückfragen.** Größere Gutschriften von Glücksspielanbietern können eine Nachfrage der Bank auslösen, woher das Geld stammt.
 
-Die Konditionen stehen im Preisverzeichnis deiner Karte. Bei Unsicherheit lohnt ein Anruf, bevor du einzahlst.
+Die Konditionen stehen im Preisverzeichnis deiner Karte. Bei Unsicherheit lohnt ein Anruf, bevor du einzahlst.<span data-wenn="/bank-blockiert-zahlung/"> Weitere Gründe für blockierte Zahlungen und was du dann tun kannst, erklärt der Ratgeber [Bank blockiert Casino-Zahlung](/bank-blockiert-zahlung/).</span>
 
 ## So erscheint die Gutschrift auf der Abrechnung
 
@@ -90,18 +90,16 @@ Bei einer Debitkarte landet die Gutschrift direkt auf dem verbundenen Girokonto,
 
 ## Schritt für Schritt: Auszahlung auf die Karte
 
-1. **Kassenbereich prüfen.** Wird deine Karte unter Auszahlungen angezeigt, oder nur unter Einzahlungen?
+1. **Kassenbereich prüfen.** Wird deine Karte unter Auszahlungen angezeigt oder nur unter Einzahlungen?
 2. **Karte verifizieren.** Viele Casinos verlangen ein Foto der Karte. Deck dabei die mittleren Ziffern und die Prüfnummer ab, Details im Ratgeber zur [Verifizierung](/verifizierung/).
 3. **Auszahlung beantragen.** Wähle die Karte und den Betrag. Liegt der Betrag über deiner Einzahlung, bietet das Casino für den Rest meist eine Überweisung an.
 4. **Bankdaten für den Rest hinterlegen.** Halte einen Kontoauszug mit IBAN und deinem Namen bereit.
-5. **Gutschrift prüfen.** Schau nach einigen Bankarbeitstagen in die Kartenabrechnung oder ins Online-Banking. Fehlt die Gutschrift nach fünf Bankarbeitstagen, frag beim Casino nach der Referenznummer.
+5. **Gutschrift prüfen.** Schau nach einigen Bankarbeitstagen in die Kartenabrechnung oder ins Online-Banking. Fehlt die Gutschrift nach fünf Bankarbeitstagen, frag beim Casino nach der Referenznummer.<span data-wenn="/auszahlung-nicht-angekommen/"> Wie es danach weitergeht, zeigt der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
 
 ## Kartenauszahlung und Spielerschutz
 
-Eine Karte ist bequem, gerade deshalb lohnt ein bewusster Umgang. Bei einer Kreditkarte spielst du mit Geld, das du erst später zurückzahlst, und die Ausgaben fallen im Alltag weniger auf. Zwei einfache Regeln helfen: Leg vor der ersten Einzahlung ein festes Monatsbudget fest und trag es als Einzahlungslimit im Casino ein. Und nutze die Möglichkeit vieler Banken, Glücksspielzahlungen für deine Karte zu sperren, wenn du merkst, dass du öfter einzahlst als geplant. Mehr dazu auf unserer Seite zum [Spielerschutz](/spielerschutz/).
+Eine Karte ist bequem, gerade deshalb lohnt ein bewusster Umgang. Bei einer Kreditkarte spielst du mit Geld, das du erst später zurückzahlst, und die Ausgaben fallen im Alltag weniger auf. Zwei einfache Regeln helfen: Leg vor der ersten Einzahlung ein festes Monatsbudget fest und trag es als Einzahlungslimit im Casino ein. Und wenn du merkst, dass du öfter einzahlst als geplant, frag deine Bank, ob sie Glücksspielzahlungen für deine Karte sperren kann. Mehr dazu auf unserer Seite zum [Spielerschutz](/spielerschutz/).
 
 ## Alternativen zur Karte
 
-Wenn Tempo zählt, sind andere Wege meist besser geeignet. E-Wallets und Kryptowährungen schreiben nach der Freigabe oft innerhalb von Minuten gut, eine SEPA-Überweisung braucht bis zu einem Bankarbeitstag. Wer schon bei der Einzahlung eine dieser Methoden nutzt, umgeht das Closed-Loop-Problem ganz. Details stehen in den Ratgebern zu [E-Wallets](/zahlungsmethoden/e-wallets/) und zur [Überweisung](/zahlungsmethoden/ueberweisung/). Welche Casinos Auszahlungen schnell bearbeiten, zeigt unsere [Rangliste](/).
-
-Und unabhängig von der Methode gilt: Wer per Kreditkarte spielt, spielt mit geliehenem Geld. Setz dir deshalb vorher ein festes Budget und nutze die Limits, die Casino und Bank anbieten.
+Wenn Tempo zählt, sind andere Wege meist besser geeignet. E-Wallets und Kryptowährungen schreiben nach der Freigabe oft innerhalb von Minuten gut, eine SEPA-Überweisung braucht bis zu einem Bankarbeitstag. Wer schon bei der Einzahlung eine dieser Methoden nutzt, umgeht das Closed-Loop-Problem ganz. Details stehen in den Ratgebern zu [E-Wallets](/zahlungsmethoden/e-wallets/) und zur [Überweisung](/zahlungsmethoden/ueberweisung/). Welche Casinos Auszahlungen schnell bearbeiten, zeigt unsere [Übersicht der Online Casinos mit schneller Auszahlung](/).

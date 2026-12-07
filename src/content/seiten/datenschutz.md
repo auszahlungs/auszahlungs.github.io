@@ -34,6 +34,10 @@ Dabei können Daten in die USA übermittelt werden. Die Übermittlung stützt si
 
 Diese Website setzt keine Cookies und verwendet keine Analyse-, Tracking- oder Werbedienste. Schriftarten sind lokal eingebunden, beim Seitenaufruf werden also keine Verbindungen zu Servern von Schriftanbietern aufgebaut. Ein Cookie-Banner ist deshalb nicht nötig.
 
+## Rechner auf dieser Website
+
+Der Auszahlungsrechner und der Umsatzrechner laufen vollständig in deinem Browser. Deine Eingaben werden weder gespeichert noch an uns oder Dritte übertragen. Lädst du die Seite neu oder verlässt du sie, sind sie verloren.
+
 ## Externe Links
 
 Unsere Seiten enthalten Links zu anderen Websites, etwa zu Behörden, Beratungsstellen und einer externen Vergleichsseite. Erst wenn du einen solchen Link anklickst, baut dein Browser eine Verbindung zur verlinkten Website auf. Für die Datenverarbeitung dort ist der jeweilige Betreiber verantwortlich.

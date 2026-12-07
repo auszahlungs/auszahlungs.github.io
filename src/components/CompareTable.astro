@@ -1,4 +1,5 @@
 ---
+import { monogrammHtml } from '../lib/monogramm';
 import { limitText, umsatzText, type BewerteterCasino } from '../lib/score';
 import { zahl } from '../lib/format';
 
@@ -7,16 +8,18 @@ interface Props {
 }
 const { casinos } = Astro.props;
 const ka = 'k. A.';
+// Spalte „Auszahlungslimit“ nur zeigen, wenn mindestens ein Casino einen Wert hat (sonst wäre sie durchgehend „k. A.“)
+const mitLimit = casinos.some((c) => limitText(c) != null);
 ---
 <div class="table-scroll compare" role="region" tabindex="0" aria-label="Vergleichstabelle der Casinos">
   <table class="compare__table" role="table">
-    <caption class="sr-only">Vergleich: Bearbeitungszeit, Limit, Umsatz, Lizenz und Bonus laut Anbieter</caption>
+    <caption class="sr-only">Vergleich: Bearbeitungszeit, {mitLimit && 'Limit, '}Umsatz, Lizenz und Bonus laut Anbieter</caption>
     <thead role="rowgroup">
       <tr role="row">
         <th scope="col" role="columnheader">Casino</th>
         <th scope="col" role="columnheader">Score</th>
         <th scope="col" role="columnheader">Bearbeitung</th>
-        <th scope="col" role="columnheader">Auszahlungslimit</th>
+        {mitLimit && <th scope="col" role="columnheader">Auszahlungslimit</th>}
         <th scope="col" role="columnheader">Umsatz</th>
         <th scope="col" role="columnheader">Lizenz</th>
         <th scope="col" role="columnheader">Willkommensbonus</th>
@@ -25,10 +28,15 @@ const ka = 'k. A.';
     <tbody role="rowgroup">
       {casinos.map((c, i) => (
         <tr role="row">
-          <th scope="row" role="rowheader"><span class="compare__rank">{i + 1}.</span> {c.name}</th>
-          <td role="cell" data-label="Score">{zahl(c.bewertung.gesamt)}</td>
-          <td role="cell" data-label="Bearbeitung">{c.bearbeitung ?? ka}</td>
-          <td role="cell" data-label="Auszahlungslimit">{limitText(c) ?? ka}</td>
+          <th scope="row" role="rowheader"><span class="compare__name"><Fragment set:html={monogrammHtml(c.name, c.id)} /><span class="compare__rank">{i + 1}.</span> {c.name}</span></th>
+          <td role="cell" data-label="Score">
+            <span class="compare__score">
+              {zahl(c.bewertung.gesamt)}
+              <span class="compare__balken" style={`--p: ${(c.bewertung.gesamt * 10).toFixed(0)}%`} aria-hidden="true"></span>
+            </span>
+          </td>
+          <td role="cell" data-label="Bearbeitung" class={c.bearbeitungStunden === 0 ? 'ist-sofort' : undefined}>{c.bearbeitung ?? ka}</td>
+          {mitLimit && <td role="cell" data-label="Auszahlungslimit">{limitText(c) ?? ka}</td>}
           <td role="cell" data-label="Umsatz">{umsatzText(c) ?? ka}</td>
           <td role="cell" data-label="Lizenz">{c.lizenz ?? ka}</td>
           <td role="cell" data-label="Willkommensbonus">{c.bonus ?? ka}</td>
@@ -43,6 +51,21 @@ const ka = 'k. A.';
     min-width: 52rem;
   }
 
+  .compare__table :is(th, td) {
+    hyphens: manual;
+  }
+
+  .compare__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .compare__name :global(.monogramm) {
+    margin-right: 0.3rem;
+    font-size: 0.72rem;
+  }
+
   .compare__rank {
     color: var(--c-muted);
     font-variant-numeric: tabular-nums;
@@ -53,6 +76,30 @@ const ka = 'k. A.';
     font-weight: 760;
     color: var(--c-accent);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Score mit Mini-Balken (10 Punkte = volle Breite) */
+  .compare__score {
+    display: inline-grid;
+    grid-template-columns: 2.1rem 3.5rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .compare__balken {
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--c-accent) var(--p), var(--c-surface-2) var(--p));
+  }
+
+  /* „Sofort“ hervorheben: Text bleibt, Farbe und Gewicht unterstützen nur */
+  .compare__table td.ist-sofort {
+    color: var(--c-accent-soft);
+    font-weight: 700;
+  }
+
+  .compare__table tbody tr:hover > * {
+    background: rgb(168 152 255 / 0.06);
   }
 
   @media (max-width: 719px) {

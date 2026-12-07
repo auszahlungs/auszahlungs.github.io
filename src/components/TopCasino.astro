@@ -1,4 +1,5 @@
 ---
+import { monogrammHtml } from '../lib/monogramm';
 import { limitText, umsatzText, type BewerteterCasino } from '../lib/score';
 import { euro, zahl } from '../lib/format';
 
@@ -16,11 +17,52 @@ if (limitText(c)) fakten.push(`Das Auszahlungslimit liegt bei ${limitText(c)}.`)
 if (umsatzText(c)) fakten.push(`Für den Willkommensbonus gilt ein Umsatz von ${umsatzText(c)}.`);
 if (c.mindestauszahlung != null) fakten.push(`Auszahlungen sind ab ${euro(c.mindestauszahlung)} möglich.`);
 const fehlt = c.bewertung.fehlend;
+
+// Langtext: erster Absatz sichtbar, der Rest hinter „Ganze Bewertung lesen“ (bleibt im HTML und damit lesbar für Suchmaschinen)
+const absaetze = c.beschreibung ? c.beschreibung.split(/(?<=<\/p>)\s*/).filter((x) => x.trim()) : [];
+const ersterAbsatz = absaetze[0] ?? '';
+const restAbsaetze = absaetze.slice(1).join('');
+
+// Profil: die vier Kriterien der Formel mit Anbieterwert und Punkten (0 bis 10)
+const t = c.bewertung.teile;
+const kriterien = [
+  { name: 'Bearbeitungszeit', wert: c.bearbeitung ?? 'k. A.', punkte: t.dauer },
+  { name: 'Auszahlungslimit', wert: limitText(c) ?? 'k. A.', punkte: t.limit },
+  { name: 'Umsatzbedingung', wert: c.umsatzBonus != null ? (c.umsatzBonus === 0 ? 'ohne Umsatz' : `${c.umsatzBonus}-fach`) : 'k. A.', punkte: t.umsatz },
+  { name: 'Lizenz', wert: c.lizenz ?? 'k. A.', punkte: t.lizenz },
+];
 ---
 <section class="top" aria-labelledby={`top-${c.id}`}>
-  <h3 id={`top-${c.id}`}>{rank}. {c.name} <span class="top__score">Score {zahl(c.bewertung.gesamt)} von 10</span></h3>
+  <h3 id={`top-${c.id}`}><Fragment set:html={monogrammHtml(c.name, c.id)} /><span class="top__rang">{rank}.</span> {c.name}</h3>
+  <div class="top__profil">
+    <p class="top__score">
+      <span class="top__wert">{zahl(c.bewertung.gesamt)}</span>
+      <span class="top__von">von 10</span>
+      <span class="top__label">Auszahlungs-Score</span>
+    </p>
+    <dl class="kriterien">
+      {kriterien.map((k, i) => (
+        <div class="kriterium">
+          <dt>{k.name}</dt>
+          <dd>
+            <span class="kriterium__wert">{k.wert}</span>
+            <span class="kriterium__punkte">{Number.isInteger(k.punkte) ? k.punkte : zahl(k.punkte)}<span>/10</span></span>
+            <span class={`kriterium__balken teil--${i + 1}`} style={`--p: ${(k.punkte * 10).toFixed(0)}%`} aria-hidden="true"></span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
   {c.beschreibung ? (
-    <div class="top__text" set:html={c.beschreibung} />
+    <div class="top__text">
+      <Fragment set:html={ersterAbsatz} />
+      {restAbsaetze && (
+        <details class="top__mehr">
+          <summary>Ganze Bewertung lesen</summary>
+          <div class="top__mehr-text" set:html={restAbsaetze} />
+        </details>
+      )}
+    </div>
   ) : (
     <div class="top__text">
       <p>{fakten.join(' ')} {fakten.length > 0 && 'Alle Angaben stammen vom Anbieter.'}</p>
@@ -46,37 +88,191 @@ const fehlt = c.bewertung.fehlend;
 <style>
   .top {
     display: grid;
-  grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-3);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'kopf' 'profil' 'text' 'pc';
+    gap: var(--s-4);
     padding: var(--s-5);
     border-radius: var(--r-xl);
     border: 1px solid var(--c-line);
     background: var(--c-surface);
+    box-shadow: var(--elev-1);
   }
 
   .top h3 {
-    font-size: var(--fs-lg);
+    grid-area: kopf;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.2rem 0.8rem;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-lg);
   }
 
-  .top__score {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--c-accent);
+  .top h3 :global(.monogramm) {
+    margin-right: var(--s-2);
+    font-size: 1.05rem;
+  }
+
+  .top__rang {
+    color: var(--c-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .top__text {
+    grid-area: text;
     display: grid;
-  grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
     max-width: var(--w-text);
+  }
+
+  .top :global(.proscons) {
+    grid-area: pc;
+  }
+
+  .top__mehr summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--c-accent);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .top__mehr summary::marker {
+    content: '';
+  }
+
+  .top__mehr summary::after {
+    content: ' +';
+  }
+
+  .top__mehr[open] summary::after {
+    content: ' –';
+  }
+
+  .top__mehr-text {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-3);
   }
 
   .top__missing {
     font-size: var(--fs-sm);
     color: var(--c-muted);
+  }
+
+  /* Profil: Score und die vier Kriterien der Formel */
+  .top__profil {
+    grid-area: profil;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-4) var(--s-5) var(--s-5);
+    border-radius: var(--r-lg);
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+  }
+
+  .top__score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.4rem;
+    color: var(--c-accent);
+  }
+
+  .top__wert {
+    font-family: var(--f-head);
+    font-stretch: 85%;
+    font-weight: 800;
+    font-size: 2.75rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .top__von {
+    font-weight: 700;
+  }
+
+  .top__label {
+    flex-basis: 100%;
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  .kriterien {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+  }
+
+  .kriterium dt {
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+  }
+
+  .kriterium dd {
+    margin: 0.1rem 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem var(--s-3);
+    align-items: baseline;
+  }
+
+  .kriterium__wert {
+    font-weight: 700;
+    font-size: 0.97rem;
+    line-height: 1.3;
+  }
+
+  .kriterium__punkte {
+    font-family: var(--f-head);
+    font-weight: 760;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kriterium__punkte span {
+    color: var(--c-muted);
+    font-weight: 600;
+    font-size: 0.8em;
+  }
+
+  .kriterium__balken {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--c-surface-2);
+    overflow: hidden;
+  }
+
+  .kriterium__balken::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--p);
+    border-radius: inherit;
+    background: var(--teil, var(--c-accent));
+  }
+
+
+
+
+
+  @media (min-width: 960px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) 17.5rem;
+      grid-template-areas:
+        'kopf profil'
+        'text profil'
+        'pc profil';
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--s-6);
+      padding: var(--s-6);
+    }
+
+    .top__profil {
+      align-self: start;
+    }
   }
 </style>

@@ -27,14 +27,14 @@ faq:
   - frage: "Hilft es, mehrmals im Live-Chat nachzufragen?"
     antwort: "Eine einzige klare Anfrage per E-Mail oder Ticket ist meist wirksamer als viele Chat-Nachrichten. Sie hinterlässt einen schriftlichen Nachweis mit Datum, den du später für eine Beschwerde brauchst. Im Chat kannst du nach der Ticketnummer fragen und dir den Stand bestätigen lassen."
   - frage: "Warum wurde meine Auszahlung storniert?"
-    antwort: "Häufige Gründe sind fehlende oder abgelehnte Dokumente, eine nicht zulässige Auszahlungsmethode, ein offener Bonus oder abweichende Kontodaten. Manchmal storniert auch das System, wenn du selbst in der Pending-Zeit weitergespielt hast. Das Guthaben landet dann wieder auf deinem Spielerkonto, und du kannst nach Klärung neu beantragen."
+    antwort: "Häufige Gründe sind fehlende oder abgelehnte Dokumente, eine nicht zulässige Auszahlungsmethode, ein offener Bonus oder abweichende Kontodaten. Manchmal steckt auch eine eigene Rückbuchung dahinter, etwa wenn du die Auszahlung in der Pending-Zeit versehentlich zurückgeholt hast. Das Guthaben landet dann wieder auf deinem Spielerkonto, und du kannst nach Klärung neu beantragen."
 ---
 
 Wenn deine Casino-Auszahlung lange dauert, liegt das meistens an einem von wenigen Gründen: Die Verifizierung ist nicht abgeschlossen, die Pending-Zeit läuft noch, ein Bonus ist offen, ein Limit greift oder das Wochenende bremst die Bank. Prüfe diese Punkte der Reihe nach, bevor du dir Sorgen machst. Erst wenn die Frist aus den AGB abgelaufen ist und von deiner Seite nichts mehr fehlt, ist die Verzögerung wirklich auffällig. Dann hilft eine schriftliche Nachfrage beim Support mit der Bitte um eine konkrete Begründung.
 
 ## Ab wann dauert eine Auszahlung zu lange?
 
-„Lange“ ist relativ: Drei Tage sind bei einem Anbieter mit fünf Werktagen Bearbeitungszeit normal, bei einem Casino, das mit Sofortauszahlung wirbt, sind sie auffällig. Die folgende Tabelle hilft bei der Einordnung.
+„Lange“ ist relativ: Drei Tage sind bei einem Anbieter mit fünf Werktagen Bearbeitungszeit normal, bei einem Casino, das mit Sofortauszahlung wirbt, sind sie auffällig. Wann deine Auszahlung spätestens da sein sollte, rechnet der [Auszahlungsrechner](/auszahlungsrechner/) aus. Die folgende Tabelle hilft bei der Einordnung.
 
 | Etappe | Noch normal | Auffällig |
 | --- | --- | --- |
@@ -44,13 +44,13 @@ Wenn deine Casino-Auszahlung lange dauert, liegt das meistens an einem von wenig
 | Transfer Krypto oder E-Wallet | Minuten bis Stunden | über 24 Stunden nach Status „gesendet“ |
 | Transfer Banküberweisung | bis 1 Bankarbeitstag, ins Ausland bis 5 | über 5 Bankarbeitstage nach Status „gesendet“ |
 
-Den Ausgangswert findest du in den AGB, meist im Abschnitt „Auszahlungen“ oder „Withdrawals“. Wie schnell andere Anbieter laut eigenen Angaben arbeiten, zeigt eine Übersicht der [Casinos mit schneller Auszahlung im Vergleich](geld:). Grundlagen zu den einzelnen Etappen erklärt unser Ratgeber zur [Auszahlungsdauer](/auszahlungsdauer/).
+Den Ausgangswert findest du in den AGB, meist im Abschnitt „Auszahlungen“ oder „Withdrawals“. Wie schnell andere Anbieter laut eigenen Angaben arbeiten, zeigt unsere [Rangliste](/#rangliste). Grundlagen zu den einzelnen Etappen erklärt unser Ratgeber zur [Auszahlungsdauer](/auszahlungsdauer/).
 
 ## Die häufigsten Ursachen
 
 ### Die Verifizierung fehlt oder ist unvollständig
 
-Der Klassiker. Viele Casinos starten die Prüfung erst, wenn du die erste Auszahlung beantragst. Fehlt ein Dokument oder ist es unscharf, abgeschnitten oder zu alt, bleibt der Antrag liegen, oft ohne aktive Nachricht. Schau im Kontobereich unter „Verifizierung“ oder „Dokumente“ nach, ob dort etwas als fehlend oder abgelehnt markiert ist. Welche Nachweise gefragt sind, steht im Ratgeber zur [Verifizierung](/verifizierung/).
+Der Klassiker. Viele Casinos starten die Prüfung erst, wenn du die [erste Auszahlung](/erste-auszahlung/) beantragst. Fehlt ein Dokument oder ist es unscharf, abgeschnitten oder zu alt, bleibt der Antrag liegen, oft ohne aktive Nachricht. Schau im Kontobereich unter „Verifizierung“ oder „Dokumente“ nach, ob dort etwas als fehlend oder abgelehnt markiert ist. Welche Nachweise gefragt sind, steht im Ratgeber zur [Verifizierung](/verifizierung/).
 
 ### Die Pending-Zeit läuft noch
 
@@ -70,7 +70,7 @@ Liegt dein Betrag über dem Tages-, Wochen- oder Monatslimit, zahlt das Casino n
 
 ### Wochenende oder Feiertag
 
-Manuelle Prüfungen finden bei manchen Anbietern nur werktags statt, und Banküberweisungen laufen nur an Bankarbeitstagen. Ein Antrag vom Freitagabend kommt deshalb oft erst am Montag oder Dienstag an.
+Manuelle Prüfungen finden bei manchen Anbietern nur werktags statt, und Banküberweisungen laufen nur an Bankarbeitstagen. Ein Antrag vom Freitagabend kommt deshalb oft erst am Montag oder Dienstag an.<span data-wenn="/auszahlung-wochenende/"> Welche Methoden auch samstags und sonntags laufen, zeigt der Ratgeber zur [Auszahlung am Wochenende](/auszahlung-wochenende/).</span>
 
 ### Eine zusätzliche Sicherheitsprüfung
 
@@ -82,13 +82,13 @@ Wenn Name, Geburtsdatum oder Adresse im Casino-Konto nicht genau mit Ausweis und
 
 ### Ein technischer Fehler beim Zahlungsdienst
 
-Selten, aber möglich: Die Auszahlung ist als „gesendet“ markiert, kommt aber nicht an, etwa weil eine IBAN falsch ist oder ein Krypto-Netzwerk überlastet war. Hier hilft die Transaktions-ID, die du beim Support anforderst.
+Selten, aber möglich: Die Auszahlung ist als „gesendet“ markiert, kommt aber nicht an, etwa weil eine IBAN falsch ist oder ein Krypto-Netzwerk überlastet war. Hier hilft die Transaktions-ID, die du beim Support anforderst.<span data-wenn="/auszahlung-nicht-angekommen/"> Wie du dabei Schritt für Schritt vorgehst, erklärt der Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
 
 ## Checkliste: So findest du die Ursache
 
 Geh diese Schritte der Reihe nach durch. Meist hast du die Ursache nach wenigen Minuten.
 
-1. **Status prüfen.** Steht die Auszahlung auf „ausstehend“, „in Bearbeitung“, „genehmigt“ oder „gesendet“? Jeder Status grenzt die Ursache ein.
+1. **Status prüfen.** Steht die Auszahlung auf „ausstehend“, „in Bearbeitung“, „genehmigt“ oder „gesendet“? Jeder Status grenzt die Ursache ein.<span data-wenn="/auszahlung-storniert/"> Steht dort „storniert“, hilft der Ratgeber [Auszahlung storniert](/auszahlung-storniert/).</span>
 2. **Frist aus den AGB nachlesen.** Notiere die angegebene Bearbeitungszeit und vergleiche sie mit dem Datum deines Antrags.
 3. **Dokumente kontrollieren.** Ist dein Konto vollständig verifiziert, oder ist ein Nachweis abgelehnt?
 4. **Bonusbereich öffnen.** Läuft noch ein Bonus, und ist der Umsatz erfüllt?
@@ -97,6 +97,8 @@ Geh diese Schritte der Reihe nach durch. Meist hast du die Ursache nach wenigen 
 7. **Bei „gesendet“ die Transaktion nachverfolgen.** Bei Krypto mit der Transaktions-ID im Block-Explorer, bei Überweisungen über deine Bank.
 
 Findest du keinen dieser Gründe, ist eine schriftliche Nachfrage beim Support der nächste Schritt.
+
+> **Tipp:** Mach von jedem Status einen Screenshot mit Datum und Uhrzeit. Falls du später nachfragen oder dich beschweren musst, belegst du so genau, wie lange die Auszahlung in welchem Status stand.
 
 ## So schreibst du dem Support
 
@@ -108,7 +110,7 @@ Bewahre Antworten, Ticketnummern und Screenshots des Auszahlungsstatus auf. Sie 
 
 ## Wenn sich nichts bewegt
 
-Bekommst du nur ausweichende Antworten, werden Termine immer wieder verschoben oder verlangt das Casino nach jeder Einreichung neue Unterlagen, ist die Lage ernster. Dann lohnt es sich, strukturiert vorzugehen: Frist setzen, Beschwerde beim Casino einreichen, die Lizenzbehörde einschalten und gegebenenfalls rechtlichen Rat holen. Wie das im Einzelnen geht, zeigt unser Plan unter [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).
+Bekommst du nur ausweichende Antworten, werden Termine immer wieder verschoben oder verlangt das Casino nach jeder Einreichung neue Unterlagen, ist die Lage ernster. Dann lohnt es sich, strukturiert vorzugehen: Frist setzen, Beschwerde beim Casino einreichen, die Lizenzbehörde einschalten und gegebenenfalls rechtlichen Rat holen, etwa bei einer [Verbraucherzentrale](https://www.verbraucherzentrale.de/). Wie das im Einzelnen geht, zeigt unser Plan unter [Casino zahlt nicht aus](/casino-zahlt-nicht-aus/).
 
 Spiel in der Zwischenzeit nicht mit dem ausstehenden Betrag weiter, auch wenn das Casino die Auszahlung zurückbuchen lässt. Das Zurückholen einer Auszahlung ist bei vielen Spielern der Moment, in dem ein Gewinn wieder verschwindet. Tipps dazu stehen im Ratgeber zur [Pending-Zeit](/pending-zeit/).
 

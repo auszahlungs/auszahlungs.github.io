@@ -9,8 +9,12 @@ const consts = fs.readFileSync('src/consts.ts', 'utf8');
 const INDEXING = /export const INDEXING_ENABLED\s*=\s*true/.test(consts);
 const MAIN_URL = consts.match(/MAIN_SITE_URL\s*=\s*'([^']+)'/)[1];
 const MAIN_HOST = new URL(MAIN_URL).host;
+const OWN_HOST = new URL(fs.readFileSync('astro.config.mjs', 'utf8').match(/SITE_URL \|\| '([^']+)'/)[1]).host;
+const externProSeite = new Map();
 const CONTACT_EMPTY = /CONTACT_EMAIL\s*=\s*''/.test(consts);
 const geld = JSON.parse(fs.readFileSync('src/data/geldlinks.json', 'utf8'));
+const STICHTAG = process.env.BUILD_DATE ? new Date(process.env.BUILD_DATE) : new Date();
+const linkAktiv = (l) => Boolean(l && (l.aktiv || (l.ab && new Date(l.ab).getTime() <= STICHTAG.getTime())));
 const casinos = JSON.parse(fs.readFileSync('src/data/casinos.json', 'utf8'));
 const NOINDEX_IMMER = ['/datenschutz/', '/404.html'];
 
@@ -25,7 +29,8 @@ const dateien = [];
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) walk(p);
-    else if (f.endsWith('.html')) dateien.push(p);
+    // Bestätigungsdateien der Search Console (googleXXXX.html) sind keine Seiten
+    else if (f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)) dateien.push(p);
   }
 })(DIST);
 
@@ -142,10 +147,10 @@ for (const s of seiten) {
       return false;
     }
   });
-  const buttons = alleGeld.filter((a) => (a.getAttribute('class') ?? '').includes('casino__btn'));
-  const kontext = alleGeld.filter((a) => !buttons.includes(a));
-  if (buttons.length && !istHome) err(pfad, 'Casino-Buttons zur Hauptseite außerhalb der Startseite');
+  // Nur Textlinks laut Plan: keine Buttons, keine Links im Rahmen der Seite.
+  const kontext = alleGeld;
   for (const a of alleGeld) {
+    if (/\bbtn\b/.test(a.getAttribute('class') ?? '')) err(pfad, 'Button-Link zur Hauptseite (erlaubt sind nur die geplanten Textlinks)');
     let p = a.parentNode;
     while (p) {
       if (['header', 'footer', 'nav'].includes(p.rawTagName)) err(pfad, `Link zur Hauptseite in <${p.rawTagName}>`);
@@ -155,7 +160,7 @@ for (const s of seiten) {
     if (/nofollow|sponsored|ugc/.test(rel)) err(pfad, `Link zur Hauptseite mit rel="${rel}"`);
   }
   const plan = geld.links.find((l) => l.seite === pfad);
-  if (plan && plan.aktiv) {
+  if (linkAktiv(plan)) {
     if (kontext.length !== 1) err(pfad, `${kontext.length} Textlinks zur Hauptseite, geplant ist genau 1`);
     else {
       const a = kontext[0];
@@ -168,9 +173,23 @@ for (const s of seiten) {
   } else if (kontext.length) {
     err(pfad, `${kontext.length} Textlink(s) zur Hauptseite, laut Plan keiner aktiv`);
   }
-  if (plan && !plan.aktiv && !sichtbarerText(main).includes(plan.text)) {
+  if (plan && !linkAktiv(plan) && !sichtbarerText(main).includes(plan.text)) {
     warn(pfad, `geplanter Linktext „${plan.text}“ steht nicht im Text`);
   }
+
+  // Externe Links: Auf Seiten mit Link zur Hauptseite gibt es keine weiteren externen Links (auch nicht im Rahmen).
+  const extern = root.querySelectorAll('a[href^="http"]').filter((a) => {
+    try {
+      const host = new URL(a.getAttribute('href')).host;
+      return host !== MAIN_HOST && host !== OWN_HOST;
+    } catch {
+      return false;
+    }
+  });
+  if (alleGeld.length && extern.length) {
+    err(pfad, `Seite mit Link zur Hauptseite hat ${extern.length} weitere externe(n) Link(s): ${[...new Set(extern.map((a) => new URL(a.getAttribute('href')).host))].join(', ')}`);
+  }
+  externProSeite.set(pfad, { anzahl: extern.length, geld: alleGeld.length, artikel: istArtikel });
 
   // Textqualität
   const text = sichtbarerText(root.querySelector('body'));
@@ -191,6 +210,19 @@ for (const s of seiten) {
   }
   for (const img of root.querySelectorAll('img')) if (!img.hasAttribute('alt')) err(pfad, 'Bild ohne alt');
 
+  // Überschriften-Hierarchie: keine Ebene überspringen (z. B. H2 → H4)
+  if (main) {
+    let vorher = 1;
+    for (const h of main.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+      const ebene = Number(h.rawTagName.slice(1));
+      if (ebene > vorher + 1) {
+        err(pfad, `Überschrift springt von H${vorher} auf H${ebene}: „${h.text.trim().slice(0, 50)}“`);
+        break;
+      }
+      vorher = ebene;
+    }
+  }
+
   // Wortzahl und interne Verlinkung
   let wc = 0;
   if (istArtikel) {
@@ -203,11 +235,16 @@ for (const s of seiten) {
       body.querySelectorAll('a').map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('/')).map((h) => h.split('#')[0]),
     );
     const nachbarn = [...ziele].filter((z) => z !== '/' && z !== pfad);
-    if (!ziele.has('/')) err(pfad, 'kein Link zur Startseite im Artikeltext');
+    // Spielerschutz-Themen (ohneRangliste: true im Frontmatter) verweisen bewusst nicht auf die Rangliste.
+    if (body.hasAttribute('data-ohne-rangliste')) {
+      if (ziele.has('/')) err(pfad, 'Link zur Rangliste in einem Artikel mit ohneRangliste: true');
+    } else if (!ziele.has('/')) err(pfad, 'kein Link zur Startseite im Artikeltext');
     if (nachbarn.length < 2) err(pfad, `nur ${nachbarn.length} Links auf andere Artikel im Text (mindestens 2)`);
     if (!root.querySelector('time[datetime]')) err(pfad, 'Aktualisierungsdatum fehlt');
     if (!root.querySelector('table') && !root.querySelector('article.prose ol')) err(pfad, 'weder Tabelle noch nummerierte Liste');
     if (!hatFaq) err(pfad, 'FAQ fehlt');
+    const fragen = root.querySelectorAll('section.faq details').length;
+    if (hatFaq && (fragen < 3 || fragen > 5)) err(pfad, `${fragen} FAQ-Fragen (vorgesehen sind 3 bis 5)`);
   } else {
     wc = woerter(sichtbarerText(main));
     if (istHome && (wc < 2500 || wc > 3500)) {
@@ -230,6 +267,22 @@ if (INDEXING) {
   err('sitemap.xml', 'enthält URLs, obwohl INDEXING_ENABLED = false');
 }
 
+// ---------- RSS-Feed und IndexNow ----------
+const rss = fs.readFileSync(path.join(DIST, 'rss.xml'), 'utf8');
+const rssLinks = [...rss.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((m) => m[1].slice(canonicalBase.length));
+if (!rss.includes('<rss version="2.0"')) err('rss.xml', 'kein gültiger RSS-2.0-Feed');
+if (INDEXING) {
+  if (!rssLinks.length) err('rss.xml', 'keine Artikel im Feed');
+  for (const l of rssLinks) if (!pfade.has(l)) err('rss.xml', `Eintrag ohne Seite: ${l}`);
+} else if (rssLinks.length) {
+  err('rss.xml', 'enthält Artikel, obwohl INDEXING_ENABLED = false');
+}
+const indexnowKey = JSON.parse(fs.readFileSync('src/data/indexnow.json', 'utf8')).key;
+const keyDatei = path.join(DIST, `${indexnowKey}.txt`);
+if (!fs.existsSync(keyDatei) || fs.readFileSync(keyDatei, 'utf8').trim() !== indexnowKey) {
+  err('IndexNow', `Schlüsseldatei ${indexnowKey}.txt fehlt oder passt nicht`);
+}
+
 // ---------- Daten ----------
 const ungeprueft = casinos.casinos.filter((c) => !c.geprueft).map((c) => c.name);
 if (ungeprueft.length) {
@@ -237,7 +290,7 @@ if (ungeprueft.length) {
 }
 if (CONTACT_EMPTY) warn('consts.ts', 'CONTACT_EMAIL ist leer (Datenschutz und Über uns zeigen „Adresse folgt“)');
 for (const l of geld.links) {
-  if (!pfade.has(l.seite)) warn('geldlinks.json', `Seite ${l.seite} existiert (noch) nicht`);
+  if (!pfade.has(l.seite)) warn('geldlinks.json', `Seite ${l.seite} ist in diesem Build nicht enthalten (geplant oder fehlt)`);
 }
 
 // ---------- Ausgabe ----------
@@ -245,7 +298,12 @@ console.log('\nSeite'.padEnd(42) + 'Wörter  Title  Descr.  Links Hauptseite');
 for (const b of bericht.sort((a, c) => a.pfad.localeCompare(c.pfad))) {
   console.log(b.pfad.padEnd(41) + String(b.wc).padStart(6) + String(b.title).padStart(7) + String(b.desc).padStart(8) + String(b.geld).padStart(10));
 }
-console.log(`\nIndexierung: ${INDEXING ? 'AN' : 'AUS (noindex auf allen Seiten)'} · aktive Textlinks: ${geld.links.filter((l) => l.aktiv).length} von ${geld.links.length}`);
+console.log(`\nIndexierung: ${INDEXING ? 'AN' : 'AUS (noindex auf allen Seiten)'} · aktive Textlinks: ${geld.links.filter(linkAktiv).length} von ${geld.links.length}`);
+// Gewünscht: ein paar Artikel ganz ohne externe Links, die übrigen ohne Link zur Hauptseite verweisen auf Fachquellen.
+const geldSeiten = new Set(geld.links.map((l) => l.seite));
+const ohneExtern = [...externProSeite].filter(([p, v]) => v.artikel && v.anzahl === 0 && !geldSeiten.has(p)).map(([p]) => p);
+console.log(`Artikel ohne externe Links: ${ohneExtern.length}${ohneExtern.length ? ' (' + ohneExtern.join(', ') + ')' : ''}`);
+if (ohneExtern.length > 3) warn('Links', `${ohneExtern.length} Artikel ohne externe Links, gewünscht sind etwa zwei`);
 if (hinweise.length) console.log('\nHinweise:\n' + hinweise.join('\n'));
 if (fehler.length) {
   console.log('\nFehler:\n' + fehler.join('\n'));

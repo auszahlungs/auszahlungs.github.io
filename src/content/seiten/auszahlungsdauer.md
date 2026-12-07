@@ -32,7 +32,11 @@ faq:
 
 Eine Auszahlung im Online Casino dauert zwischen wenigen Minuten und etwa einer Woche. Wie lange genau, hängt von zwei Etappen ab: Zuerst bearbeitet das Casino deinen Antrag, je nach Anbieter sofort, innerhalb von 24 Stunden oder in bis zu fünf Werktagen. Danach bringt der Zahlungsdienst das Geld zu dir, bei Krypto und E-Wallets meist in Minuten bis Stunden, per Karte oder Auslandsüberweisung in bis zu fünf Bankarbeitstagen. Die erste Auszahlung dauert oft am längsten, weil das Casino dann deine Identität prüft.
 
-In diesem Ratgeber gehen wir die Etappen einzeln durch, vergleichen die Zahlungsmethoden und zeigen, wie du die Auszahlungsdauer im Online Casino selbst verkürzt.
+In diesem Ratgeber gehen wir die Etappen einzeln durch, vergleichen die Zahlungsmethoden und zeigen, wie du die Auszahlungsdauer im Online Casino selbst verkürzt.<span data-wenn="/auszahlungsquote/"> Nicht zu verwechseln ist sie mit der [Auszahlungsquote](/auszahlungsquote/), die beschreibt, wie viel ein Spiel rechnerisch an Gewinnen zurückgibt.</span>
+
+Wann deine Auszahlung spätestens da sein sollte, rechnet der [Auszahlungsrechner](/auszahlungsrechner/) für dich aus, Wochenenden und Feiertage inklusive.
+
+<div data-daten="ablauf"></div>
 
 ## Die Etappen einer Auszahlung
 
@@ -44,13 +48,13 @@ Nach deinem Antrag steht die Auszahlung zunächst auf „ausstehend“ oder „p
 
 ### Prüfung: Konto, Bonus, Limits
 
-Danach prüft das Casino deinen Antrag. Dabei geht es um drei Fragen: Ist dein Konto verifiziert? Sind alle Bonusbedingungen erfüllt? Liegt der Betrag innerhalb deines Auszahlungslimits? Bei verifizierten Konten ohne laufenden Bonus läuft dieser Schritt bei vielen Anbietern automatisch und dauert nur Minuten. Bei hohen Beträgen oder Auffälligkeiten schaut ein Mitarbeiter drauf, was Stunden bis Tage kosten kann.
+Danach prüft das Casino deinen Antrag. Dabei geht es um drei Fragen: Ist dein Konto verifiziert? Sind alle Bonusbedingungen erfüllt? Liegt der Betrag innerhalb deines Auszahlungslimits? Bei verifizierten Konten ohne laufenden Bonus läuft dieser Schritt bei vielen Anbietern automatisch und dauert nur Minuten. Bei hohen Beträgen oder Auffälligkeiten prüft ein Mitarbeiter von Hand, was Stunden bis Tage kosten kann.
 
 ### Transfer: der Weg zu deinem Konto
 
 Sobald das Casino den Antrag freigibt, übergibt es den Betrag an den Zahlungsdienst. Ab hier bestimmt die Methode das Tempo: Eine Blockchain-Transaktion ist nach einigen Bestätigungen durch, eine SEPA-Überweisung braucht bis zu einem Bankarbeitstag, eine Kartenauszahlung mehrere Tage.
 
-Welche Bearbeitungszeiten einzelne Anbieter angeben, zeigt die Tabelle weiter unten. Eine laufend gepflegte Übersicht mit weiteren Anbietern findest du bei [schneller-auszahlung-casino.com](geld:).
+Welche Bearbeitungszeiten einzelne Anbieter angeben, zeigt die Tabelle weiter unten.
 
 ## Auszahlungsdauer nach Zahlungsmethode
 
@@ -73,7 +77,9 @@ Vor der ersten Auszahlung musst du in fast jedem Casino deine Identität nachwei
 
 Die Prüfung selbst dauert je nach Anbieter wenige Minuten (bei automatischer Prüfung) bis mehrere Werktage. Wenn du die Dokumente erst nach dem Auszahlungsantrag hochlädst, addiert sich diese Zeit zur Bearbeitung. Wenn du sie direkt nach der Registrierung hochlädst, ist die Prüfung erledigt, bevor du überhaupt gewinnst. Welche Dokumente gefragt sind und warum Uploads abgelehnt werden, steht im Ratgeber zur [Verifizierung](/verifizierung/).
 
-Bei späteren Auszahlungen fällt dieser Schritt in der Regel weg. Ausnahme: Bei größeren Beträgen fragen manche Casinos zusätzlich nach der Herkunft deines Geldes, etwa mit Kontoauszügen oder Gehaltsnachweisen.
+> **Tipp:** Lade Ausweis, Adressnachweis und Zahlungsnachweis direkt nach der Registrierung hoch. Dann läuft die Prüfung, während du noch gar keine Auszahlung brauchst, und deine erste Auszahlung ist so schnell wie jede weitere.
+
+<span data-wenn="/erste-auszahlung/">Eine Checkliste für den Start bietet der Ratgeber [Erste Auszahlung](/erste-auszahlung/). </span>Bei späteren Auszahlungen fällt dieser Schritt in der Regel weg. Ausnahme: Bei größeren Beträgen fragen manche Casinos zusätzlich nach der Herkunft deines Geldes, etwa mit Kontoauszügen oder Gehaltsnachweisen.<span data-wenn="/mittelherkunft/"> Welche Unterlagen dann helfen, steht im Ratgeber zur [Herkunft der Mittel](/mittelherkunft/).</span>
 
 ## Auszahlung am Wochenende und an Feiertagen
 
@@ -82,7 +88,7 @@ Ein häufiger Grund für gefühlt lange Wartezeiten ist der Kalender. Zwei Dinge
 - **Die Arbeitszeiten des Casinos.** Viele Anbieter geben Auszahlungen automatisch frei, auch nachts und am Wochenende. Andere prüfen manuell und nur werktags. Was gilt, steht meist im Abschnitt zu Auszahlungen in den AGB.
 - **Die Bankarbeitstage.** Klassische Überweisungen werden nur an Bankarbeitstagen ausgeführt. Samstage, Sonntage und gesetzliche Feiertage zählen nicht dazu.
 
-Ein Beispiel: Du beantragst am Freitagabend eine Auszahlung per Banküberweisung. Das Casino gibt sie am Samstag frei. Die Bank führt die Überweisung aber erst am Montag aus, und bei einem Feiertag am Montag erst am Dienstag. Mit Krypto, vielen E-Wallets oder einer Echtzeitüberweisung wäre das Geld noch am Samstag da gewesen.
+Ein Beispiel: Du beantragst am Freitagabend eine Auszahlung per Banküberweisung. Das Casino gibt sie am Samstag frei. Die Bank führt die Überweisung aber erst am Montag aus, und bei einem Feiertag am Montag erst am Dienstag. Mit Krypto, vielen E-Wallets oder einer Echtzeitüberweisung wäre das Geld noch am Samstag da gewesen. <span data-wenn="/auszahlung-wochenende/">Alle Feiertage des Jahres und eine Planungshilfe stehen im Ratgeber [Casino-Auszahlung am Wochenende](/auszahlung-wochenende/).</span>
 
 ## Bearbeitungszeiten laut Anbieter
 

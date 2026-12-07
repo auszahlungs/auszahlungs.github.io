@@ -20,8 +20,6 @@ verwandt:
   - auszahlungsdauer
   - zahlungsmethoden/e-wallets
 faq:
-  - frage: "Kann ich verlangen, dass das Casino per Echtzeitüberweisung auszahlt?"
-    antwort: "Einen Anspruch darauf hast du nicht. Ob ein Casino Echtzeitüberweisungen nutzt, hängt von seinem Zahlungsdienstleister ab. Manche Anbieter bieten die Option im Kassenbereich an, bei anderen lohnt eine Nachfrage beim Support."
   - frage: "Was passiert, wenn ich eine falsche IBAN angegeben habe?"
     antwort: "Ist die IBAN ungültig, lehnt das System die Überweisung meist sofort ab. Gehört sie zu einem anderen bestehenden Konto, wird die Zahlung im Zweifel dort gutgeschrieben, und die Rückholung ist mühsam. Kontrolliere die IBAN deshalb vor dem ersten Antrag und lass sie vom Casino mit einem Kontoauszug bestätigen."
   - frage: "Wie lange dauert eine Casino-Auszahlung per Überweisung?"
@@ -44,19 +42,21 @@ Eine Casino-Auszahlung per Überweisung ist nach der Freigabe durch das Casino s
 | SEPA-Überweisung | bis 1 Bankarbeitstag | in der Regel keine | bei Zahlungsdiensten im SEPA-Raum |
 | Auslandsüberweisung (SWIFT) | 2 bis 5 Bankarbeitstage | Empfangs- und Fremdbankgebühren möglich | bei Zahlungsdiensten außerhalb des SEPA-Raums |
 
-Welche Variante du bekommst, entscheidest nicht du, sondern der Zahlungsdienstleister des Casinos. Anbieter, die Auszahlungen per Überweisung zügig bearbeiten, findest du zum Beispiel unter [https://schneller-auszahlung-casino.com/](geld:). Ob ein Casino in Euro über SEPA auszahlt, erkennst du oft schon an der Angabe im Kassenbereich, sonst fragst du beim Support nach.
+Welche Variante du bekommst, entscheidest nicht du, sondern der Zahlungsdienstleister des Casinos. Ob ein Casino in Euro über SEPA auszahlt, erkennst du oft schon an der Angabe im Kassenbereich, sonst fragst du beim Support nach.
 
 ## SEPA-Überweisung: spätestens am nächsten Bankarbeitstag
 
 Für Euro-Überweisungen innerhalb des Europäischen Wirtschaftsraums gibt es eine klare gesetzliche Vorgabe: Das Geld muss spätestens am Ende des folgenden Geschäftstags bei der Bank des Empfängers sein. Für Deutschland steht das in [§ 675s BGB](https://www.gesetze-im-internet.de/bgb/__675s.html). Geschäftstage sind die Tage, an denen Banken arbeiten, also nicht Samstage, Sonntage und Feiertage.
 
-Ein Beispiel: Gibt das Casino eine Auszahlung am Freitagnachmittag frei, kommt sie spätestens am Montag an. Bei einer Freigabe am Samstag ebenfalls erst am Montag, weil die Überweisung erst dann ausgeführt wird.
+Ein Beispiel: Gibt das Casino eine Auszahlung am Freitagvormittag frei, kommt sie spätestens am Montag an. Bei einer Freigabe am Freitagabend oder am Samstag führt die Bank die Überweisung erst am Montag aus. Das Geld ist dann meist noch am Montag da, spätestens aber am Dienstag. Den Fall mit deinen eigenen Zeiten rechnet der [Auszahlungsrechner](/auszahlungsrechner/) aus.
 
 ## Echtzeitüberweisung: Geld in Sekunden
 
 Bei einer Echtzeitüberweisung ist das Geld innerhalb von Sekunden auf dem Empfängerkonto, rund um die Uhr an allen Tagen. Seit einer EU-Verordnung von 2024 müssen Banken in der Eurozone Echtzeitüberweisungen empfangen und senden können, und zwar zu keinem höheren Preis als normale Überweisungen. Für dich als Empfänger heißt das: Dein Girokonto kann Echtzeitzahlungen annehmen.
 
-Ob du eine Casino-Auszahlung tatsächlich in Echtzeit bekommst, hängt aber vom Zahlungsdienstleister des Casinos ab. Sitzt er außerhalb der Eurozone oder nutzt er das Verfahren nicht, bleibt es bei der normalen Laufzeit. Frag im Zweifel beim Support nach.
+Ob du eine Casino-Auszahlung tatsächlich in Echtzeit bekommst, hängt aber vom Zahlungsdienstleister des Casinos ab. Sitzt er außerhalb der Eurozone oder nutzt er das Verfahren nicht, bleibt es bei der normalen Laufzeit. Frag im Zweifel beim Support nach.<span data-wenn="/auszahlung-wochenende/"> Was das an Wochenenden und Feiertagen bedeutet, steht im Ratgeber zur [Auszahlung am Wochenende](/auszahlung-wochenende/).</span>
+
+Einen Anspruch auf eine Echtzeitüberweisung hast du nicht. Manche Casinos bieten sie aber als eigene Option im Kassenbereich an, oft mit einem Zusatz wie „Instant“ oder „Echtzeit“ im Namen der Methode.<span data-wenn="/zahlungsmethoden/trustly/"> Auch über Zahlungsdienste wie [Trustly](/zahlungsmethoden/trustly/) kommen Auszahlungen direkt aufs Bankkonto, häufig in Echtzeit.</span>
 
 ## Empfängerprüfung: Name und IBAN müssen passen
 
@@ -64,13 +64,15 @@ Seit Oktober 2025 gleichen Banken in der Eurozone vor einer Überweisung den Nam
 
 - Der Name in deinem Casino-Konto sollte exakt dem Kontoinhaber entsprechen, inklusive zweiter Vornamen, wenn die Bank sie führt.
 - Gemeinschaftskonten können Rückfragen auslösen, wenn nur ein Inhaber im Casino registriert ist.
-- Konten anderer Personen sind für Auszahlungen ohnehin tabu.
+- Konten anderer Personen sind für Auszahlungen ohnehin tabu.<span data-wenn="/auszahlung-fremdes-konto/"> Warum, erklärt der Ratgeber [Auszahlung auf ein anderes Konto](/auszahlung-fremdes-konto/).</span>
 
 ## Auslandsüberweisung und Zahlungsdienstleister
 
 Viele Casinos mit ausländischer Lizenz zahlen nicht selbst aus, sondern über externe Zahlungsdienstleister. Sitzen diese außerhalb des SEPA-Raums, kommt das Geld per SWIFT. Das hat drei Folgen: Es dauert länger, es können Gebühren von beteiligten Banken anfallen, die den Betrag mindern, und deine Bank fragt bei größeren Beträgen eher nach der Herkunft.
 
 Auf deinem Kontoauszug steht in diesem Fall oft der Name des Zahlungsdienstleisters, nicht der des Casinos. Bewahre die Auszahlungsbestätigung auf, damit du die Buchung zuordnen kannst.
+
+> **Wichtig:** Bei Überweisungen aus dem Ausland können Zwischenbanken Gebühren abziehen, die erst beim Eingang sichtbar werden. Vergleiche deshalb den Betrag auf dem Kontoauszug mit der Auszahlungsbestätigung des Casinos.
 
 ## Beispiel: drei Wege, eine Auszahlung
 
@@ -79,8 +81,8 @@ Angenommen, ein Casino gibt deine Auszahlung am Freitag um 18 Uhr frei. So unter
 | Weg | Gutschrift auf deinem Konto |
 | --- | --- |
 | Echtzeitüberweisung | Freitag, wenige Sekunden nach 18 Uhr |
-| SEPA-Überweisung | Montag, weil Samstag und Sonntag keine Bankarbeitstage sind |
-| Auslandsüberweisung (SWIFT) | Dienstag bis Freitag der folgenden Woche |
+| SEPA-Überweisung | meist Montag, spätestens Dienstag, weil Samstag und Sonntag keine Bankarbeitstage sind |
+| Auslandsüberweisung (SWIFT) | Dienstag bis Freitag der folgenden Woche, im ungünstigen Fall später |
 
 Das Beispiel zeigt, warum der Zeitpunkt des Antrags und die Art der Überweisung oft mehr ausmachen als die Bearbeitungszeit des Casinos selbst.
 
@@ -102,10 +104,10 @@ Steht die Auszahlung im Casino auf „gesendet“ und nach der üblichen Laufzei
 4. **Referenz anfordern.** Bitte den Support des Casinos um eine Zahlungsreferenz oder bei SWIFT um die Referenznummer der Überweisung.
 5. **Bank fragen.** Mit der Referenz kann deine Bank prüfen, ob die Zahlung eingegangen, zurückgehalten oder abgewiesen wurde.
 
-Liegt das Problem beim Casino, etwa weil es die Auszahlung gar nicht abgeschickt hat, hilft der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).
+Liegt das Problem beim Casino, etwa weil es die Auszahlung gar nicht abgeschickt hat, hilft der Ratgeber [Auszahlung dauert lange](/auszahlung-dauert-lange/).<span data-wenn="/auszahlung-nicht-angekommen/"> Weitere Schritte, auch für andere Zahlungswege, stehen im Ratgeber [Auszahlung nicht angekommen](/auszahlung-nicht-angekommen/).</span>
 
 ## Wenn die Bank nachfragt
 
-Banken sind nach dem Geldwäschegesetz verpflichtet, ungewöhnliche Zahlungseingänge zu prüfen. Bei größeren Gutschriften von Glücksspielanbietern kann deine Bank deshalb fragen, woher das Geld kommt. Das ist kein Vorwurf, sondern Routine. Halte die Auszahlungsbestätigung des Casinos und einen Auszug deines Spielerkontos bereit, dann ist die Sache meist schnell erledigt. Steuerlich sind Gewinne für Privatspieler in Deutschland grundsätzlich unproblematisch, mehr dazu im Ratgeber zu [Steuern auf Casino-Gewinne](/steuern/).
+Banken sind nach dem Geldwäschegesetz verpflichtet, ungewöhnliche Zahlungseingänge zu prüfen. Bei größeren Gutschriften von Glücksspielanbietern kann deine Bank deshalb fragen, woher das Geld kommt. Das ist kein Vorwurf, sondern Routine. Halte die Auszahlungsbestätigung des Casinos und einen Auszug deines Spielerkontos bereit, dann ist die Sache meist schnell erledigt. Glücksspielgewinne sind für Privatspieler in Deutschland grundsätzlich steuerfrei, mehr dazu im Ratgeber zu [Steuern auf Casino-Gewinne](/steuern/).<span data-wenn="/bank-blockiert-zahlung/"> Warum Banken Zahlungen an Casinos manchmal ganz blockieren, erklärt der Ratgeber [Bank blockiert Casino-Zahlung](/bank-blockiert-zahlung/).</span>
 
 Wenn dir Tempo wichtiger ist als die Einfachheit eines Girokontos, vergleich die Überweisung mit [E-Wallets](/zahlungsmethoden/e-wallets/) oder der [Krypto-Auszahlung](/zahlungsmethoden/krypto/). Einen Überblick über alle Wege gibt die Seite [Zahlungsmethoden](/zahlungsmethoden/), eine Rangliste schneller Anbieter die [Startseite](/).

@@ -55,7 +55,7 @@ E-Wallets wie Skrill oder Neteller erheben meist keine Gebühr für den Empfang 
 
 ### Gebühren der Bank
 
-Eine SEPA-Überweisung in Euro ist für den Empfänger in der Regel kostenlos. Anders sieht es aus, wenn das Geld per SWIFT aus einem Land außerhalb des SEPA-Raums kommt oder in einer anderen Währung als Euro. Dann können Empfangsgebühren und Gebühren von Korrespondenzbanken anfallen, die vom Betrag abgezogen werden. Mehr dazu im Ratgeber zur [Auszahlung per Überweisung](/zahlungsmethoden/ueberweisung/).
+Eine SEPA-Überweisung in Euro ist für den Empfänger in der Regel kostenlos. Kommt sie aus einem anderen EU-Land, etwa aus Malta, darf deine Bank dafür nicht mehr verlangen als für eine Überweisung aus dem Inland. Das regelt die [EU-Verordnung 2021/1230](https://eur-lex.europa.eu/eli/reg/2021/1230/oj) über grenzüberschreitende Zahlungen. Anders sieht es aus, wenn das Geld per SWIFT aus einem Land außerhalb des SEPA-Raums kommt oder in einer anderen Währung als Euro. Dann können Empfangsgebühren und Gebühren von Korrespondenzbanken anfallen, die vom Betrag abgezogen werden. Mehr dazu im Ratgeber zur [Auszahlung per Überweisung](/zahlungsmethoden/ueberweisung/).
 
 ### Netzwerkgebühren bei Kryptowährungen
 
@@ -69,23 +69,23 @@ Was am Ende bei dir ankommt, hängt nicht nur von der Auszahlung ab. Auch Kosten
 - **E-Wallet aufladen.** Je nach Anbieter kostet das Aufladen per Karte eine Gebühr.
 - **Krypto kaufen.** Beim Kauf von Coins fallen Börsengebühren und ein Kursaufschlag an, beim Senden ans Casino die Netzwerkgebühr.
 
-Wer für Ein- und Auszahlung denselben günstigen Weg wählt, spart doppelt. Bei der Einzahlung lohnt sich deshalb dieselbe Sorgfalt wie bei der Auszahlung.
+Wer für Ein- und Auszahlung denselben günstigen Weg wählt, spart doppelt. Oft gibt das Casino diesen Weg ohnehin vor, denn viele Anbieter zahlen bevorzugt über die Methode aus, mit der du eingezahlt hast. Bei der Einzahlung lohnt sich deshalb dieselbe Sorgfalt wie bei der Auszahlung.
 
 ## So findest du Gebühren in den AGB
 
 Gebührenregeln sind oft über mehrere Abschnitte verteilt. Mit der Suchfunktion deines Browsers findest du sie schneller. Such in den AGB und im Kassenbereich nach diesen Begriffen:
 
-1. „Gebühr“, „Entgelt“ und „Kosten“,
-2. „fee“ und „charge“, falls die AGB auf Englisch sind,
-3. „Inaktivität“ oder „inactive“ für Gebühren bei ruhenden Konten,
-4. „Umsatz“ in Verbindung mit Auszahlungen, für Gebühren bei kaum umgesetztem Geld,
-5. „Währung“ oder „currency“ für Regeln zur Umrechnung.
+- „Gebühr“, „Entgelt“ und „Kosten“
+- „fee“ und „charge“, falls die AGB auf Englisch sind
+- „Inaktivität“ oder „inactive“ für Gebühren bei ruhenden Konten
+- „Umsatz“ in Verbindung mit Auszahlungen, für Gebühren bei kaum umgesetztem Geld
+- „Währung“ oder „currency“ für Regeln zur Umrechnung
 
-Findest du nichts, frag beim Support schriftlich nach, ob für deine Methode Gebühren anfallen. Eine schriftliche Antwort hilft, falls später doch etwas abgezogen wird.
+Findest du nichts, frag beim Support schriftlich nach, ob für deine Methode Gebühren anfallen. Eine schriftliche Antwort hilft, falls später doch etwas abgezogen wird.<span data-wenn="/casino-agb/"> Welche anderen Klauseln du vor der Einzahlung lesen solltest, zeigt der Ratgeber [Casino-AGB lesen](/casino-agb/).</span>
 
 ## Währungsumrechnung: die versteckte Gebühr
 
-Führt dein Casino-Konto Guthaben in US-Dollar oder in einer Kryptowährung, wird bei jeder Ein- und Auszahlung umgerechnet. Dabei rechnet der Anbieter meist nicht zum offiziellen Mittelkurs, sondern mit einem Aufschlag. Dieser Aufschlag taucht in keiner Gebührentabelle auf, kostet aber oft mehr als eine ausgewiesene Gebühr.
+Führt dein Casino-Konto Guthaben in US-Dollar oder in einer Kryptowährung, du zahlst aber in Euro ein und aus, wird jedes Mal umgerechnet. Dabei rechnet der Anbieter meist nicht zum offiziellen Mittelkurs, sondern mit einem Aufschlag. Dieser Aufschlag taucht in keiner Gebührentabelle auf, kostet aber oft mehr als eine ausgewiesene Gebühr.
 
 So umgehst du ihn: Wähle bei der Registrierung Euro als Kontowährung, wenn das Casino sie anbietet. Zahl in Euro ein und aus. Und wenn du mit Kryptowährungen spielst, prüfe, ob das Konto in der Kryptowährung selbst oder in Euro geführt wird.
 
@@ -103,7 +103,7 @@ Die Unterschiede wirken klein, summieren sich aber bei häufigen Auszahlungen. G
 
 ## So vermeidest du Gebühren
 
-1. **Lies den Gebührenabschnitt der AGB vor der ersten Einzahlung.** Achte auf Gebühren pro Methode und auf eine begrenzte Zahl kostenloser Auszahlungen.
+1. **Lies den Gebührenabschnitt der AGB vor der ersten Einzahlung.** Achte auf Gebühren pro Methode und auf eine begrenzte Zahl kostenloser Auszahlungen.<span data-wenn="/serioese-casinos-erkennen/"> Eine Gebühr für jede Auszahlung ist auch ein Warnsignal bei der Wahl des Casinos, mehr dazu im Ratgeber [Seriöse Online Casinos erkennen](/serioese-casinos-erkennen/).</span>
 2. **Wähle Euro als Kontowährung.** So entfällt der Aufschlag beim Währungstausch.
 3. **Zahl seltener und dafür größere Beträge aus.** Feste Gebühren fallen dann weniger ins Gewicht, mehr dazu im Ratgeber zur [Mindestauszahlung](/mindestauszahlung/).
 4. **Bündle die Weiterleitung von der Wallet aufs Bankkonto.** Statt jede Auszahlung einzeln weiterzuleiten, sammle Beträge.
@@ -112,4 +112,4 @@ Die Unterschiede wirken klein, summieren sich aber bei häufigen Auszahlungen. G
 
 ## Gebühren und Steuern
 
-Gebühren mindern zwar den Betrag, der bei dir ankommt, steuerlich spielen sie für Privatspieler in Deutschland aber meist keine Rolle, weil Glücksspielgewinne grundsätzlich nicht der Einkommensteuer unterliegen. Ausnahmen gibt es etwa bei Kryptowährungen, die du mit Gewinn wieder verkaufst. Die Details stehen im Ratgeber zu [Steuern auf Casino-Gewinne](/steuern/). Welche Anbieter laut AGB besonders schnell auszahlen, zeigt unsere [Rangliste](/).
+Gebühren mindern zwar den Betrag, der bei dir ankommt, steuerlich spielen sie für Privatspieler in Deutschland aber meist keine Rolle, weil Glücksspielgewinne grundsätzlich nicht der Einkommensteuer unterliegen. Ausnahmen gibt es etwa bei Kryptowährungen, die du mit Gewinn wieder verkaufst. Die Details stehen im Ratgeber zu [Steuern auf Casino-Gewinne](/steuern/). Welche Anbieter laut AGB besonders schnell auszahlen, zeigt unsere [Rangliste schnell auszahlender Casinos](/).

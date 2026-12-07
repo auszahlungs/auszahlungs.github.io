@@ -1,11 +1,11 @@
 // Zentrale Einstellungen der Website.
 
 /**
- * Indexierung: false = alle Seiten bekommen noindex (vor dem Start, solange Inhalte geprüft werden).
- * Vor dem Launch auf true setzen. Datenschutz und 404 bleiben immer noindex.
+ * Indexierung: true = Seiten dürfen in den Index (eingeschaltet am 07.12.2026).
+ * false = alle Seiten bekommen noindex, Sitemap und RSS bleiben leer. Datenschutz und 404 bleiben immer noindex.
  * Bei true bricht der Prüfskript den Build ab, wenn Casino-Daten noch nicht geprüft sind.
  */
-export const INDEXING_ENABLED = false;
+export const INDEXING_ENABLED = true;
 
 export const SITE_NAME = 'Auszahlungs-Check';
 export const SITE_TAGLINE = 'Ratgeber für schnelle Casino-Auszahlungen';
@@ -13,11 +13,8 @@ export const SITE_DESCRIPTION =
   'Ratgeber rund um Casino-Auszahlungen: Dauer, Verifizierung, Limits, Gebühren und Zahlungsmethoden verständlich erklärt.';
 export const LOCALE = 'de-DE';
 
-/** Ziel aller Casino-Buttons und der geplanten Textlinks (siehe src/data/geldlinks.json). */
+/** Ziel der geplanten Textlinks: einer auf der Startseite, zwei auf Unterseiten (siehe src/data/geldlinks.json). */
 export const MAIN_SITE_URL = 'https://schneller-auszahlung-casino.com/';
-
-/** Casino-Buttons auf der Startseite verlinken (true) oder nur als Text anzeigen (false). */
-export const CASINO_BUTTONS_ENABLED = true;
 
 /** Wie viele Casinos die Rangliste zeigt (laut Konzept 10–15). */
 export const MAX_CASINOS = 15;

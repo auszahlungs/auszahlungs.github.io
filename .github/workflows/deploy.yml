@@ -5,7 +5,15 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Täglicher Neuaufbau: geplante Artikel und Textlinks gehen an ihrem Datum automatisch online.
+  schedule:
+    - cron: '17 5 * * *'  # täglich 05:17 UTC: geplante Artikel erscheinen an ihrem Datum
   workflow_dispatch:
+    inputs:
+      indexnow_alle:
+        description: 'Alle Seiten per IndexNow melden (nur nach einem Domainwechsel nötig, sonst läuft es automatisch)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +27,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.urls }}
     steps:
       - uses: actions/checkout@v5
 
@@ -41,6 +51,11 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: npm run check:mobile
 
+      # Vor der Veröffentlichung: neue Sitemap mit der Online-Version vergleichen.
+      - name: IndexNow vorbereiten (neue und geänderte Seiten ermitteln)
+        id: indexnow
+        run: node scripts/indexnow.mjs --vergleichen
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
@@ -51,6 +66,27 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Neue, geänderte und entfernte Seiten an Bing, Yandex und andere melden (Liste aus dem Build-Job).
+  # Beim ersten Deploy mit eingeschalteter Indexierung sind das alle Seiten. Tut nichts, solange die Indexierung aus ist.
+  indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: IndexNow
+        env:
+          INDEXNOW_URLS: ${{ needs.build.outputs.indexnow }}
+          SITEMAP_URL: ${{ needs.deploy.outputs.page_url }}sitemap.xml
+        run: node scripts/indexnow.mjs --senden ${{ inputs.indexnow_alle && '--alle' || '' }}

@@ -47,7 +47,7 @@ Die meisten Casinos kombinieren mehrere Limits. Entscheidend ist immer das, das 
 | Pro Zahlungsmethode | Grenze des Zahlungsdienstes | kann niedriger sein als das Limit des Casinos |
 | Gewinnobergrenze beim Bonus | maximal auszahlbarer Gewinn aus einem Bonus | darüber liegende Gewinne werden gestrichen, nicht vertagt |
 
-Wichtig ist der Unterschied zwischen den letzten beiden Zeilen und dem Rest: Zeitliche Limits verschieben eine Auszahlung, die Gewinnobergrenze eines Bonus kürzt sie dauerhaft. Mehr zur Gewinnobergrenze steht im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/). Welche Limits einzelne Anbieter angeben, sammeln Vergleichsseiten wie [schneller-auszahlung-casino.com](geld:).
+Wichtig ist der Unterschied zwischen der letzten Zeile und dem Rest: Zeitliche Limits verschieben eine Auszahlung, die Gewinnobergrenze eines Bonus kürzt sie dauerhaft. Mehr zur Gewinnobergrenze steht im Ratgeber [Bonus und Auszahlung](/bonus-und-auszahlung/).<span data-wenn="/maximaler-gewinn-bonus/"> Rechenbeispiele bietet der Ratgeber zum [maximalen Gewinn mit Bonus](/maximaler-gewinn-bonus/).</span> Welche Limits die Casinos unserer Rangliste angeben, steht in der [Vergleichstabelle](/#vergleich).
 
 ## Rechenbeispiel: So wird ein großer Gewinn ausgezahlt
 
@@ -75,7 +75,7 @@ Wenn ein Gewinn über mehrere Wochen oder Monate verteilt ausgezahlt wird, laufe
 
 ## Ausnahmen: Jackpots und VIP-Stufen
 
-**Progressive Jackpots.** Viele Casinos nehmen Gewinne aus progressiven Jackpots ausdrücklich vom normalen Limit aus. Oft zahlt der Spielehersteller den Jackpot selbst, und das Casino reicht ihn in einem Betrag oder in großen Raten weiter. Prüfe diese Ausnahme vorher, wenn du gezielt um Jackpots spielst.
+**Progressive Jackpots.** Viele Casinos nehmen Gewinne aus progressiven Jackpots ausdrücklich vom normalen Limit aus. Oft zahlt der Spielehersteller den Jackpot selbst, und das Casino reicht ihn in einem Betrag oder in großen Raten weiter. Prüfe diese Ausnahme vorher, wenn du gezielt um Jackpots spielst. <span data-wenn="/jackpot-auszahlung/">Was nach einem großen Gewinn bis zur Auszahlung passiert, zeigt der Ratgeber [Jackpot-Auszahlung](/jackpot-auszahlung/).</span>
 
 **VIP- und Treueprogramme.** Mit steigender Stufe heben viele Anbieter das Auszahlungslimit an, teilweise erheblich. Das betrifft vor allem Spieler mit hohem Umsatz. Ein höheres Limit ist nur dann ein Vorteil, wenn du es tatsächlich brauchst; zusätzliche Einsätze, nur um eine Stufe zu erreichen, lohnen sich nicht.
 
@@ -89,7 +89,7 @@ Praktisch heißt das: Bei großen Beträgen lohnt ein kurzer Blick in die Limits
 
 ## Auszahlungslimit und Einzahlungslimit
 
-Die beiden Begriffe klingen ähnlich, haben aber unterschiedliche Zwecke. Das Auszahlungslimit setzt das Casino. Ein Einzahlungslimit dient dem Spielerschutz: Du kannst es in fast jedem Casino selbst festlegen, und bei Anbietern mit deutscher Erlaubnis gilt zusätzlich ein anbieterübergreifendes Einzahlungslimit, in der Regel 1.000 € pro Monat, das über die zentrale Limitdatei der Länder kontrolliert wird. Ein Einzahlungslimit bremst also nie deine Auszahlung. Wie du Limits zum Schutz einsetzt, steht auf unserer Seite zum [Spielerschutz](/spielerschutz/).
+Die beiden Begriffe klingen ähnlich, haben aber unterschiedliche Zwecke. Das Auszahlungslimit setzt das Casino. Ein Einzahlungslimit dient dem Spielerschutz: Du kannst es in fast jedem Casino selbst festlegen, und bei Anbietern mit deutscher Erlaubnis gilt zusätzlich ein anbieterübergreifendes Einzahlungslimit, in der Regel 1.000 € pro Monat, das über die zentrale Limitdatei der [Gemeinsamen Glücksspielbehörde der Länder](https://www.gluecksspiel-behoerde.de/) kontrolliert wird. Ein Einzahlungslimit bremst also nie deine Auszahlung. Wie du Limits zum Schutz einsetzt, steht auf unserer Seite zum [Spielerschutz](/spielerschutz/).
 
 ## So prüfst du die Limits vor der Einzahlung
 
@@ -97,7 +97,7 @@ Die beiden Begriffe klingen ähnlich, haben aber unterschiedliche Zwecke. Das Au
 2. **Alle Zeiträume notieren.** Tages-, Wochen- und Monatslimit, plus Limit pro Antrag.
 3. **Ausnahmen suchen.** Gibt es Regeln für Jackpots, VIP-Stufen oder Bonusgewinne?
 4. **Methode prüfen.** Gilt für deine Zahlungsmethode ein eigenes Limit?
-5. **Mit deinem Spiel abgleichen.** Für die meisten Spieler reicht ein Wochenlimit im vierstelligen Bereich völlig. Wer mit hohen Einsätzen spielt, braucht mehr.
+5. **Mit deinem Spiel abgleichen.** Für die meisten Spieler reicht ein Wochenlimit im vierstelligen Bereich völlig. Wer mit hohen Einsätzen spielt, braucht mehr.<span data-wenn="/serioese-casinos-erkennen/"> Ein sehr niedriges Monatslimit ist einer der Punkte, die der Ratgeber [Seriöse Online Casinos erkennen](/serioese-casinos-erkennen/) als Warnsignal nennt.</span>
 6. **Bei Unklarheit fragen.** Lass dir vom Support die Limits schriftlich bestätigen.
 
 ## Limits der Anbieter aus unserer Rangliste

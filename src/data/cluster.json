@@ -1,0 +1,12 @@
+{
+  "hinweis": "Reihenfolge und Kurztexte der Themen im Ratgeber-Hub. Themen ohne veröffentlichte Artikel werden ausgeblendet.",
+  "themen": [
+    { "name": "Dauer und Ablauf", "text": "Wie lange eine Auszahlung dauert, was in der Pending-Zeit passiert und wie du die Verifizierung schnell hinter dich bringst." },
+    { "name": "Zahlungsmethoden", "text": "Wie schnell Geld je nach Methode ankommt, was die einzelnen Wege kosten und was du für die Auszahlung brauchst." },
+    { "name": "Limits und Kosten", "text": "Mindestbeträge, Höchstgrenzen und Gebühren, die bestimmen, wie viel von deinem Gewinn ankommt." },
+    { "name": "Bonus und Bedingungen", "text": "Wie Umsatzbedingungen, Freispiele und Gewinnobergrenzen über deine Auszahlung entscheiden." },
+    { "name": "Probleme lösen", "text": "Was du tust, wenn eine Auszahlung hängt, abgelehnt wird oder nicht ankommt." },
+    { "name": "Recht und Steuern", "text": "Lizenzen, AGB und die Frage, ob du Gewinne versteuern musst." },
+    { "name": "Grundlagen", "text": "Grundwissen für die Wahl eines Casinos, bevor du das erste Mal einzahlst." }
+  ]
+}
