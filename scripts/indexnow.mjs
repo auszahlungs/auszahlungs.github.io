@@ -80,6 +80,7 @@ async function senden() {
   }
   if (!urls.length) {
     console.log('IndexNow: Keine neuen, geänderten oder entfernten Seiten. Nichts zu melden.');
+    if (process.env.GITHUB_ACTIONS) console.log('::notice title=IndexNow::Keine neuen, geänderten oder entfernten Seiten. Nichts zu melden.');
     return;
   }
   const { key } = JSON.parse(fs.readFileSync('src/data/indexnow.json', 'utf8'));
@@ -95,7 +96,10 @@ async function senden() {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(20000),
   });
-  console.log(`IndexNow: ${urls.length} URL(s) gemeldet, Antwort ${res.status}.`);
+  const meldung = `IndexNow: ${urls.length} URL(s) gemeldet, Antwort ${res.status}.`;
+  console.log(meldung);
+  // Ergebnis zusätzlich als Hinweis in der Workflow-Übersicht (sichtbar ohne Log zu öffnen).
+  if (process.env.GITHUB_ACTIONS) console.log(`::${res.status < 300 ? 'notice' : 'error'} title=IndexNow::${meldung}`);
   if (res.status >= 300) console.log(await res.text());
 }
 
@@ -105,4 +109,5 @@ try {
   else console.log('Aufruf: node scripts/indexnow.mjs --vergleichen | --senden [--alle --sitemap URL] [--probelauf]');
 } catch (e) {
   console.log(`IndexNow: übersprungen (${e.message}).`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=IndexNow::übersprungen (${e.message})`);
 }
